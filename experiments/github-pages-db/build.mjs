@@ -170,6 +170,9 @@ export function buildPilot() {
   const globalJson = Buffer.from(JSON.stringify(global));
   fs.writeFileSync(path.join(dir, "global.json"), globalJson);
   fs.writeFileSync(path.join(dir, "global.json.gz"), gzipSync(globalJson, { level: 9 }));
+  const qaJson = Buffer.from(JSON.stringify({ qa: global.qa }));
+  fs.writeFileSync(path.join(dir, "qa.json"), qaJson);
+  fs.writeFileSync(path.join(dir, "qa.json.gz"), gzipSync(qaJson, { level: 9 }));
   const services = [];
   let delegatedUnsafe = 0;
   let checkedServiceNodes = 0;

@@ -122,27 +122,81 @@ document.addEventListener("DOMContentLoaded", function () {
 STYLES = """
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;margin:0;line-height:1.75;color:#25332d;background:#f6f8f7}
 main{max-width:1050px;margin:0 auto;padding:16px 18px 80px;background:#fff}
-h1{font-size:clamp(1.6rem,4vw,2.1rem)}h2{font-size:1.35rem;margin-top:2rem}h3{font-size:1.16rem;margin-top:1.5rem}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.35;margin-top:.5rem}h2{font-size:1.3rem;margin-top:2rem;line-height:1.4}h3{font-size:1.12rem;margin-top:1.4rem;line-height:1.45}
 section,article,aside,blockquote{max-width:100%}p,li,td,th,dt,dd,code,pre{overflow-wrap:anywhere}pre{white-space:pre-wrap}a{color:#005a47;text-underline-offset:3px}
-a:focus-visible,summary:focus-visible{outline:3px solid #ba7000;outline-offset:2px}
+a:focus-visible,summary:focus-visible,input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #ba7000;outline-offset:2px}
+.site-header{background:#16263a;color:#fff;border-bottom:3px solid #4078ae}
+.site-header-inner{max-width:1050px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px}
+.site-brand{display:inline-block;padding:6px 0;color:#fff;font:700 20px/1.4 system-ui,sans-serif;text-decoration:underline;text-underline-offset:.2em}
+.site-nav{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.site-nav a{color:#e6f0fa;font-size:.92rem;font-weight:600;padding:8px 4px;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.18em}
+.site-nav a:hover{color:#fff}
+.site-caution{background:#f3f5f7;color:#263443;border-bottom:1px solid #d5dfe6}
+.site-caution p{max-width:1050px;margin:0 auto;padding:8px 18px;font:normal 13.5px/1.55 system-ui,sans-serif}
+.site-footer{max-width:1050px;margin:0 auto;padding:18px;font-size:.9rem;color:#40554a;border-top:1px solid #d5dfd8}
 table{border-collapse:collapse;display:block;overflow-x:auto;width:100%;margin:16px 0}th,td{border:1px solid #c6d1cc;padding:7px 10px;text-align:left;min-width:75px}
-th{background:#f0f6f2}caption{text-align:left;font-weight:bold}.handbook-role,.dayservice-reading-topic,.section{margin:14px 0;padding:12px 0;border-bottom:1px solid #d9e3dd}
-.handbook-working-note,.handbook-role-warning,.dayservice-source-caution,.notice,.pilot-banner{border-left:4px solid #927500;background:#fffbea;padding:12px 16px;margin:12px 0}
-.dayservice-original,blockquote{white-space:pre-wrap}.dayservice-original p{white-space:pre-wrap}blockquote{margin:10px 0;padding:14px;background:#f5f7f5}
-.dayservice-excerpt{padding:12px;margin:12px 0;border:1px solid #dae4dd;border-radius:8px}
+th{background:#f0f6f2}caption{text-align:left;font-weight:bold}
+.handbook-role,.dayservice-reading-topic,.section{margin:14px 0;padding:12px 0;border-bottom:1px solid #d9e3dd}
+.handbook-working-note,.handbook-role-warning,.dayservice-source-caution,.notice,.pilot-banner,.scope-note{border-left:4px solid #927500;background:#fffbea;padding:10px 14px;margin:12px 0;border-radius:0 6px 6px 0;font-size:.94rem}
+.dayservice-original,.handbook-original,blockquote{white-space:pre-wrap}.dayservice-original p,.handbook-original p{white-space:pre-wrap}blockquote{margin:10px 0;padding:14px;background:#f5f7f5;border-left:3px solid #9ab0a4}
+.dayservice-excerpt,.dayservice-source-item,.handbook-source{padding:12px 14px;margin:12px 0;border:1px solid #dae4dd;border-radius:8px;background:#fbfdfc}
+.dayservice-excerpt-label,.handbook-source-label,.handbook-status{display:inline-block;font-size:.82rem;font-weight:700;color:#2e4a3d;background:#e6f0ea;padding:2px 8px;border-radius:4px;margin-bottom:6px}
+.dayservice-source-citation,.dayservice-qa-citation{font-size:.88rem;color:#40554a;margin-top:6px}
+.handbook-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:.9rem;color:#4a5d53;margin:0 0 10px}
+.handbook-breadcrumb a{padding:4px 0}
+.handbook-topic-navigation{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px;padding:10px 0;border-block:1px solid #d5dfd8}
+.handbook-topic-navigation a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border:1px solid #bfd0c6;border-radius:999px;background:#f4f8f6;color:#174c92;font-size:.92rem;font-weight:600;text-decoration:none}
+.handbook-topic-navigation a:hover{background:#e6f0eb;text-decoration:underline}
+.handbook-topic-navigation a[aria-current="page"]{background:#16263a;border-color:#16263a;color:#fff}
+.dayservice-topic-navigation,.handbook-role-navigation{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.dayservice-topic-navigation a,.handbook-role-navigation a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border:1px solid #bfd0c6;border-radius:999px;background:#f4f8f6;color:#174c92;font-size:.9rem;font-weight:600;text-decoration:none}.handbook-role-return{display:inline-block;margin-top:8px;font-size:.9rem;color:#174c92}.handbook-calculation-example,.staffing-reading-guide,.dayservice-staffing-overview{margin:14px 0;padding:12px 14px;border:1px solid #d5dfd8;border-radius:8px;background:#f8fbf9}.handbook-source-content{margin-top:6px}
+.handbook-inline-links,.dayservice-source-navigation{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:16px 0}
+.handbook-inline-links a,.dayservice-source-navigation a,.handbook-quick-link,.handbook-return-link,.home-more-link{display:inline-flex;align-items:center;min-height:40px;padding:4px 0;color:#174c92;font-weight:600}
+.handbook-chapter-sequence{justify-content:space-between;padding-top:14px;margin-top:24px;border-top:2px solid #d5dfd8}
+.handbook-print-action{margin:18px 0}
+.handbook-print-action button{background:#16263a;color:#fff;border:0;border-radius:6px;padding:10px 16px;min-height:44px;font-weight:600}
+.handbook-empty{color:#54665b;font-style:italic}
+.handbook-reader-paragraph,.dayservice-applied-text{margin:.75rem 0}
+.lead{font-size:1.03rem;color:#35473e;max-width:44em;margin:.6rem 0 1.2rem}
+.dayservice-reader-overview,.dayservice-reader-questions,.dayservice-read-across,.dayservice-local,.dayservice-checks{margin:14px 0;padding:12px 14px;border:1px solid #d5dfd8;border-radius:8px;background:#f8fbf9}
+.dayservice-reader-question-note,.dayservice-example-note{font-size:.9rem;color:#40554a}
+.dayservice-example-contrast{display:grid;gap:12px;margin:12px 0}
+.dayservice-example-result{font-weight:700;color:#16263a}
+.dayservice-qa{display:grid;gap:12px;margin:14px 0}
+.dayservice-qa-topic{border:1px solid #d5dfd8;border-radius:8px;padding:12px 14px;background:#fff}
+.dayservice-qa-question{font-weight:700;margin:0 0 6px;color:#16263a}
+.dayservice-qa-answer{margin:6px 0}
+.dayservice-qa-search-link{display:inline-block;margin-top:8px;font-weight:600}
+.dayservice-qa-print-url{display:none}
+[class*="handbook-checklist-module"][class*="checklist"]{margin:14px 0;padding:12px 14px;border:1px solid #d5dfd8;border-radius:8px;background:#fbfdfc}
+[class*="handbook-checklist-module"][class*="items"]{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
+[class*="handbook-checklist-module"][class*="item"] label{display:flex;align-items:flex-start;gap:10px;padding:6px 4px;min-height:44px;cursor:pointer}
+[class*="handbook-checklist-module"][class*="copy"]{flex:1;min-width:0}
+[class*="handbook-checklist-module"][class*="actions"]{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+[class*="handbook-checklist-module"][class*="notice"],.handbook-checklist-storage-note{font-size:.88rem;color:#40554a;margin:8px 0}
+[class*="handbook-checklist-module"][class*="printMark"]{display:none}
+.foundation-list{display:grid;gap:10px;margin:16px 0;padding:0;list-style:none}
+.foundation-row,.foundation-row-static{display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:baseline;padding:12px 14px;border:1px solid #d5dfd8;border-radius:8px;background:#fbfdfc;text-decoration:none;color:inherit}
+.foundation-number{font-weight:700;color:#16263a;min-width:2rem}
+.foundation-main strong{display:block;color:#174c92}
+.foundation-state{font-size:.82rem;color:#40554a;background:#eef3f0;padding:2px 8px;border-radius:999px;white-space:nowrap}
+@media screen and (max-width:600px){.foundation-row,.foundation-row-static{grid-template-columns:auto 1fr}.foundation-state{grid-column:2;justify-self:start}}
 nav ul{display:flex;gap:6px 18px;flex-wrap:wrap;list-style:none;padding-left:0}
-nav li{margin:4px 0}.dayservice-source-block{margin:12px 0 22px}details{margin:10px 0;padding:8px;border:1px solid #d5dfd8;border-radius:6px}
-.service-filter{margin:1.25rem 0}.service-filter label{display:block;font-weight:700}.service-filter input{box-sizing:border-box;width:min(100%,32rem);min-height:44px;font:inherit;padding:8px 12px;border:1px solid #6e8477;border-radius:6px}.service-filter p{margin:.35rem 0}.service-filter p:empty{display:none}.service-groups [hidden]{display:none}
+nav li{margin:4px 0}.dayservice-source-block{margin:12px 0 22px}details{margin:10px 0;padding:10px 12px;border:1px solid #d5dfd8;border-radius:6px;background:#fbfdfc}details summary{cursor:pointer;font-weight:600;padding:4px 0}
+.service-filter{margin:1.25rem 0}.service-filter label{display:block;font-weight:700;margin-bottom:4px}.service-filter input{box-sizing:border-box;width:min(100%,32rem);min-height:44px;font:inherit;padding:8px 12px;border:1px solid #6e8477;border-radius:6px}.service-filter button{margin-top:8px;min-height:44px;padding:6px 14px;border:1px solid #6e8477;border-radius:6px;background:#f4f8f6;color:#25332d}.service-filter p{margin:.35rem 0}.service-filter p:empty{display:none}.service-groups [hidden]{display:none}
 .home-intro{max-width:42em;color:#40554a}
 .home-actions ul,.service-group ul{display:block;list-style:none;margin:0;padding:0}
 .home-actions li,.service-group li{margin:0;border-bottom:1px solid #d5dfd8;padding:.6rem 0}
 .home-actions li[hidden],.service-group li[hidden],.service-option[hidden]{display:none}
 .home-actions a,.service-groups a,.service-group a,.chapter-list a,.entry-row{color:#174c92;text-decoration:underline;text-underline-offset:.16em}
-.home-actions a,.service-group a,.chapter-list a{display:inline-block;padding:.25rem 0}
+.home-actions a,.service-group a,.chapter-list a{display:inline-block;padding:.3rem 0}
 .home-actions a{font-weight:650}
 .home-actions p,.service-group h3 + p{margin:0;color:#40554a}
 .home-section-heading{border-top:1px solid #d5dfd8;padding-top:1rem}
-.service-groups a{display:inline-block;padding:.3rem 0}
+.home-footer-links{margin-top:2rem;padding-top:1rem;border-top:1px solid #d5dfd8}
+.home-footer-links ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;margin:8px 0 0;padding:0}
+.service-badge{display:inline-block;margin-inline-start:8px;padding:1px 8px;font-size:.78rem;font-weight:600;border-radius:999px;background:#e6f0ea;color:#1f4d3b;vertical-align:middle}
+.service-groups a{display:inline-flex;align-items:center;min-height:40px;padding:4px 10px;border:1px solid #cfdcd4;border-radius:999px;background:#f4f8f6;text-decoration:none}
+.service-groups a:hover{background:#e6f0eb;text-decoration:underline}
 .service-group{margin-block:1.75rem;scroll-margin-top:1rem}
 .service-group h3{margin:0 0 .25rem}
 .service-option + .service-option{padding-inline-start:1em}
@@ -159,10 +213,9 @@ figure{max-width:100%;margin:18px 0}figcaption{font-weight:650}.meta,.eyebrow{fo
 .dayservice-counselor-comparison span{background:#dce9e0;border:1px solid #9baca2;padding:8px 4px;text-align:center;min-width:0;overflow-wrap:anywhere}
 .dayservice-counselor-comparison strong{display:block}.dayservice-counselor-comparison .dayservice-missing-hour{background:#faf0e8;border-color:#ac725a}
 @media screen and (max-width:760px){.dayservice-counselor-comparison{grid-template-columns:repeat(2,minmax(0,1fr))}}
-input[type=checkbox]{width:1.2rem;height:1.2rem;margin-inline-end:.5rem}button{font:inherit;padding:.6rem;cursor:pointer}
-a:focus-visible,summary:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #ba7000;outline-offset:2px}
+input[type=checkbox]{width:1.2rem;height:1.2rem;margin-inline-end:.3rem;flex:0 0 auto}button{font:inherit;padding:.6rem;cursor:pointer}
 .pilot-banner{max-width:1050px;margin:0 auto;border-color:#6b756b}
-@media print{.dayservice-treatment-period-tables>div,.dayservice-treatment-eligibility li{break-inside:avoid}.dayservice-treatment-period-tables table{display:table;overflow:visible}h2,h3,caption{break-after:avoid}body,main{background:#fff}nav,.pilot-banner,button{display:none}details{display:block}.dayservice-counselor-comparison{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.dayservice-treatment-period-tables>div,.dayservice-treatment-eligibility li{break-inside:avoid}.dayservice-treatment-period-tables table{display:table;overflow:visible}h2,h3,caption{break-after:avoid}body,main{background:#fff}nav,.pilot-banner,button,.site-nav{display:none}details{display:block}.dayservice-counselor-comparison{grid-template-columns:repeat(2,minmax(0,1fr))}[class*="handbook-checklist-module"][class*="printMark"]{display:inline}.dayservice-qa-print-url{display:inline;font-size:.82rem}}
 """.strip()
 
 

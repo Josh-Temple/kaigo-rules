@@ -385,7 +385,11 @@ def rewrite_search_scripts(root: Path) -> dict[Path, str]:
     old_fallback = '  } else {\n    link.href = destination.href;\n  }\n  return link;'
     if code.count(anchor) != 1 or code.count(old_fallback) != 1 or code.count('https://kaigo-rules.vercel.app') != 2:
         raise RuntimeError('Unexpected database search implementation')
-    code = code.replace(anchor, anchor + '\nconst localRecordDetails = ' + json.dumps(record_links, ensure_ascii=True, sort_keys=True) + ';', 1)
+    code = code.replace(anchor, anchor + '\nlet localRecordDetails = {};', 1)
+    init_anchor = '  services = await json("services.json");'
+    if code.count(init_anchor) != 1:
+        raise RuntimeError('Unexpected database search initialization')
+    code = code.replace(init_anchor, '  [services, localRecordDetails] = await Promise.all([json("services.json"), json("record-links.json")]);', 1)
     code = code.replace('https://kaigo-rules.vercel.app', 'https://local.invalid')
     fallback = '''  } else if (localRecordDetails[destination.pathname + destination.search + destination.hash]) {
     link.href = localRecordDetails[destination.pathname + destination.search + destination.hash];
@@ -421,7 +425,7 @@ def rewrite_search_scripts(root: Path) -> dict[Path, str]:
     if qa_code.count(old_qa) != 1:
         raise RuntimeError('Unexpected Q&A search implementation')
     qa_code = qa_code.replace(old_qa, new_qa, 1)
-    return {app: code, qa: qa_code}
+    return {app: code, qa: qa_code, search / "record-links.json": json.dumps(record_links, ensure_ascii=True, sort_keys=True, separators=(",", ":"))}
 
 
 def add_official_record_links(root: Path) -> dict[Path, str]:
