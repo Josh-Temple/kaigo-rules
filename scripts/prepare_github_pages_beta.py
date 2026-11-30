@@ -12,8 +12,8 @@ from pathlib import Path
 
 FALSE_PRIVATE = "静的移行の検証版（一般公開していません）"
 BETA_LABEL = "Kaigo Rules 試験公開版"
-NOTICE = ("試験公開版です。未確認の法令情報や旧サイトへのリンクが含まれます。"
-          "制度の現行性・適用条件は必ず国の原典と指定権者に確認してください。")
+NOTICE = ("試験公開版です。最新の基準・ローカルルール・届出様式は、"
+          "必ず国の原典および所管の指定権者・保険者（自治体）にご確認ください。")
 NAV_TARGETS = (
     ("index.html", "サービス別手引"),
     ("databases/search/index.html", "制度DB検索"),
@@ -38,8 +38,6 @@ def site_header(prefix: str, available: set[str] | None = None) -> str:
         '<header class="site-header"><div class="site-header-inner">'
         f'<a class="site-brand" href="{home}">' + BETA_LABEL + "</a>"
         + nav_html + "</div></header>"
-        '<aside class="site-caution" role="note" aria-label="制度情報の利用上の注意">'
-        "<p>" + NOTICE + "</p></aside>"
     )
 
 
@@ -72,7 +70,7 @@ def prepare(root: Path) -> dict:
         content, n=BODY.subn(lambda m: m.group(0)+site_header(prefix, available_nav),content,count=1)
         if n!=1 or FALSE_PRIVATE in content:
             raise RuntimeError("Cannot visibly identify beta output: "+page.name)
-        report = ('<footer class="site-footer"><a href="https://github.com/Josh-Temple/kaigo-rules/issues/new">内容の誤り・更新漏れを報告</a>（該当ページのURLをお知らせください。個人情報は記載しないでください。）</footer>')
+        report = ('<footer class="site-footer"><p class="site-footer-caution">' + NOTICE + '</p><p><a href="https://github.com/Josh-Temple/kaigo-rules/issues/new">内容の誤り・更新漏れを報告</a>（該当ページのURLをお知らせください。個人情報は記載しないでください。）</p></footer>')
         content = re.sub(r"</body\s*>", lambda m: report + m.group(0), content, count=1, flags=re.I)
         if content!=source:
             page.write_text(content,encoding="utf-8")

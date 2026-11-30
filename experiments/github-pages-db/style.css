@@ -14,6 +14,8 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .site-caution { background: #f3f5f7; color: #263443; border-bottom: 1px solid #d5dfe6; }
 .site-caution p { max-width: 1050px; margin: 0 auto; padding: 8px 18px; font: normal 13.5px/1.55 system-ui, sans-serif; }
 .site-footer { max-width: 1050px; margin: 0 auto; padding: 18px; font-size: .9rem; color: #40554a; border-top: 1px solid #d5dfd8; }
+.site-footer p { margin: .35rem 0; }
+.site-footer-caution { font-size: .86rem; color: #4a5d53; }
 .notice { background: #fffbea; border-left: 4px solid #927500; padding: 8px 12px; margin: 10px 0; border-radius: 0 6px 6px 0; font-size: .92rem; }
 .notice summary { cursor: pointer; padding: 4px 0; }
 .notice p { margin: .35rem 0 0; }

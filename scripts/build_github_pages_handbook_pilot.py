@@ -134,6 +134,7 @@ a:focus-visible,summary:focus-visible,input:focus-visible,button:focus-visible,s
 .site-caution{background:#f3f5f7;color:#263443;border-bottom:1px solid #d5dfe6}
 .site-caution p{max-width:1050px;margin:0 auto;padding:8px 18px;font:normal 13.5px/1.55 system-ui,sans-serif}
 .site-footer{max-width:1050px;margin:0 auto;padding:18px;font-size:.9rem;color:#40554a;border-top:1px solid #d5dfd8}
+.site-footer p{margin:.35rem 0}.site-footer-caution{font-size:.86rem;color:#4a5d53}
 table{border-collapse:collapse;display:block;overflow-x:auto;width:100%;margin:16px 0}th,td{border:1px solid #c6d1cc;padding:7px 10px;text-align:left;min-width:75px}
 th{background:#f0f6f2}caption{text-align:left;font-weight:bold}
 .handbook-role,.dayservice-reading-topic,.section{margin:14px 0;padding:12px 0;border-bottom:1px solid #d9e3dd}

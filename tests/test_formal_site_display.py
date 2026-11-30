@@ -6,8 +6,8 @@ from pathlib import Path
 from scripts.finalize_github_pages_site import apply_public_site_branding
 
 
-NOTICE = ("試験公開版です。未確認の法令情報や旧サイトへのリンクが含まれます。"
-          "制度の現行性・適用条件は必ず国の原典と指定権者に確認してください。")
+NOTICE = ("試験公開版です。最新の基準・ローカルルール・届出様式は、"
+          "必ず国の原典および所管の指定権者・保険者（自治体）にご確認ください。")
 PILOT = ('<div class="pilot-banner"><strong>Kaigo Rules 試験公開版</strong>'
          '<p>現在の本番とは別の試作品です。法令の現行性・適用条件・自治体の基準を必ず原典で確認してください。'
          'この試作品では印刷・対話操作やサイト内リンクの一部が本番と異なる場合があります。</p></div>')
@@ -43,7 +43,7 @@ class FormalSiteDisplayTest(unittest.TestCase):
             contents = {name: (root / name).read_text(encoding="utf-8") for name in pages}
             for content in contents.values():
                 self.assertIn('name="robots" content="noindex', content)
-                self.assertIn("制度の現行性・適用条件は必ず国の原典と指定権者に確認してください。", content)
+                self.assertIn("最新の基準・ローカルルール・届出様式は、必ず国の原典および所管の指定権者・保険者（自治体）にご確認ください。", content)
                 self.assertNotIn("一般公開していません", content)
                 self.assertNotIn("現在の本番とは別の試作品です。", content)
             self.assertIn('href="./databases/search/index.html"', contents["index.html"])
