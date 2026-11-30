@@ -99,7 +99,11 @@ def build(root: Path = ROOT) -> dict:
                 parser.feed(src.read_text(encoding="utf-8"))
                 if not parser.finished or parser.article_depth != 0:
                     raise RuntimeError("A complete handbook article was not found")
-                article = "".join(parser.chunks)
+                article = "".join(parser.chunks).replace(
+                    '<p class="handbook-working-note">未確認の説明を含みます。条件・例外と確認状況を読み、判断前に国の原典を確認してください。条例・規則や届出様式は、事業所を所管する指定権者の案内で確認できます。</p>',
+                    "",
+                    1,
+                )
                 if pilot.html.escape(title, quote=False) not in article or "<script" in article or "__next" in article:
                     raise RuntimeError("Handbook content or sanitization mismatch")
                 dest = out / "handbook" / service_id / (slug + ".html")
