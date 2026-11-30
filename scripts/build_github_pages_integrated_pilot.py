@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STATIC_FILES = {
     "index.html", "app.mjs", "search.mjs", "rank-core.mjs", "style.css",
     "services.json", "global.json", "global.json.gz", "load-json.mjs", "qa.html", "qa-app.mjs", "qa-projection.mjs",
-    "qa-core.mjs", "qa-options.json",
+    "qa-core.mjs", "qa-options.json", "qa.json", "qa.json.gz",
 }
 GROUPS = {"law", "ordinance", "unitPrice", "delegated", "notice", "qa"}
 ROW_FIELDS = {"id", "title", "href", "excerpt", "excerptField", "sourceUrl", "serviceId",
@@ -100,6 +100,17 @@ def integrate(handbook_dir: Path, search_dir: Path, *, with_information: bool = 
         raise RuntimeError("Invalid compressed search dataset") from error
     if inflated != raw_global:
         raise RuntimeError("Compressed search dataset does not match the scanned original")
+    raw_qa = (source / "qa.json").read_bytes()
+    try:
+        with gzip.open(source / "qa.json.gz", "rb") as stream:
+            inflated_qa = stream.read(len(raw_qa) + 1)
+    except (OSError, EOFError) as error:
+        raise RuntimeError("Invalid compressed Q&A dataset") from error
+    if inflated_qa != raw_qa:
+        raise RuntimeError("Compressed Q&A dataset does not match the scanned original")
+    qa_payload = json.loads(raw_qa.decode("utf-8"))
+    if not isinstance(qa_payload, dict) or set(qa_payload) != {"qa"} or qa_payload["qa"] != json.loads(raw_global.decode("utf-8"))["qa"]:
+        raise RuntimeError("Q&A dataset does not match global search Q&A rows")
     nested_expected = set()
     if "qa-details" in detail_dirs:
         rows = json.loads((source / "global.json").read_text(encoding="utf-8"))["qa"]
@@ -207,19 +218,44 @@ def integrate(handbook_dir: Path, search_dir: Path, *, with_information: bool = 
     text = root_page.read_text(encoding="utf-8")
     if text.count("</article>") != 1:
         raise RuntimeError("Unexpected handbook index structure")
+    has_legislation = (out / "legislation" / "index.html").is_file()
+    db_index_items = [
+        '<li><a href="./search/index.html">制度DBを横断検索する</a><p>介護保険法・基準省令・通知・国Q&amp;A・一単位単価などを横断検索します。</p></li>',
+        '<li><a href="./search/qa.html">国Q&amp;Aを探す</a><p>厚生労働省の介護保険最新情報・Q&amp;Aを検索します。</p></li>',
+    ]
+    if has_legislation:
+        db_index_items.append('<li><a href="../legislation/index.html">法令等を条文順で読む</a><p>介護保険法・基準省令・通知・報酬基準をサービス別に絞り込んで閲覧します。</p></li>')
+    if with_information:
+        db_index_items.append('<li><a href="../fees/index.html">通所介護の報酬DB</a><p>通所介護の報酬基準・算定項目を確認します。</p></li>')
+        db_index_items.append('<li><a href="../fees/guidance/index.html">通所介護の報酬案内</a><p>算定上の留意事項を確認します。</p></li>')
+        db_index_items.append('<li><a href="../sources/index.html">公式資料と出典</a><p>収載している公式資料の台帳と確認範囲を確認します。</p></li>')
+    db_index_body = (
+        '<article class="handbook-page"><p><a href="../index.html">← サービス別手引へ戻る</a></p>'
+        '<h1>制度DBの入口</h1>'
+        '<p class="home-intro">法令・基準省令・解釈通知・国Q&amp;A・報酬関連資料の入口をまとめています。</p>'
+        '<nav class="home-actions" aria-label="制度DB一覧"><ul>' + "".join(db_index_items) + '</ul></nav></article>'
+    )
+    (out / "databases" / "index.html").write_text(
+        handbook.pilot.html_page("制度DBの入口", db_index_body, "../styles.css"),
+        encoding="utf-8",
+    )
     information_links = (
-        '<p><a href="./overview/index.html">制度の全体像</a> / '
-        '<a href="./guide/index.html">使い方ガイド</a> / '
-        '<a href="./sources/index.html">公式資料と出典</a> / '
-        '<a href="./handbook-sources/index.html">手引の出典</a> / '
-        '<a href="./fees/index.html">通所介護の報酬DB</a> / '
-        '<a href="./fees/guidance/index.html">通所介護の報酬案内</a></p>'
+        '<nav class="home-footer-links" aria-label="関連資料・ガイド"><h2 class="home-section-heading">関連資料・ガイド</h2><ul>'
+        '<li><a href="./databases/index.html">制度DBの入口</a></li>'
+        '<li><a href="./overview/index.html">制度の全体像</a></li>'
+        '<li><a href="./guide/index.html">使い方ガイド</a></li>'
+        '<li><a href="./sources/index.html">公式資料と出典</a></li>'
+        '<li><a href="./handbook-sources/index.html">手引の出典</a></li>'
+        '<li><a href="./fees/index.html">通所介護の報酬DB</a></li>'
+        '<li><a href="./fees/guidance/index.html">通所介護の報酬案内</a></li>'
+        '</ul></nav>'
         if with_information else ""
     )
     search_links = (
-        '<nav class="home-actions" aria-labelledby="home-resources"><h2 id="home-resources">制度や資料を調べる</h2><ul>'
+        '<nav class="home-actions" aria-labelledby="home-resources"><h2 id="home-resources" class="home-section-heading">制度や資料を調べる</h2><ul>'
         '<li><a href="./databases/search/index.html">制度DBを横断検索する</a><p>法令・通知・報酬などを調べる</p></li>'
         '<li><a href="./databases/search/qa.html">国Q&amp;Aを探す</a><p>厚生労働省のQ&amp;Aを調べる</p></li>'
+        + ('<li><a href="./legislation/index.html">法令等を条文順で読む</a><p>法令・省令・通知・報酬基準を条文順に閲覧する</p></li>' if has_legislation else '')
         + ('<li><a href="./start/index.html">はじめての方へ</a><p>資料の見方と確認手順</p></li>' if with_information else '')
         + '</ul></nav>'
     )

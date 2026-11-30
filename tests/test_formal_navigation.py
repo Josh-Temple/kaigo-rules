@@ -343,7 +343,7 @@ class FeeNavigationTest(unittest.TestCase):
             '          matches.slice(0, 3).map((r) => r.regionClass + "：" + r.unitPrice.toFixed(2) + "円").join("、") +\n'
             '          (matches.length > 3 ? " ほか" : "")));\n'
             '        card.append(element("p", "現行性：公開条件を満たした現行資料" +\n'
-            '          (first.checkedAt ? " / 公式表示確認日：" + first.checkedAt : "")));')
+            '          (first.checkedAt ? " / 公式表示確認日：" + first.checkedAt : "")));' + '\n  services = await json("services.json");')
         (search / 'qa-app.mjs').write_text('''    const link = element("a", item.question);
     link.href = localDetails
       ? "./qa-details/" + encodeURIComponent(item.id) + (current.reader ? "/reader.html" : "/index.html")
@@ -351,8 +351,10 @@ class FeeNavigationTest(unittest.TestCase):
         result = rewrite(self.root)
         code = (search / 'app.mjs').read_text()
         self.assertEqual(result['search_scripts_changed'], 2)
-        self.assertIn(hashlib.sha256(identifier.encode()).hexdigest() + '.html', code)
-        self.assertIn(hashlib.sha256(criterion.encode()).hexdigest() + '.html', code)
+        record_links_text = (search / 'record-links.json').read_text()
+        self.assertIn('json("record-links.json")', code)
+        self.assertIn(hashlib.sha256(identifier.encode()).hexdigest() + '.html', record_links_text)
+        self.assertIn(hashlib.sha256(criterion.encode()).hexdigest() + '.html', record_links_text)
         self.assertIn('厚生労働省の告示', code)
         self.assertIn('詳細ページ未収載', code)
         self.assertIn('資料上の分類：', code)

@@ -166,7 +166,6 @@ def build(out: Path, corpus: Path = ROOT / "data/legal-browser.generated.json") 
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>法令等を条文順で読む — 静的移行検証</title>
 <link rel="stylesheet" href="../databases/search/style.css">
-<style>main{max-width:920px;margin:auto;padding:1.5rem}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}label{display:grid;gap:5px}input,select,button{padding:9px;font:inherit;min-height:44px}.legal-row{border-top:1px solid #bbb;padding:16px 0}.legal-row h2{margin:0;font-size:1.15rem}.excerpt{white-space:pre-wrap;overflow-wrap:anywhere}.source{color:#555}nav{display:flex;gap:12px;align-items:center;justify-content:center}</style>
 </head><body><main><p><a href="../index.html">サービス別手引へ戻る</a></p>
 <h1>法令等を条文順で読む</h1><p>介護保険法・基準省令・通知・報酬基準をサービス別に絞り込めます。</p>
 <p>収載資料には人手確認前の部分があります。準用・読替え・例外・施行日や自治体ごとの取扱いは公式原典で確認してください。</p>

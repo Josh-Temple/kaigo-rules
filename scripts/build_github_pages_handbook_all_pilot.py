@@ -133,7 +133,7 @@ def build(root: Path = ROOT) -> dict:
         for group in groups:
             units = []
             for unit in group['units']:
-                links = [f'<a href="./services/{sid}/index.html">{pilot.escape(labels[sid])}</a>' for sid in unit['service_ids']]
+                links = [f'<a href="./services/{sid}/index.html">{pilot.escape(labels[sid])}</a>' + ('<span class="service-badge">詳細解説あり</span>' if sid == 'dayservice' else '') for sid in unit['service_ids']]
                 units.append('<li>' + ''.join(
                     f'<div class="service-option">{"<span class=preventive-label>介護予防：</span>" if i else ""}{link}</div>'
                     for i, link in enumerate(links)
@@ -142,12 +142,13 @@ def build(root: Path = ROOT) -> dict:
                             f'<p>{pilot.escape(group["description"])}</p><ul>{"".join(units)}</ul></section>')
         index = ('<article class="handbook-page"><h1>サービス別手引</h1>'
                  '<p class="home-intro">全国の自治体・介護事業者向けに、国の基準と関連資料をサービス別に整理しています。</p>'
-                 '<h2 class="home-section-heading">サービスを探す</h2><div class="service-filter" hidden><label for="service-name">サービス名で絞り込む</label>'
+                 '<h2 class="home-section-heading">サービスを探す</h2><div class="service-filter"><label for="service-name">サービス名で絞り込む</label>'
                  '<input id="service-name" type="search" placeholder="例：デイサービス、特養、看多機">'
-                 '<button type="button" hidden>絞り込みを解除</button><p id="service-filter-status" role="status"></p></div>'
+                 '<button type="button" hidden>絞り込みを解除</button><p id="service-filter-status" role="status"></p>'
+                 '<noscript><p class="meta">※サービス名の絞り込みはJavaScript有効時に利用できます。</p></noscript></div>'
                  '<p>名前が分からない場合は、種類から探せます。</p>'
                  '<nav class="service-groups" aria-label="サービスの種類"><ul>' + group_nav + '</ul></nav>'
-                 + '<!-- search-links -->' + ''.join(sections) + '</article>')
+                 + ''.join(sections) + '<!-- search-links --></article>')
         (out / "index.html").write_text(pilot.html_page("サービス別手引", index, "./styles.css"), encoding="utf-8")
         files = [p for p in out.rglob("*") if p.is_file()]
         return {"directory": str(out), "services": len(services), "chapters": len(pages),

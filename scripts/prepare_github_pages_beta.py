@@ -14,16 +14,32 @@ FALSE_PRIVATE = "静的移行の検証版（一般公開していません）"
 BETA_LABEL = "Kaigo Rules 試験公開版"
 NOTICE = ("試験公開版です。未確認の法令情報や旧サイトへのリンクが含まれます。"
           "制度の現行性・適用条件は必ず国の原典と指定権者に確認してください。")
-def site_header(home: str) -> str:
+NAV_TARGETS = (
+    ("index.html", "サービス別手引"),
+    ("databases/search/index.html", "制度DB検索"),
+    ("databases/search/qa.html", "国Q&amp;A"),
+    ("legislation/index.html", "条文順"),
+    ("start/index.html", "はじめての方へ"),
+)
+
+
+def site_header(prefix: str, available: set[str] | None = None) -> str:
+    home = prefix + "index.html"
+    links = [
+        f'<a href="{prefix}{target}">{label}</a>'
+        for target, label in NAV_TARGETS
+        if available is None or target in available
+    ]
+    nav_html = (
+        '<nav class="site-nav" aria-label="主要メニュー">' + "".join(links) + "</nav>"
+        if links else ""
+    )
     return (
-        '<header style="background:#16263a;color:#fff;border-bottom:3px solid #4078ae">'
-        '<div style="box-sizing:border-box;max-width:1050px;margin:0 auto;padding:12px 18px">'
-        f'<a href="{home}" style="display:inline-block;padding:6px 0;color:inherit;'
-        'font:700 20px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:.2em">'
-        + BETA_LABEL + '</a></div></header>'
-        '<aside role="note" aria-label="制度情報の利用上の注意" style="background:#f3f5f7;color:#263443">'
-        '<p style="box-sizing:border-box;max-width:1050px;margin:0 auto;padding:10px 18px;'
-        'font:normal 14px/1.65 system-ui,sans-serif">' + NOTICE + '</p></aside>'
+        '<header class="site-header"><div class="site-header-inner">'
+        f'<a class="site-brand" href="{home}">' + BETA_LABEL + "</a>"
+        + nav_html + "</div></header>"
+        '<aside class="site-caution" role="note" aria-label="制度情報の利用上の注意">'
+        "<p>" + NOTICE + "</p></aside>"
     )
 
 
@@ -41,6 +57,7 @@ def prepare(root: Path) -> dict:
     changed=0
     private_replaced=0
     noindex_count=0
+    available_nav = {target for target, _ in NAV_TARGETS if (root / target).is_file()}
     for page in files:
         source=page.read_text(encoding="utf-8")
         if 'name="robots" content="noindex' not in source:
@@ -51,11 +68,11 @@ def prepare(root: Path) -> dict:
         # The beta banner is written to every page, including ones with no
         # previous private-preview label.
         depth=len(page.relative_to(root).parts)-1
-        home=("../"*depth or "./")+"index.html"
-        content, n=BODY.subn(lambda m: m.group(0)+site_header(home),content,count=1)
+        prefix="../"*depth or "./"
+        content, n=BODY.subn(lambda m: m.group(0)+site_header(prefix, available_nav),content,count=1)
         if n!=1 or FALSE_PRIVATE in content:
             raise RuntimeError("Cannot visibly identify beta output: "+page.name)
-        report = ('<footer style="padding:1rem"><a href="https://github.com/Josh-Temple/kaigo-rules/issues/new">内容の誤り・更新漏れを報告</a>（該当ページのURLをお知らせください。個人情報は記載しないでください。）</footer>')
+        report = ('<footer class="site-footer"><a href="https://github.com/Josh-Temple/kaigo-rules/issues/new">内容の誤り・更新漏れを報告</a>（該当ページのURLをお知らせください。個人情報は記載しないでください。）</footer>')
         content = re.sub(r"</body\s*>", lambda m: report + m.group(0), content, count=1, flags=re.I)
         if content!=source:
             page.write_text(content,encoding="utf-8")

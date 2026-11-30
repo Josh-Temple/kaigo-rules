@@ -36,6 +36,45 @@ EXPECTED_FEE_VERSION_LABELS = (
 )
 
 
+
+ROBOTS_NOINDEX = "User-agent: *\nDisallow: /\n"
+
+
+def write_robots_txt(root: Path, *, allow_indexing: bool = False, sitemap_url: str = "") -> Path:
+    """Write robots.txt aligned with the site's current noindex policy."""
+    dest = root / "robots.txt"
+    if allow_indexing:
+        lines = ["User-agent: *", "Allow: /"]
+        if sitemap_url:
+            lines.append(f"Sitemap: {sitemap_url}")
+        dest.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    else:
+        dest.write_text(ROBOTS_NOINDEX, encoding="utf-8")
+    return dest
+
+
+def write_sitemap_xml(root: Path, base_url: str) -> Path:
+    """Generate a static sitemap.xml for use once independent review lifts noindex."""
+    from xml.sax.saxutils import escape as xml_escape
+
+    base = base_url.rstrip("/") + "/"
+    urls = sorted(
+        base + p.relative_to(root).as_posix()
+        for p in root.rglob("*.html")
+        if not p.is_symlink()
+    )
+    entries = "".join(f"  <url><loc>{xml_escape(u)}</loc></url>\n" for u in urls)
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + entries
+        + "</urlset>\n"
+    )
+    dest = root / "sitemap.xml"
+    dest.write_text(xml, encoding="utf-8")
+    return dest
+
+
 def apply_public_site_branding(root: Path, expected_html_count: int) -> dict[str, int | bool]:
     """Remove public-beta wording while preserving unverified-source warnings and noindex."""
     updated = 0
@@ -186,6 +225,7 @@ def finalize_site(build_log: Path, source_sha: str, github_output: Path | None =
     print("PUBLICATION_BOUNDARY:", boundary.stdout.strip())
 
     (root / ".nojekyll").touch()
+    write_robots_txt(root, allow_indexing=False)
     if github_output is not None:
         with github_output.open("a", encoding="utf-8") as out:
             out.write(f"path={root}\n")
