@@ -21,9 +21,9 @@ from scripts.audit_github_pages_migration_readiness import inspect
 from scripts.handbook_reader_enhancements import READER_ENHANCEMENTS
 
 PREVIOUS_LABEL = "Kaigo Rules 試験公開版"
-PREVIOUS_NOTICE = "試験公開版です。未確認の法令情報や旧サイトへのリンクが含まれます。"
-CURRENT_NOTICE = "制度情報の確認状況は項目ごとに異なり、未確認の情報を含みます。"
-REQUIRED_CAUTION = "制度の現行性・適用条件は必ず国の原典と指定権者に確認してください。"
+PREVIOUS_NOTICE = "試験公開版です。最新の基準・ローカルルール・届出様式は、必ず国の原典および所管の指定権者・保険者（自治体）にご確認ください。"
+CURRENT_NOTICE = "最新の基準・ローカルルール・届出様式は、必ず国の原典および所管の指定権者・保険者（自治体）にご確認ください。"
+REQUIRED_CAUTION = CURRENT_NOTICE
 OBSOLETE_BANNER = (
     '<div class="pilot-banner"><strong>Kaigo Rules</strong>'
     "<p>現在の本番とは別の試作品です。法令の現行性・適用条件・自治体の基準を必ず原典で確認してください。"

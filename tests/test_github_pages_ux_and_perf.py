@@ -18,7 +18,7 @@ class GitHubPagesUxAndPerfTest(unittest.TestCase):
         required_selectors = (
             ".site-header",
             ".site-nav",
-            ".site-caution",
+            ".site-footer-caution",
             ".site-footer",
             ".handbook-breadcrumb",
             ".handbook-topic-navigation",
@@ -36,7 +36,7 @@ class GitHubPagesUxAndPerfTest(unittest.TestCase):
 
     def test_search_style_matches_unified_shell(self):
         db_css = (Path(__file__).resolve().parents[1] / "experiments/github-pages-db/style.css").read_text(encoding="utf-8")
-        for token in (".site-header", ".site-nav", ".site-caution", ".site-footer", "max-width: 1050px", ".legal-row"):
+        for token in (".site-header", ".site-nav", ".site-footer-caution", ".site-footer", "max-width: 1050px", ".legal-row"):
             self.assertIn(token, db_css)
 
     def test_prepare_beta_adds_class_based_header_nav_only_for_existing_targets(self):
@@ -62,6 +62,8 @@ class GitHubPagesUxAndPerfTest(unittest.TestCase):
             self.assertIn('class="site-header"', home)
             self.assertIn('class="site-nav"', home)
             self.assertIn('class="site-footer"', home)
+            self.assertIn('class="site-footer-caution"', home)
+            self.assertNotIn('class="site-caution"', home)
             self.assertIn('href="./legislation/index.html"', home)
             self.assertIn('href="../index.html"', leg)
             self.assertNotIn('href="./start/index.html"', home)
