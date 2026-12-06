@@ -87,7 +87,7 @@
     "publisher": "厚生労働省",
     "url": "https://www.mhlw.go.jp/content/12300000/000869798.pdf",
     "status": "partial_source",
-    "note": "病院・診療所・訪問看護ステーションとの連携による看護職員確保の取扱いを確認できる改正資料。"
+    "note": "病院・診療所・訪問看護ステーションとの連携による看護職員確保の取扱いを確認できる改正資料。同一PDF（000869798.pdf）を mhlw-2021-interpretation-redline としても登録している。意図的な別名登録（エイリアス）であり、統合しない。"
   },
   {
     "id": "mhlw-regional-dayservice-overview",
@@ -114,7 +114,7 @@
     "publisher": "厚生労働省",
     "url": "https://www.mhlw.go.jp/content/12300000/000869798.pdf",
     "status": "partial_source",
-    "note": "BCP、感染症対策、虐待防止等の改正後文を確認できる新旧対照表。現行統合全文ではないため、当サイトでは部分ソースとして扱う。"
+    "note": "BCP、感染症対策、虐待防止等の改正後文を確認できる新旧対照表。現行統合全文ではないため、当サイトでは部分ソースとして扱う。同一PDF（000869798.pdf）を mhlw-interpretation-nurse-linkage としても登録している。意図的な別名登録（エイリアス）であり、統合しない。"
   },
   {
     "id": "mhlw-r6-reform-landing",
@@ -387,9 +387,9 @@
   {
     "id": "mhlw-care-business-financial-db-manual-v1-20",
     "layer": "全国共通マニュアル・様式",
-    "title": "介護サービス事業者経営情報データベースシステム操作マニュアル（介護事業所向け、詳細版） v1.20",
+    "title": "介護サービス事業者経営情報データベースシステム操作マニュアル（介護事業所向け、詳細版） v2.10",
     "publisher": "厚生労働省",
-    "url": "https://www.mhlw.go.jp/content/12300000/001470543.pdf",
+    "url": "https://www.mhlw.go.jp/content/12300000/001761990.pdf",
     "status": "registry"
   }
 ]
