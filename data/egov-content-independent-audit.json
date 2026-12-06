@@ -54,7 +54,7 @@
     "data/care-insurance-act-corpus-scope.json": "4fc5aee80c44eb4e228f8ffd3e913c92b162f99a",
     "data/care-insurance-act-nodes.json": "046da7e5a3ba1241d713ecf7eca089e55bb455e3",
     "data/care-insurance-act-relations.json": "6cfb17acea1e2c546bf11e63f902ebcb7b1404ea",
-    "data/care-insurance-act-meta.json": "ab30a2670c79f841ae743089e500582d8f3c756b",
+    "data/care-insurance-act-meta.json": "3c2d27a09b9bd011feefa9f744de24aae364d222",
     "scripts/verify_egov_content_independent.py": "bc496d4d3c78b97225d55948f5c5e4049174b913"
   },
   "conclusion": "Source-derived official text, stable node IDs, parent structure and containment matched live e-Gov XML using an independent XML parser. The Care Insurance Act check covers the shared service-foundation corpus; service applicability remains in separate service scope/index files.",

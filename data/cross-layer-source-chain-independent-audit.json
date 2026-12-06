@@ -131,7 +131,7 @@
     "data/remuneration-current-skeleton.json": "4caef5d7c34c1658e442db137fed20944ebfeb06",
     "data/sources.json": "06779a3f95f48cc6069d1f23bdeccea5dfe82711",
     "scripts/verify_cross_layer_source_chains_independent.py": "e00928729e4675c5143919151bcd10fcacc406b5",
-    "data/care-insurance-act-meta.json": "ab30a2670c79f841ae743089e500582d8f3c756b",
+    "data/care-insurance-act-meta.json": "3c2d27a09b9bd011feefa9f744de24aae364d222",
     "data/remuneration-current-text-meta.json": "81ef0083b42f42062f7f0ec8e215b9ffd392d6d8"
   },
   "conclusion": "One Care Insurance Act fee-authority relation and 17 Article 74 to Ordinance 37 direct day-service standard relations matched fresh primary-source chains.",
