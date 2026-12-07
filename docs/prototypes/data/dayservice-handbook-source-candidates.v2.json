@@ -9,7 +9,7 @@
   "source_provenance": [
     {
       "repository_path": "data/sources.json",
-      "repository_blob_sha": "0f23469ce8a5e8a4c892d820be9d40565b8712f2"
+      "repository_blob_sha": "c4196a88fd734b4666274c2289b9dc2fe28b59a3"
     },
     {
       "repository_path": "data/care-insurance-act-scope.json",
@@ -82,7 +82,7 @@
           "locator_kind": "REPOSITORY_SOURCE_REGISTRY",
           "source_url": "https://www.mhlw.go.jp/stf/kaigo-shinsei.html",
           "repository_path": "data/sources.json",
-          "repository_blob_sha": "0f23469ce8a5e8a4c892d820be9d40565b8712f2",
+          "repository_blob_sha": "c4196a88fd734b4666274c2289b9dc2fe28b59a3",
           "candidate_status": "CANDIDATE",
           "existing_source_status": "registry",
           "existing_record_status": null,
@@ -134,7 +134,7 @@
           "locator_kind": "REPOSITORY_SOURCE_REGISTRY",
           "source_url": "https://www.mhlw.go.jp/stf/kaigo-shinsei.html",
           "repository_path": "data/sources.json",
-          "repository_blob_sha": "0f23469ce8a5e8a4c892d820be9d40565b8712f2",
+          "repository_blob_sha": "c4196a88fd734b4666274c2289b9dc2fe28b59a3",
           "candidate_status": "CANDIDATE",
           "existing_source_status": "registry",
           "existing_record_status": null,
@@ -155,7 +155,7 @@
           "locator_kind": "REPOSITORY_SOURCE_REGISTRY",
           "source_url": "https://www.kaigokensaku.mhlw.go.jp/shinsei/index.php?action_shinsei_static_help=true",
           "repository_path": "data/sources.json",
-          "repository_blob_sha": "0f23469ce8a5e8a4c892d820be9d40565b8712f2",
+          "repository_blob_sha": "c4196a88fd734b4666274c2289b9dc2fe28b59a3",
           "candidate_status": "CANDIDATE",
           "existing_source_status": "registry",
           "existing_record_status": null,
@@ -238,7 +238,7 @@
           "locator_kind": "REPOSITORY_SOURCE_REGISTRY",
           "source_url": "https://www.mhlw.go.jp/content/12404000/001675895.pdf",
           "repository_path": "data/sources.json",
-          "repository_blob_sha": "0f23469ce8a5e8a4c892d820be9d40565b8712f2",
+          "repository_blob_sha": "c4196a88fd734b4666274c2289b9dc2fe28b59a3",
           "candidate_status": "CANDIDATE",
           "existing_source_status": "partial_source",
           "existing_record_status": null,
@@ -259,7 +259,7 @@
           "locator_kind": "REPOSITORY_SOURCE_REGISTRY",
           "source_url": "https://www.mhlw.go.jp/content/001698614.pdf",
           "repository_path": "data/sources.json",
-          "repository_blob_sha": "0f23469ce8a5e8a4c892d820be9d40565b8712f2",
+          "repository_blob_sha": "c4196a88fd734b4666274c2289b9dc2fe28b59a3",
           "candidate_status": "CANDIDATE",
           "existing_source_status": "current_amendment",
           "existing_record_status": null,
@@ -280,7 +280,7 @@
           "locator_kind": "REPOSITORY_SOURCE_REGISTRY",
           "source_url": "https://www.mhlw.go.jp/web/t_doc?dataId=82999404&dataType=0&pageNo=2",
           "repository_path": "data/sources.json",
-          "repository_blob_sha": "0f23469ce8a5e8a4c892d820be9d40565b8712f2",
+          "repository_blob_sha": "c4196a88fd734b4666274c2289b9dc2fe28b59a3",
           "candidate_status": "CANDIDATE",
           "existing_source_status": "verified_source",
           "existing_record_status": null,
