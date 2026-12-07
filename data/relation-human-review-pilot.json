@@ -342,7 +342,7 @@
           "source_status": "partial_source",
           "locator": "PDF p.31「(2)〜(4)（略）」",
           "evidence_type": "prior_number_confirmed",
-          "currentness_caveat": "BCP、感染症対策、虐待防止等の改正後文を確認できる新旧対照表。現行統合全文ではないため、当サイトでは部分ソースとして扱う。"
+          "currentness_caveat": "BCP、感染症対策、虐待防止等の改正後文を確認できる新旧対照表。現行統合全文ではないため、当サイトでは部分ソースとして扱う。同一PDF（000869798.pdf）を mhlw-interpretation-nurse-linkage としても登録している。意図的な別名登録（エイリアス）であり、統合しない。"
         },
         {
           "source_id": "mhlw-interpretation-html",
@@ -450,7 +450,7 @@
           "source_status": "partial_source",
           "locator": "PDF p.31「(2)〜(4)（略）」",
           "evidence_type": "prior_number_confirmed",
-          "currentness_caveat": "BCP、感染症対策、虐待防止等の改正後文を確認できる新旧対照表。現行統合全文ではないため、当サイトでは部分ソースとして扱う。"
+          "currentness_caveat": "BCP、感染症対策、虐待防止等の改正後文を確認できる新旧対照表。現行統合全文ではないため、当サイトでは部分ソースとして扱う。同一PDF（000869798.pdf）を mhlw-interpretation-nurse-linkage としても登録している。意図的な別名登録（エイリアス）であり、統合しない。"
         },
         {
           "source_id": "mhlw-interpretation-html",

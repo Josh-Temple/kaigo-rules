@@ -226,7 +226,7 @@
             "publisher": "厚生労働省",
             "url": "https://www.mhlw.go.jp/content/12300000/000869798.pdf",
             "source_status": "partial_source",
-            "source_note": "BCP、感染症対策、虐待防止等の改正後文を確認できる新旧対照表。現行統合全文ではないため、当サイトでは部分ソースとして扱う。"
+            "source_note": "BCP、感染症対策、虐待防止等の改正後文を確認できる新旧対照表。現行統合全文ではないため、当サイトでは部分ソースとして扱う。同一PDF（000869798.pdf）を mhlw-interpretation-nurse-linkage としても登録している。意図的な別名登録（エイリアス）であり、統合しない。"
           }
         ]
       },
@@ -410,7 +410,7 @@
             "publisher": "厚生労働省",
             "url": "https://www.mhlw.go.jp/content/12300000/000869798.pdf",
             "source_status": "partial_source",
-            "source_note": "BCP、感染症対策、虐待防止等の改正後文を確認できる新旧対照表。現行統合全文ではないため、当サイトでは部分ソースとして扱う。"
+            "source_note": "BCP、感染症対策、虐待防止等の改正後文を確認できる新旧対照表。現行統合全文ではないため、当サイトでは部分ソースとして扱う。同一PDF（000869798.pdf）を mhlw-interpretation-nurse-linkage としても登録している。意図的な別名登録（エイリアス）であり、統合しない。"
           }
         ]
       },
@@ -1690,7 +1690,7 @@
             "publisher": "厚生労働省",
             "url": "https://www.mhlw.go.jp/content/12300000/000869798.pdf",
             "source_status": "partial_source",
-            "source_note": "病院・診療所・訪問看護ステーションとの連携による看護職員確保の取扱いを確認できる改正資料。"
+            "source_note": "病院・診療所・訪問看護ステーションとの連携による看護職員確保の取扱いを確認できる改正資料。同一PDF（000869798.pdf）を mhlw-2021-interpretation-redline としても登録している。意図的な別名登録（エイリアス）であり、統合しない。"
           },
           {
             "source_id": "mhlw-qa",

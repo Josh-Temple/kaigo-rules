@@ -5,9 +5,9 @@ from html.parser import HTMLParser
 ROOT=Path(__file__).resolve().parents[1]
 HTML=(ROOT/"docs/prototypes/dayservice-handbook.html").read_text(encoding="utf-8")
 PATHS={
-"docs/prototypes/data/dayservice-handbook-source-candidates.v2.json":"9cb420b80dfeb5407ceb1fea49aae06a065d978d",
+"docs/prototypes/data/dayservice-handbook-source-candidates.v2.json":"db1e00febeb027e7a75300445472b4cadfe2cd41",
 "docs/prototypes/data/dayservice-handbook-drafts.v1.json":"0383262867e38e9a0bf20ad07463b575ab8531a8",
-"data/sources.json":"0f23469ce8a5e8a4c892d820be9d40565b8712f2",
+"data/sources.json":"c4196a88fd734b4666274c2289b9dc2fe28b59a3",
 "data/care-insurance-act-scope.json":"8af02781b721c811b377ff0525f74ba64646181d",
 "data/qa-items.json":"1b07808d1afe66ed4799fce4053c5cd8412b37a0",
 "data/notice-current-skeleton.json":"77f656242eb2d5c9a5bd1d6e5d0d581813e51630",

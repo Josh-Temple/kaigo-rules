@@ -11,7 +11,7 @@ CANDIDATES = ROOT / "docs/prototypes/data/dayservice-handbook-source-candidates.
 BASE = "c6e61a44a8287f020d56e1c22d63ad2b74a08b89"
 SECTIONS = ("designation", "notifications", "national_qa", "sources_and_history")
 FILES = {
-    "data/sources.json": "0f23469ce8a5e8a4c892d820be9d40565b8712f2",
+    "data/sources.json": "c4196a88fd734b4666274c2289b9dc2fe28b59a3",
     "data/care-insurance-act-scope.json": "8af02781b721c811b377ff0525f74ba64646181d",
     "data/qa-items.json": "1b07808d1afe66ed4799fce4053c5cd8412b37a0",
     "data/notice-current-skeleton.json": "77f656242eb2d5c9a5bd1d6e5d0d581813e51630",
