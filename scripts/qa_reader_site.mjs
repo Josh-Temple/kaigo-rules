@@ -139,7 +139,7 @@ try {
       const firstStaffingTopic = await page.locator('.dayservice-reading-topic').first().getAttribute('id');
       for (const role of ['life-counselor', 'care-worker']) {
         const targetId = `staffing-role-${role}-example`;
-        await page.locator(`#staffing-role-navigation a[href="#${targetId}"]`).click();
+        await page.locator(`.handbook-role-navigation a[href="#${targetId}"]`).click();
         await page.waitForFunction(id => {
           const top = document.getElementById(id)?.getBoundingClientRect().top;
           return top !== undefined && top >= -2 && top < innerHeight / 2;
@@ -309,7 +309,7 @@ try {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(origin + '/services/dayservice');
     await page.locator('.handbook-staffing-entry a').click();
-    await page.locator('#staffing .handbook-role-navigation a[href="#staffing-role-nurse"]').click();
+    await page.locator('#staffing #staffing-role-navigation a[href="#staffing-role-nurse"]').click();
     await page.screenshot({ path: path.join(output, 'dayservice-nurse-390.png') });
     const nurseQa = page.locator('#staffing-role-nurse-qa');
     const nurseContractQa = nurseQa.locator('[data-qa-id="qa.mhlw.d9a7f5b49c1ba8a9326e"]');
