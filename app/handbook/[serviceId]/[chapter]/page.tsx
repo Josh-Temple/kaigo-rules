@@ -30,7 +30,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ servic
     <p className="handbook-working-note">未確認の説明を含みます。条件・例外と確認状況を読み、判断前に国の原典を確認してください。条例・規則や届出様式は、事業所を所管する指定権者の案内で確認できます。</p>
     <HandbookNavigation service={service} current={chapter.section_id} />
     <HandbookChapterContent service={service} chapter={chapter} full />
-    <nav className={service.service_id === "dayservice" ? "handbook-inline-links handbook-chapter-sequence" : "handbook-inline-links"} aria-label="前後の章">
+    <nav className="handbook-inline-links handbook-chapter-sequence" aria-label="前後の章">
       {previous ? <Link href={handbookChapterHref(service.service_id, previous.section_id)}>← {previous.title}</Link> : null}
       <Link href={`/services/${service.service_id}`}>目次へ</Link>
       {next ? <Link href={handbookChapterHref(service.service_id, next.section_id)}>{next.title} →</Link> : null}

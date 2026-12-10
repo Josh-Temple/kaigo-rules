@@ -244,7 +244,7 @@ export default function DayserviceHandbookChapter({ chapter, full }: { service: 
     <p className="eyebrow">第{String(chapter.number).padStart(2, "0")}章</p>
     {!full ? <h2><Link href={href}>{chapter.title}</Link></h2> : null}
     {isStaffing ? <StaffingRoleOverview full={full} id={navigationId} /> : <p className="dayservice-chapter-intro">{dayserviceChapterIntros[chapter.section_id]}</p>}
-    {full && !isStaffing ? <p className="handbook-return-link"><Link href={`/services/dayservice#${chapter.section_id}`}>通所介護の手引に戻る</Link></p> : null}
+    {full ? <p className="handbook-return-link"><Link href={`/services/dayservice#${chapter.section_id}`}>通所介護の手引に戻る</Link></p> : null}
     {chapter.section_id === "additions" ? <aside className="dayservice-priority-additions" aria-label="まず確認したい加算">
       <p><strong>まず確認したい加算</strong></p>
       <ul>
