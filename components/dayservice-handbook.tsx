@@ -1,25 +1,11 @@
 import Link from "next/link";
 import { handbookChapterHref, type HandbookChapter, type ServiceHandbookData } from "../lib/working-handbook";
-import { dayserviceChapterGroups, dayserviceChapterIntros, dayserviceStaffingTopics, dayserviceQa, dayserviceQaIndex, nationalSourceUrl, readerExcerpt, type ReaderReference, type ReaderTopic } from "../lib/handbook/dayservice-national-reader";
-import { sourceTextParagraphs } from "../lib/handbook/dayservice-reader-editorial";
-import { basicFeeTable, dayserviceAppliedText, type FeeTableRow } from "../lib/handbook/dayservice-source-layout";
+import { dayserviceChapterGroups, dayserviceChapterIntros, dayserviceStaffingTopics, dayserviceQa, dayserviceQaIndex, type ReaderReference, type ReaderTopic } from "../lib/handbook/dayservice-national-reader";
+import { basicFeeTable, dayserviceAppliedText } from "../lib/handbook/dayservice-source-layout";
 import HandbookChecklist from "./handbook-checklist";
 import HandbookPrint from "./handbook-print";
 import DayserviceTreatmentImprovement2026 from "./dayservice-treatment-improvement-2026";
-
-function OriginalText({ text }: { text: string }) {
-  return <div className="dayservice-original">{sourceTextParagraphs(text).map((paragraph, index) => paragraph.trim() ? <p key={index} className={/^[\s]*[・※①-⑳一二三四五六七八九十イロハニホヘトア-オ（(]/u.test(paragraph) ? "dayservice-source-item" : undefined}>{paragraph}</p> : null)}</div>;
-}
-
-function FeeTable({ title, rows }: { title: string; rows: FeeTableRow[] }) {
-  return <><p className="dayservice-table-help">表は横にスクロールできます。</p>
-    <div className="dayservice-table-scroll" role="region" aria-label={`${title}の単位数表`} tabIndex={0}>
-      <table className="dayservice-fee-table"><caption><span>{title}（単位）</span></caption>
-        <thead><tr><th scope="col">所要時間</th>{[1, 2, 3, 4, 5].map(care => <th scope="col" key={care}>要介護{care}</th>)}</tr></thead>
-        <tbody>{rows.map(row => <tr key={row.duration}><th scope="row">{row.duration}</th>{row.units.map((unit, index) => <td key={index}>{unit}</td>)}</tr>)}</tbody>
-      </table>
-    </div></>;
-}
+import { NationalQaCard, OfficialLink, ReaderExcerptCard, StaffingRoleOverview } from "./national-reader-primitives";
 
 function LifeCounselorExample() {
   return <aside className="handbook-calculation-example" aria-label="生活相談員の勤務時間の計算例">
@@ -96,41 +82,20 @@ function ExtensionTimingExample() {
   </figure>;
 }
 
-function OfficialLink({ url, children }: { url: string; children: React.ReactNode }) {
-  const href = nationalSourceUrl(url);
-  return href ? <a href={href} target="_blank" rel="noopener noreferrer">{children} ↗</a> : <span>出典リンクを確認中</span>;
-}
-
 function Excerpt({ reference, showCaution = true, showSourceTitle = true, showLabel = true }: { reference: ReaderReference; showCaution?: boolean; showSourceTitle?: boolean; showLabel?: boolean }) {
-  const excerpt = readerExcerpt(reference);
-  const table = reference.family === "fee" ? basicFeeTable(excerpt.text) : null;
-  const applied = excerpt.readAcross ? dayserviceAppliedText(excerpt.id, excerpt.text) : null;
-  return <div className="dayservice-excerpt" data-source-id={excerpt.id}>
-    <p className="dayservice-excerpt-label">{showLabel && !table ? <strong>{excerpt.label}</strong> : null}{!showLabel || table || excerpt.label !== excerpt.locator ? <span>{excerpt.locator}</span> : null}</p>
-    {showCaution && excerpt.caution ? <p className="handbook-role-warning dayservice-source-caution">{excerpt.caution}</p> : null}
-    {applied ? <>
-      <p className="dayservice-read-across">第105条の準用・読替えに沿い、サービス名等を通所介護に置き換えた表示です。<Link href="/rules/105?service=dayservice">準用の規定を確認</Link></p>
-      <div className="dayservice-applied-text"><OriginalText text={applied} /></div>
-      <details className="dayservice-original-details"><summary>読替え前の原文を確認する</summary><blockquote><OriginalText text={excerpt.text} /></blockquote></details>
-    </> : table ? <>
-      <FeeTable title={excerpt.label} rows={table} />
-      <details className="dayservice-original-details"><summary>表の元となる告示の原文を確認する</summary><blockquote><OriginalText text={excerpt.text} /></blockquote></details>
-    </> : <blockquote><OriginalText text={excerpt.text} /></blockquote>}
-    <div className="dayservice-source-citation">{showSourceTitle ? <span>{excerpt.sourceTitle}</span> : null}
-      <ul>{excerpt.links.map(link => <li key={link.url}><OfficialLink url={link.url}>{link.label}</OfficialLink></li>)}</ul>
-    </div>
-  </div>;
+  return <ReaderExcerptCard
+    reference={reference}
+    showCaution={showCaution}
+    showSourceTitle={showSourceTitle}
+    showLabel={showLabel}
+    parseFeeTable={basicFeeTable}
+    resolveAppliedText={dayserviceAppliedText}
+    readAcrossNotice={{ message: "第105条の準用・読替えに沿い、サービス名等を通所介護に置き換えた表示です。", href: "/rules/105?service=dayservice" }}
+  />;
 }
 
 function NationalQa({ id, anchorId }: { id: string; anchorId: string }) {
-  const qa = dayserviceQa(id);
-  return <article id={anchorId} className="dayservice-qa" data-qa-id={id}>
-    <p className="dayservice-qa-citation"><strong>問{qa.number}</strong><span className="dayservice-qa-topic">{qa.topic}</span><span>{qa.issuedLabel}</span></p>
-    {qa.scopeNote ? <p className="dayservice-source-caution">{qa.scopeNote}</p> : null}
-    <div className="dayservice-qa-question"><strong>質問</strong><OriginalText text={qa.question} /></div>
-    <div className="dayservice-qa-answer"><strong>回答</strong><OriginalText text={qa.answer} /></div>
-    <p className="dayservice-source-citation"><OfficialLink url={qa.originalUrl}>{qa.citationLabel}</OfficialLink><span>公式Q&A集の収載本文を表示。発出後の改正との適用関係は未確認です。</span></p>
-  </article>;
+  return <NationalQaCard qa={dayserviceQa(id)} anchorId={anchorId} />;
 }
 
 function ReadingTopic({ topic, full, navigationId, requirementIds }: { topic: ReaderTopic; full: boolean; navigationId: string; requirementIds?: string[] }) {
@@ -220,19 +185,7 @@ function SourceGuide() {
   </dl>;
 }
 
-function StaffingRoleOverview({ full, id }: { full: boolean; id: string }) {
-  const Heading = full ? "h2" : "h3";
-  return <section id={id} className="dayservice-staffing-overview staffing-reading-guide" aria-label="職種別の配置基準の概要">
-    <Heading>職種別の配置基準を早見する</Heading>
-    <p>職種を選ぶと、国の基準、条件・例外、勤務時間の計算例、関連Q&Aをまとめて確認できます。以下は概要です。原文・地域の条例も確認してください。</p>
-    <ul>
-      {dayserviceStaffingTopics.map(topic => <li key={topic.id}>
-        <strong><a href={`#${topic.id}`}>{topic.title}</a></strong>
-        <p>{topic.readerSummary || "国の人員基準と、勤務体制・兼務の条件を確認してください。"}</p>
-      </li>)}
-    </ul>
-  </section>;
-}
+
 
 export default function DayserviceHandbookChapter({ chapter, full }: { service: ServiceHandbookData; chapter: HandbookChapter; full: boolean }) {
   const groups = dayserviceChapterGroups[chapter.section_id] || [];
@@ -243,7 +196,7 @@ export default function DayserviceHandbookChapter({ chapter, full }: { service: 
   return <section className="section handbook-chapter handbook-dayservice dayservice-national-reader" id={chapter.section_id}>
     <p className="eyebrow">第{String(chapter.number).padStart(2, "0")}章</p>
     {!full ? <h2><Link href={href}>{chapter.title}</Link></h2> : null}
-    {isStaffing ? <StaffingRoleOverview full={full} id={navigationId} /> : <p className="dayservice-chapter-intro">{dayserviceChapterIntros[chapter.section_id]}</p>}
+    {isStaffing ? <StaffingRoleOverview topics={dayserviceStaffingTopics} full={full} id={navigationId} /> : <p className="dayservice-chapter-intro">{dayserviceChapterIntros[chapter.section_id]}</p>}
     {full ? <p className="handbook-return-link"><Link href={`/services/dayservice#${chapter.section_id}`}>通所介護の手引に戻る</Link></p> : null}
     {chapter.section_id === "additions" ? <aside className="dayservice-priority-additions" aria-label="まず確認したい加算">
       <p><strong>まず確認したい加算</strong></p>
