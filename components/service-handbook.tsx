@@ -220,7 +220,7 @@ export function HandbookChapterContent({ service, chapter, full = false }: {
         return dayservice ? dayserviceChecklistText(text) : text;
       })} chapterTitle={chapter.title} printable={full} showInstructions={!dayservice || full} />
       {chapter.section_id !== "staffing" || !["homevisit", "dayrehab", "dayservice"].includes(service.service_id)
-        ? <StaffingRoles service={service} chapter={chapter} full={full} /> : null}
+        ? <><StaffingRoles service={service} chapter={chapter} full={full} />{full && chapter.section_id === "staffing" ? <ServiceNationalStaffing serviceId={service.service_id} /> : null}</> : null}
       {chapter.section_id === "national_qa" ? <>
         <TopicHeading>関連する国Q&A</TopicHeading>
         <p>{dayservice ? "通所介護の質問と、サービス共通の質問を探せます。各問の対象サービス・適用条件・発出日を確認してください。" : `サービス個別・共通分類の候補を合わせて${service.qa_count.toLocaleString("ja-JP")}件収載しています。共通分類は各問の条件を確認してください。`}</p>
