@@ -22,6 +22,13 @@ if __package__:
     from .group_home_staffing_reader import add_group_home_staffing_overview
     from .health_facility_staffing_reader import add_health_facility_staffing_overview
     from .homebath_staffing_reader import add_homebath_staffing_overview
+    from .homecaremanagement_staffing_reader import add_homecaremanagement_staffing_overview
+    from .preventive_homecaremanagement_staffing_reader import (
+        add_preventive_homecaremanagement_staffing_overview,
+    )
+    from .preventive_small_scale_multifunctional_staffing_reader import (
+        add_preventive_small_scale_multifunctional_staffing_overview,
+    )
     from .night_homevisit_manager_clarification import clarify_night_homevisit_manager
     from .nursing_small_scale_roles_clarification import clarify_nursing_small_scale_roles
     from .preventive_dementia_dayservice_staffing_reader import (
@@ -45,6 +52,13 @@ else:
     from group_home_staffing_reader import add_group_home_staffing_overview
     from health_facility_staffing_reader import add_health_facility_staffing_overview
     from homebath_staffing_reader import add_homebath_staffing_overview
+    from homecaremanagement_staffing_reader import add_homecaremanagement_staffing_overview
+    from preventive_homecaremanagement_staffing_reader import (
+        add_preventive_homecaremanagement_staffing_overview,
+    )
+    from preventive_small_scale_multifunctional_staffing_reader import (
+        add_preventive_small_scale_multifunctional_staffing_overview,
+    )
     from night_homevisit_manager_clarification import clarify_night_homevisit_manager
     from nursing_small_scale_roles_clarification import clarify_nursing_small_scale_roles
     from preventive_dementia_dayservice_staffing_reader import (
@@ -110,5 +124,17 @@ READER_ENHANCEMENTS: tuple[ReaderEnhancement, ...] = (
     ReaderEnhancement(
         "community_facility_equipment_overview",
         add_community_facility_equipment_overview,
+    ),
+    ReaderEnhancement(
+        "homecaremanagement_staffing_overview",
+        add_homecaremanagement_staffing_overview,
+    ),
+    ReaderEnhancement(
+        "preventive_homecaremanagement_staffing_overview",
+        add_preventive_homecaremanagement_staffing_overview,
+    ),
+    ReaderEnhancement(
+        "preventive_small_scale_multifunctional_staffing_overview",
+        add_preventive_small_scale_multifunctional_staffing_overview,
     ),
 )
