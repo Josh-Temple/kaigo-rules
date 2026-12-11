@@ -16,7 +16,7 @@ from collections import Counter
 from pathlib import Path
 
 COMPONENT_HASH = '7e79c66f82de6f5866b57441ca8efb6cd19c1f7f146b5a29703c0d79411c9298'
-FILTERED_COMPONENT_HASH = 'fe456e0d10b728686336507e4b1062871da6b4705b356f6cf6fac97810f56b5d'
+FILTERED_COMPONENT_HASH = 'c2f8d662b95ed5e66971a4dcf173db0bc70ce731296ecda0c6a8b4ae178a7a71'
 DATA_HASH = '47a0ed8e1837e6f76ee0a6230f7bc0dcb0d5f5a62529bdb346ac3f4dc592a2f4'
 EXPECTED_WITHHELD = 522
 OLD_ROLES = '  const roles = staffing ? chapter.role_sections : chapter.rule_sections;'

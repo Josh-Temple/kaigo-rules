@@ -1,4 +1,5 @@
 import type { ReaderReference, ReaderTopic } from "./national-reader.ts";
+import { nonOrdinance37StaffingConfigs, ordinance37EquipmentConfigs, ordinance37OperationsConfigs } from "./national-chapter-configs.ts";
 
 const s = (article: string, label?: string): ReaderReference => ({
   family: "standard",
@@ -17,7 +18,7 @@ const defaultHeading = "国の基準省令（第37号）を職種別に読む";
 const defaultIntro =
   "指定居宅サービス等基準（厚生省令第37号）の該当条文を職種・区分ごとに掲載しています。解釈通知・条例・個別適用と併せて確認してください。";
 
-export const tier1StaffingConfigs: Record<string, Tier1StaffingConfig> = {
+const ordinance37StaffingConfigs: Record<string, Tier1StaffingConfig> = {
   homevisit: {
     serviceId: "homevisit",
     heading: defaultHeading,
@@ -357,3 +358,18 @@ export const tier1StaffingConfigs: Record<string, Tier1StaffingConfig> = {
     ],
   },
 };
+
+export const tier1StaffingConfigs: Record<string, Tier1StaffingConfig> = {
+  ...ordinance37StaffingConfigs,
+  ...nonOrdinance37StaffingConfigs,
+};
+
+export const nationalChapterConfigs: Record<string, Record<string, Tier1StaffingConfig>> = {
+  staffing: tier1StaffingConfigs,
+  equipment: ordinance37EquipmentConfigs,
+  operations: ordinance37OperationsConfigs,
+};
+
+export function nationalChapterConfig(serviceId: string, chapterId = "staffing"): Tier1StaffingConfig | undefined {
+  return nationalChapterConfigs[chapterId]?.[serviceId];
+}

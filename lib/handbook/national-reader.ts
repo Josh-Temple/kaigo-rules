@@ -1,4 +1,12 @@
 import standards from "../../data/ordinance37-nodes.json" with { type: "json" };
+import standards34 from "../../data/shared/standards/community-based-standards/nodes.json" with { type: "json" };
+import standards35 from "../../data/shared/standards/preventive-services-standards/nodes.json" with { type: "json" };
+import standards36 from "../../data/shared/standards/preventive-community-based-standards/nodes.json" with { type: "json" };
+import standards38 from "../../data/shared/standards/care-management-standards/nodes.json" with { type: "json" };
+import standardsPreventiveSupport from "../../data/shared/standards/preventive-support-standards/nodes.json" with { type: "json" };
+import standards39 from "../../data/shared/standards/elderly-welfare-facility-standards/nodes.json" with { type: "json" };
+import standards40 from "../../data/shared/standards/geriatric-health-services-facility-standards/nodes.json" with { type: "json" };
+import standardsMedicalFacility from "../../data/shared/standards/long-term-care-medical-facility-standards/nodes.json" with { type: "json" };
 import careAct from "../../data/care-insurance-act-nodes.json" with { type: "json" };
 import personnel from "../../data/notice-personnel-current-text-candidates.json" with { type: "json" };
 import equipment from "../../data/notice-equipment-current-text-candidates.json" with { type: "json" };
@@ -86,7 +94,25 @@ export type QaIndexEntry = {
   qa: ResolvedNationalQa;
 };
 
-const standardById = new Map(standards.map(row => [row.id, row]));
+type StandardNode = {
+  id: string;
+  caption?: string;
+  official_text?: string;
+  source_url?: string;
+};
+
+const allStandardNodes: StandardNode[] = [
+  ...standards,
+  ...standards34,
+  ...standards35,
+  ...standards36,
+  ...standards38,
+  ...standardsPreventiveSupport,
+  ...standards39,
+  ...standards40,
+  ...standardsMedicalFacility,
+];
+const standardById = new Map(allStandardNodes.map(row => [row.id, row]));
 const lawById = new Map(careAct.map(row => [row.id, row]));
 const feeById = new Map(fees.map(row => [row.fee_id, row]));
 const feeTitles = new Map(feeIndex.map(row => [row.id, row.title]));
@@ -98,6 +124,46 @@ const noticeById = new Map(
 const feeGuidanceById = new Map(feeGuidance.items.map(row => [row.guidance_id, row]));
 const delegatedById = new Map(delegated.map(row => [row.id, row]));
 const standardUrl = "https://www.mhlw.go.jp/web/t_doc?dataId=82999404&dataType=0";
+
+const standardCorpusMeta: Record<string, { sourceTitle: string; linkLabel: string; fixedUrl?: string }> = {
+  ordinance37: {
+    sourceTitle: "指定居宅サービス等の事業の人員、設備及び運営に関する基準（厚生省令第37号）",
+    linkLabel: "厚生労働省の条文を確認",
+    fixedUrl: standardUrl,
+  },
+  standards34: {
+    sourceTitle: "指定地域密着型サービスの事業の人員、設備及び運営に関する基準（厚生労働省令第34号）",
+    linkLabel: "e-Govの条文を確認",
+  },
+  standards35: {
+    sourceTitle: "指定介護予防サービス等の事業の人員、設備及び運営並びに指定介護予防サービス等に係る介護予防のための効果的な支援の方法に関する基準（厚生労働省令第35号）",
+    linkLabel: "e-Govの条文を確認",
+  },
+  standards36: {
+    sourceTitle: "指定地域密着型介護予防サービスの事業の人員、設備及び運営並びに指定地域密着型介護予防サービスに係る介護予防のための効果的な支援の方法に関する基準（厚生労働省令第36号）",
+    linkLabel: "e-Govの条文を確認",
+  },
+  standards38: {
+    sourceTitle: "指定居宅介護支援等の事業の人員及び運営に関する基準（厚生省令第38号）",
+    linkLabel: "e-Govの条文を確認",
+  },
+  "standards-preventive-support": {
+    sourceTitle: "指定介護予防支援等の事業の人員及び運営並びに指定介護予防支援等に係る介護予防のための効果的な支援の方法に関する基準（厚生労働省令第37号）",
+    linkLabel: "e-Govの条文を確認",
+  },
+  standards39: {
+    sourceTitle: "指定介護老人福祉施設の人員、設備及び運営に関する基準（厚生省令第39号）",
+    linkLabel: "e-Govの条文を確認",
+  },
+  standards40: {
+    sourceTitle: "介護老人保健施設の人員、施設及び設備並びに運営に関する基準（厚生省令第40号）",
+    linkLabel: "e-Govの条文を確認",
+  },
+  "standards-medical-facility": {
+    sourceTitle: "介護医療院の人員、施設及び設備並びに運営に関する基準（厚生労働省令第5号）",
+    linkLabel: "e-Govの条文を確認",
+  },
+};
 
 export function nationalSourceUrl(value: string): string | null {
   if (value !== value.trim() || /[\u0000-\u0020\u007f\\]/u.test(value)) return null;
@@ -113,13 +179,16 @@ export function nationalSourceUrl(value: string): string | null {
 }
 
 const iroha = "イロハニホヘトチリヌルヲ";
+const standardIdPattern =
+  /^(ordinance37|standards34|standards35|standards36|standards38|standards-preventive-support|standards39|standards40|standards-medical-facility)\.article\.([0-9-]+)(?:\.p\.(\d+))?(?:\.i\.(\d+))?(?:\.s1\.(\d+))?(?:\.s2\.(\d+))?$/;
+
 function standardLocator(id: string): string {
-  const match = /^ordinance37\.article\.([0-9-]+)(?:\.p\.(\d+))?(?:\.i\.(\d+))?(?:\.s1\.(\d+))?(?:\.s2\.(\d+))?$/.exec(id);
+  const match = standardIdPattern.exec(id);
   if (!match) throw new Error(`Unrecognised standard reference: ${id}`);
-  const [article, branch] = match[1].split("-");
-  const sub = match[4] ? iroha[Number(match[4]) - 1] || `(${match[4]})` : "";
-  const sub2 = match[5] ? `(${match[5]})` : "";
-  return `第${article}条${branch ? `の${branch}` : ""}${match[2] ? `第${match[2]}項` : ""}${match[3] ? `第${match[3]}号` : ""}${sub}${sub2}`;
+  const [article, branch] = match[2].split("-");
+  const sub = match[5] ? iroha[Number(match[5]) - 1] || `(${match[5]})` : "";
+  const sub2 = match[6] ? `(${match[6]})` : "";
+  return `第${article}条${branch ? `の${branch}` : ""}${match[3] ? `第${match[3]}項` : ""}${match[4] ? `第${match[4]}号` : ""}${sub}${sub2}`;
 }
 
 /** Select a complete numbered paragraph; never cut at a fixed character count. */
@@ -167,14 +236,17 @@ export function readerExcerpt(ref: ReaderReference, options?: ReaderExcerptOptio
   if (ref.family === "standard") {
     const row = standardById.get(ref.id);
     if (!row?.official_text) throw new Error(`Missing standard text: ${ref.id}`);
+    const prefix = ref.id.split(".article.")[0];
+    const meta = standardCorpusMeta[prefix] || standardCorpusMeta.ordinance37;
+    const linkUrl = meta.fixedUrl || row.source_url || standardUrl;
     const readAcrossSuffix = options?.readAcrossLabel || "第105条により準用";
     return {
       id: row.id,
       label: ref.label || row.caption || standardLocator(ref.id),
       text: row.official_text,
-      sourceTitle: "指定居宅サービス等の事業の人員、設備及び運営に関する基準（厚生省令第37号）",
+      sourceTitle: meta.sourceTitle,
       locator: `${standardLocator(ref.id)}${ref.readAcross ? `（${readAcrossSuffix}）` : ""}`,
-      links: [{ label: "厚生労働省の条文を確認", url: standardUrl }],
+      links: [{ label: meta.linkLabel, url: linkUrl }],
       readAcross: !!ref.readAcross,
     };
   }
