@@ -11,6 +11,7 @@ import qaMeta from "../data/qa-corpus-meta.json";
 import { isStaffingScopeOrException, readerEvidenceTitle, readerEvidenceLocator, safeHandbookEvidenceUrl, readerLabel, readerRequirementTitle, requirementCopy, separateHandbookParagraphs, splitDayserviceRegionalText, type HandbookAuthoritySegment } from "../lib/handbook/reader-content";
 import { dayserviceChapterParagraphHeading, dayserviceChecklistText, dayserviceReadableText, dayserviceRoleParagraphHeading } from "../lib/handbook/dayservice-reader-editorial";
 import DayserviceHandbookChapter from "./dayservice-handbook";
+import ServiceNationalStaffing from "./service-national-staffing";
 
 const evidenceNames: Record<HandbookEvidence["kind"], string> = {
   national_standard: "国の基準省令",
@@ -204,7 +205,7 @@ export function HandbookChapterContent({ service, chapter, full = false }: {
         ? <p className="handbook-quick-link"><a href={`#handbook-sources-${chapter.section_id}`}>この章の関連資料へ移動 ↓</a></p>
         : null}
       {chapter.section_id === "staffing" && ["homevisit", "dayrehab", "dayservice"].includes(service.service_id)
-        ? <><StaffingReadingGuide serviceId={service.service_id} /><StaffingRoles service={service} chapter={chapter} full={full} /></> : null}
+        ? <><StaffingReadingGuide serviceId={service.service_id} /><StaffingRoles service={service} chapter={chapter} full={full} />{full ? <ServiceNationalStaffing serviceId={service.service_id} /> : null}</> : null}
       {dayservice && chapter.section_id === "staffing" ? <p className="meta">国の基準と地域の条例・規則は別の根拠です。自治体の運営手引は参考資料です。適用地域の規定、原典の施行版、未確認の条件を別途確認してください。</p> : null}
       {staffingSupplement ? <details className="handbook-supplement">
         <summary>人員基準の全体像・条文に沿った補足を読む</summary>
