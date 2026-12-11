@@ -23,7 +23,7 @@ class HandbookReaderEnhancementsRegistryTest(unittest.TestCase):
     def test_registry_has_unique_keys_and_valid_expected_counts(self):
         keys = [item.key for item in READER_ENHANCEMENTS]
         self.assertEqual(len(keys), len(set(keys)))
-        self.assertEqual(len(keys), 14)
+        self.assertEqual(len(keys), 17)
         self.assertGreaterEqual(len(SOURCE_VALIDATORS), 2)
         for item in READER_ENHANCEMENTS:
             self.assertGreaterEqual(item.expected_count, 1)
