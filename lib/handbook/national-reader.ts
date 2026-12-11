@@ -179,7 +179,7 @@ export function readerExcerpt(ref: ReaderReference, options?: ReaderExcerptOptio
     const row = feeById.get(ref.id);
     if (!row?.official_text) throw new Error(`Missing remuneration text: ${ref.id}`);
     return {
-      id: row.id,
+      id: row.fee_id,
       label: ref.label || feeTitles.get(ref.id) || "報酬告示",
       text: row.official_text,
       sourceTitle: "指定居宅サービスに要する費用の額の算定に関する基準",
@@ -264,4 +264,4 @@ export function buildServiceQaIndex(
   );
 }
 
-export { qaMeta };
+export { delegated, feeTitles, qaMeta };
