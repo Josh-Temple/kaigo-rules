@@ -112,11 +112,13 @@ export function nationalSourceUrl(value: string): string | null {
   }
 }
 
+const iroha = "イロハニホヘトチリヌルヲ";
 function standardLocator(id: string): string {
-  const match = /^ordinance37\.article\.([0-9-]+)(?:\.p\.(\d+))?(?:\.i\.(\d+))?/.exec(id);
+  const match = /^ordinance37\.article\.([0-9-]+)(?:\.p\.(\d+))?(?:\.i\.(\d+))?(?:\.s1\.(\d+))?/.exec(id);
   if (!match) throw new Error(`Unrecognised standard reference: ${id}`);
   const [article, branch] = match[1].split("-");
-  return `第${article}条${branch ? `の${branch}` : ""}${match[2] ? `第${match[2]}項` : ""}${match[3] ? `第${match[3]}号` : ""}`;
+  const sub = match[4] ? iroha[Number(match[4]) - 1] || `(${match[4]})` : "";
+  return `第${article}条${branch ? `の${branch}` : ""}${match[2] ? `第${match[2]}項` : ""}${match[3] ? `第${match[3]}号` : ""}${sub}`;
 }
 
 /** Select a complete numbered paragraph; never cut at a fixed character count. */
