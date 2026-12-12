@@ -65,8 +65,10 @@ test("all 38 non-dayservice staffing configs resolve real excerpts", () => {
   }
 });
 
-test("all 11 non-dayservice ordinance37 equipment and operations configs resolve real excerpts", () => {
-  for (const serviceId of ordinance37NonDayserviceIds) {
+test("all 38 non-dayservice equipment and operations configs resolve real excerpts", () => {
+  const allIds = [...ordinance37NonDayserviceIds, ...nonOrdinance37ServiceIds];
+  assert.equal(allIds.length, 38);
+  for (const serviceId of allIds) {
     for (const chapterId of ["equipment", "operations"]) {
       const config = nationalChapterConfig(serviceId, chapterId);
       assert.ok(config, `missing ${chapterId} config for ${serviceId}`);
