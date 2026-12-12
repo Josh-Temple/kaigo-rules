@@ -12,6 +12,7 @@ import { isStaffingScopeOrException, readerEvidenceTitle, readerEvidenceLocator,
 import { dayserviceChapterParagraphHeading, dayserviceChecklistText, dayserviceReadableText, dayserviceRoleParagraphHeading } from "../lib/handbook/dayservice-reader-editorial";
 import DayserviceHandbookChapter from "./dayservice-handbook";
 import ServiceNationalStaffing from "./service-national-staffing";
+import ServiceNationalQa from "./service-national-qa";
 
 const evidenceNames: Record<HandbookEvidence["kind"], string> = {
   national_standard: "国の基準省令",
@@ -220,15 +221,15 @@ export function HandbookChapterContent({ service, chapter, full = false }: {
         return dayservice ? dayserviceChecklistText(text) : text;
       })} chapterTitle={chapter.title} printable={full} showInstructions={!dayservice || full} />
       {chapter.section_id !== "staffing" || !["homevisit", "dayrehab", "dayservice"].includes(service.service_id)
-        ? <><StaffingRoles service={service} chapter={chapter} full={full} />{full && ["staffing", "equipment", "operations"].includes(chapter.section_id) ? <ServiceNationalStaffing serviceId={service.service_id} chapterId={chapter.section_id} /> : null}</> : null}
-      {chapter.section_id === "national_qa" ? <>
+        ? <><StaffingRoles service={service} chapter={chapter} full={full} />{full && ["staffing", "equipment", "operations", "remuneration"].includes(chapter.section_id) ? <ServiceNationalStaffing serviceId={service.service_id} chapterId={chapter.section_id} /> : null}</> : null}
+      {chapter.section_id === "national_qa" ? (full ? <ServiceNationalQa serviceId={service.service_id} /> : <>
         <TopicHeading>関連する国Q&A</TopicHeading>
         <p>{dayservice ? "通所介護の質問と、サービス共通の質問を探せます。各問の対象サービス・適用条件・発出日を確認してください。" : `サービス個別・共通分類の候補を合わせて${service.qa_count.toLocaleString("ja-JP")}件収載しています。共通分類は各問の条件を確認してください。`}</p>
         <div className="handbook-inline-links">
           {service.qa_codes.map(code => <Link key={code} href={`/qa?service=${code}`}>{(qaMeta.scope_by_code as Record<string, string>)[code] || "関連する国Q&A"} →</Link>)}
           <Link href="/qa">国Q&A全体を見る →</Link>
         </div>
-      </> : <>
+      </>) : <>
         <TopicHeading id={`handbook-sources-${chapter.section_id}`}>{dayservice ? "根拠を確認する" : <>関連する条文・資料 <small>（{records.length}件）</small></>}</TopicHeading>
         {dayservice ? <p className="meta">この章に関連する資料の候補です。適用関係は原典で確認してください。{hasReadAcross ? "準用する条文は読替え前の原文を表示します。準用元が訪問介護などの場合は、そのサービス名のまま表示されます。" : null}</p>
           : full ? <p className="meta">この章に関連する資料の候補です。適用関係は原典で確認してください。準用する条文は、読替え前の原文を表示します。</p> : null}

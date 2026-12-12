@@ -19,6 +19,7 @@ import qaCorpus from "../../data/qa-corpus.json" with { type: "json" };
 import qaMeta from "../../data/qa-corpus-meta.json" with { type: "json" };
 import sources from "../../data/sources.json" with { type: "json" };
 import delegated from "../../data/remuneration-delegated-nodes.json" with { type: "json" };
+import delegatedCorpus from "../../data/shared/remuneration-delegated/national-corpus.json" with { type: "json" };
 import { conciseFeeLocator } from "./dayservice-source-layout.ts";
 
 /** Shared data-driven national source reader engine reusable across all services. */
@@ -122,7 +123,28 @@ const noticeById = new Map(
   [...personnel.items, ...equipment.items, ...operations.items, ...legacyOperations.items].map(row => [row.notice_id, row]),
 );
 const feeGuidanceById = new Map(feeGuidance.items.map(row => [row.guidance_id, row]));
+type SharedDelegatedNode = {
+  canonical_node_id: string;
+  source_id: string;
+  item_label?: string;
+  heading: string;
+  source_locator?: { pages?: number[]; heading?: string };
+  official_text?: string;
+  text_storage?: { kind: string; legacy_node_id?: string };
+};
+type SharedDelegatedDoc = {
+  source_id: string;
+  title: string;
+  official_url: string;
+  pages?: { page: number; url: string }[];
+};
 const delegatedById = new Map(delegated.map(row => [row.id, row]));
+const delegatedCorpusById = new Map(
+  (delegatedCorpus.nodes as SharedDelegatedNode[]).map(node => [node.canonical_node_id, node]),
+);
+const delegatedDocById = new Map(
+  (delegatedCorpus.documents as SharedDelegatedDoc[]).map(doc => [doc.source_id, doc]),
+);
 const standardUrl = "https://www.mhlw.go.jp/web/t_doc?dataId=82999404&dataType=0";
 
 const standardCorpusMeta: Record<string, { sourceTitle: string; linkLabel: string; fixedUrl?: string }> = {
@@ -206,16 +228,40 @@ export function numberedNoticePart(text: string, marker?: string): string {
 
 export function readerExcerpt(ref: ReaderReference, options?: ReaderExcerptOptions): ReaderExcerpt {
   if (ref.family === "delegated") {
-    const row = delegatedById.get(ref.id);
-    if (!row?.official_text) throw new Error(`Missing delegated text: ${ref.id}`);
-    const source = sourceById.get(row.source_id);
+    const legacyDirect = delegatedById.get(ref.id);
+    if (legacyDirect?.official_text) {
+      const source = sourceById.get(legacyDirect.source_id);
+      return {
+        id: legacyDirect.id,
+        label: ref.label || legacyDirect.heading,
+        text: legacyDirect.official_text,
+        sourceTitle: source?.title || "厚生労働大臣が定める基準（別告示）",
+        locator: legacyDirect.heading.split(" ")[0],
+        links: [{ label: "厚生労働省の別告示を確認", url: legacyDirect.source_url }],
+        caution: "別告示の掲載本文です。適用版・後続改正と、報酬告示・留意事項との照合は未完了です。",
+        readAcross: false,
+      };
+    }
+    const node = delegatedCorpusById.get(ref.id);
+    if (!node) throw new Error(`Missing delegated node: ${ref.id}`);
+    const legacyRef =
+      node.text_storage?.kind === "LEGACY_REFERENCE" && node.text_storage.legacy_node_id
+        ? delegatedById.get(node.text_storage.legacy_node_id)
+        : undefined;
+    const text = legacyRef?.official_text || node.official_text;
+    if (!text) throw new Error(`Missing delegated text: ${ref.id}`);
+    const doc = delegatedDocById.get(node.source_id);
+    const source = sourceById.get(node.source_id);
+    const firstPage = node.source_locator?.pages?.[0];
+    const pageUrl = firstPage !== undefined ? doc?.pages?.find(p => p.page === firstPage)?.url : undefined;
+    const url = legacyRef?.source_url || pageUrl || doc?.official_url || "https://www.mhlw.go.jp/";
     return {
-      id: row.id,
-      label: ref.label || row.heading,
-      text: row.official_text,
-      sourceTitle: source?.title || "厚生労働大臣が定める基準（別告示）",
-      locator: row.heading.split(" ")[0],
-      links: [{ label: "厚生労働省の別告示を確認", url: row.source_url }],
+      id: node.canonical_node_id,
+      label: ref.label || node.heading,
+      text,
+      sourceTitle: source?.title || doc?.title || "厚生労働大臣が定める基準（別告示）",
+      locator: node.item_label || node.heading.split(" ")[0],
+      links: [{ label: "厚生労働省の別告示を確認", url }],
       caution: "別告示の掲載本文です。適用版・後続改正と、報酬告示・留意事項との照合は未完了です。",
       readAcross: false,
     };
