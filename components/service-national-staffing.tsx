@@ -1,12 +1,19 @@
-import { tier1StaffingConfigs } from "../lib/handbook/tier1-national-reader";
+import { nationalChapterConfig } from "../lib/handbook/tier1-national-reader";
 import { ReaderExcerptCard } from "./national-reader-primitives";
 
-export default function ServiceNationalStaffing({ serviceId }: { serviceId: string }) {
-  const config = tier1StaffingConfigs[serviceId];
+export default function ServiceNationalStaffing({
+  serviceId,
+  chapterId = "staffing",
+}: {
+  serviceId: string;
+  chapterId?: string;
+}) {
+  const config = nationalChapterConfig(serviceId, chapterId);
   if (!config) return null;
+  const headingId = `national-${chapterId}-${serviceId}`;
   return (
-    <section className="dayservice-national-reader" aria-labelledby={`national-staffing-${serviceId}`}>
-      <h3 id={`national-staffing-${serviceId}`}>{config.heading}</h3>
+    <section className="dayservice-national-reader" aria-labelledby={headingId}>
+      <h3 id={headingId}>{config.heading}</h3>
       <p className="meta">{config.intro}</p>
       {config.topics.map(topic => (
         <section key={topic.id} id={topic.id} className="dayservice-source-block">

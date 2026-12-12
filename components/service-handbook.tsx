@@ -205,7 +205,7 @@ export function HandbookChapterContent({ service, chapter, full = false }: {
         ? <p className="handbook-quick-link"><a href={`#handbook-sources-${chapter.section_id}`}>この章の関連資料へ移動 ↓</a></p>
         : null}
       {chapter.section_id === "staffing" && ["homevisit", "dayrehab", "dayservice"].includes(service.service_id)
-        ? <><StaffingReadingGuide serviceId={service.service_id} /><StaffingRoles service={service} chapter={chapter} full={full} />{full ? <ServiceNationalStaffing serviceId={service.service_id} /> : null}</> : null}
+        ? <><StaffingReadingGuide serviceId={service.service_id} /><StaffingRoles service={service} chapter={chapter} full={full} />{full ? <ServiceNationalStaffing serviceId={service.service_id} chapterId={chapter.section_id} /> : null}</> : null}
       {dayservice && chapter.section_id === "staffing" ? <p className="meta">国の基準と地域の条例・規則は別の根拠です。自治体の運営手引は参考資料です。適用地域の規定、原典の施行版、未確認の条件を別途確認してください。</p> : null}
       {staffingSupplement ? <details className="handbook-supplement">
         <summary>人員基準の全体像・条文に沿った補足を読む</summary>
@@ -220,7 +220,7 @@ export function HandbookChapterContent({ service, chapter, full = false }: {
         return dayservice ? dayserviceChecklistText(text) : text;
       })} chapterTitle={chapter.title} printable={full} showInstructions={!dayservice || full} />
       {chapter.section_id !== "staffing" || !["homevisit", "dayrehab", "dayservice"].includes(service.service_id)
-        ? <><StaffingRoles service={service} chapter={chapter} full={full} />{full && chapter.section_id === "staffing" ? <ServiceNationalStaffing serviceId={service.service_id} /> : null}</> : null}
+        ? <><StaffingRoles service={service} chapter={chapter} full={full} />{full && ["staffing", "equipment", "operations"].includes(chapter.section_id) ? <ServiceNationalStaffing serviceId={service.service_id} chapterId={chapter.section_id} /> : null}</> : null}
       {chapter.section_id === "national_qa" ? <>
         <TopicHeading>関連する国Q&A</TopicHeading>
         <p>{dayservice ? "通所介護の質問と、サービス共通の質問を探せます。各問の対象サービス・適用条件・発出日を確認してください。" : `サービス個別・共通分類の候補を合わせて${service.qa_count.toLocaleString("ja-JP")}件収載しています。共通分類は各問の条件を確認してください。`}</p>
