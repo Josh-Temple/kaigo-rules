@@ -52,3 +52,17 @@ npm run build
 ## 通所介護の表示
 
 通所介護の手引は国の原典を項目ごとに読む専用の表示を使います。対応表は `lib/handbook/dayservice-national-reader.ts`、表示は `components/dayservice-handbook.tsx` です。`handbook-content.json` の自作説明をそのまま出す経路とは区別します。編集方針・Q&Aの原問照合記録は [通所介護の構成変更](dayservice-national-reader-20261030.md) を参照してください。
+
+## 共通 national-reader と公開境界（全39サービス）
+
+通所介護以外の38サービスについても、共通エンジン `lib/handbook/national-reader.ts`・共通UI `components/national-reader-primitives.tsx`・設定モジュール群（`lib/handbook/tier1-national-reader.ts` / `national-chapter-configs.ts` / `non-ord37-chapter-configs.ts` 等）を通じて、全9省令コーパスの一次根拠抜粋を章詳細ページへ表示します。
+
+- `components/service-handbook.tsx` には公開境界フィルタが組み込まれており、`scripts/prepare_handbook_publication_boundary.py` が同ファイルの SHA-256 を `FILTERED_COMPONENT_HASH` で固定しています（隔離候補 522 件を非掲載）。
+- `components/service-handbook.tsx` を変更する PR では、あわせて `FILTERED_COMPONENT_HASH` を更新し、`python3 scripts/prepare_handbook_publication_boundary.py apply .` および `python3 -m unittest discover -s tests -p "test_*publication*.py"` が通ることを確認してください（未更新のままマージすると GitHub Pages デプロイが fail-closed で停止します）。
+
+## GitHub Pages 版への編集・反映
+
+正式版（`https://josh-temple.github.io/kaigo-rules/`）は、`main` への push に連動して `.github/workflows/kaigo-pages-public-beta-main.yml` が公開境界の検証・`npm run build`・静的サイト生成（`build_github_pages_integrated_pilot.py --with-details` / `finalize_github_pages_site.py`）・公開監査を実行して自動デプロイします。
+
+- `robots.txt`（`Disallow: /` / `noindex`）は、独立した出典審査が完了するまで維持します。
+- 隔離候補の非掲載・未確認データの区別を維持したまま PR を作成し、CI 通過後にマージして反映を確認してください。
