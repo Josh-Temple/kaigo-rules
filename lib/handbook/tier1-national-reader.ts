@@ -1,5 +1,6 @@
 import type { ReaderReference, ReaderTopic } from "./national-reader.ts";
 import { nonOrdinance37StaffingConfigs, ordinance37EquipmentConfigs, ordinance37OperationsConfigs } from "./national-chapter-configs.ts";
+import { nonOrdinance37EquipmentConfigs, nonOrdinance37OperationsConfigs } from "./non-ord37-chapter-configs.ts";
 
 const s = (article: string, label?: string): ReaderReference => ({
   family: "standard",
@@ -366,8 +367,14 @@ export const tier1StaffingConfigs: Record<string, Tier1StaffingConfig> = {
 
 export const nationalChapterConfigs: Record<string, Record<string, Tier1StaffingConfig>> = {
   staffing: tier1StaffingConfigs,
-  equipment: ordinance37EquipmentConfigs,
-  operations: ordinance37OperationsConfigs,
+  equipment: {
+    ...ordinance37EquipmentConfigs,
+    ...nonOrdinance37EquipmentConfigs,
+  },
+  operations: {
+    ...ordinance37OperationsConfigs,
+    ...nonOrdinance37OperationsConfigs,
+  },
 };
 
 export function nationalChapterConfig(serviceId: string, chapterId = "staffing"): Tier1StaffingConfig | undefined {
