@@ -68,6 +68,10 @@ export default function GuidePage() {
           表示先で出典・適用範囲・現行性に関する注意を確認してください。
         </p>
         <div className="entry-links">
+          <Link className="entry-row" href="/guide/shogu-kaizen">
+            <span>00　介護職員等処遇改善加算の詳細解説（区分・要件・届出・Q&amp;A）</span>
+            <small>詳細を見る →</small>
+          </Link>
           {practicalGuideJourneys.map((journey, index) => (
             <Link
               className="entry-row"
