@@ -19,6 +19,7 @@ if str(ROOT) not in sys.path:
 
 from scripts.audit_github_pages_migration_readiness import inspect
 from scripts.handbook_reader_enhancements import READER_ENHANCEMENTS
+from scripts.inject_cloudflare_web_analytics import inject as inject_cloudflare_web_analytics
 
 PREVIOUS_LABEL = "Kaigo Rules 試験公開版"
 PREVIOUS_NOTICE = "試験公開版です。最新の基準・ローカルルール・届出様式は、必ず国の原典および所管の指定権者・保険者（自治体）にご確認ください。"
@@ -38,6 +39,8 @@ EXPECTED_FEE_VERSION_LABELS = (
 
 
 ROBOTS_NOINDEX = "User-agent: *\nDisallow: /\n"
+# Public browser site tag for josh-temple.github.io (not an API credential).
+DEFAULT_CLOUDFLARE_WEB_ANALYTICS_SITE_TOKEN = "b0ce75d6709d4f369cdbcdeb8dbe5d2b"
 
 
 def write_robots_txt(root: Path, *, allow_indexing: bool = False, sitemap_url: str = "") -> Path:
@@ -73,6 +76,19 @@ def write_sitemap_xml(root: Path, base_url: str) -> Path:
     dest = root / "sitemap.xml"
     dest.write_text(xml, encoding="utf-8")
     return dest
+
+
+def attach_cloudflare_web_analytics(
+    root: Path,
+    token: str = DEFAULT_CLOUDFLARE_WEB_ANALYTICS_SITE_TOKEN,
+) -> dict[str, int]:
+    """Inject and fail-closed verify Cloudflare Web Analytics on generated HTML."""
+    injected = inject_cloudflare_web_analytics(root, token)
+    verified = inject_cloudflare_web_analytics(root, token, check_only=True)
+    if verified["already_instrumented"] != injected["html_pages"]:
+        raise RuntimeError("Incomplete Cloudflare Web Analytics instrumentation")
+    print("CLOUDFLARE_WEB_ANALYTICS:", json.dumps(injected, ensure_ascii=False))
+    return injected
 
 
 def apply_public_site_branding(root: Path, expected_html_count: int) -> dict[str, int | bool]:
@@ -226,6 +242,11 @@ def finalize_site(build_log: Path, source_sha: str, github_output: Path | None =
 
     (root / ".nojekyll").touch()
     write_robots_txt(root, allow_indexing=False)
+    analytics_token = os.environ.get(
+        "CLOUDFLARE_WEB_ANALYTICS_SITE_TOKEN",
+        DEFAULT_CLOUDFLARE_WEB_ANALYTICS_SITE_TOKEN,
+    )
+    attach_cloudflare_web_analytics(root, token=analytics_token)
     if github_output is not None:
         with github_output.open("a", encoding="utf-8") as out:
             out.write(f"path={root}\n")
