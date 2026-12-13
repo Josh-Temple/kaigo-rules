@@ -2,6 +2,11 @@ import type { ReaderReference, ReaderTopic } from "./national-reader.ts";
 import { nonOrdinance37StaffingConfigs, ordinance37EquipmentConfigs, ordinance37OperationsConfigs } from "./national-chapter-configs.ts";
 import { nonOrdinance37EquipmentConfigs, nonOrdinance37OperationsConfigs } from "./non-ord37-chapter-configs.ts";
 import { nonDayserviceRemunerationConfigs } from "./national-remuneration-configs.ts";
+import {
+  nonDayserviceBusinessContinuityConfigs,
+  nonDayserviceIncidentAndInfectionConfigs,
+  nonDayserviceRecordsConfigs,
+} from "./national-safety-records-configs.ts";
 
 const s = (article: string, label?: string): ReaderReference => ({
   family: "standard",
@@ -376,6 +381,9 @@ export const nationalChapterConfigs: Record<string, Partial<Record<string, Tier1
     ...ordinance37OperationsConfigs,
     ...nonOrdinance37OperationsConfigs,
   },
+  records: nonDayserviceRecordsConfigs,
+  incident_and_infection: nonDayserviceIncidentAndInfectionConfigs,
+  business_continuity: nonDayserviceBusinessContinuityConfigs,
   remuneration: nonDayserviceRemunerationConfigs,
 };
 

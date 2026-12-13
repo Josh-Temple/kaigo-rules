@@ -120,8 +120,10 @@ def build(root: Path = ROOT) -> dict:
                 )
             dest = out / "services" / service_id / "index.html"
             dest.parent.mkdir(parents=True, exist_ok=True)
-            tasks = (("staffing", "職員の配置・兼務を確認する"), ("additions", "加算を調べる"),
-                     ("deductions", "減算を調べる"), ("notifications", "変更・届出を確認する"))
+            tasks = (("staffing", "職員の配置・兼務を確認する"), ("remuneration", "基本報酬を確認する"),
+                     ("additions", "加算を調べる"), ("deductions", "減算を調べる"),
+                     ("business-continuity", "業務継続計画（BCP）を確認する"),
+                     ("notifications", "変更・届出を確認する"), ("national-qa", "国Q&Aを調べる"))
             task_links = "".join(
                 f'<li><a href="../../handbook/{service_id}/{slug}.html">{label}</a></li>'
                 for slug, label in tasks if slug in routes[service_id]
@@ -137,7 +139,7 @@ def build(root: Path = ROOT) -> dict:
         for group in groups:
             units = []
             for unit in group['units']:
-                links = [f'<a href="./services/{sid}/index.html">{pilot.escape(labels[sid])}</a>' + ('<span class="service-badge">詳細解説あり</span>' if sid == 'dayservice' else '') for sid in unit['service_ids']]
+                links = [f'<a href="./services/{sid}/index.html">{pilot.escape(labels[sid])}</a>' for sid in unit['service_ids']]
                 units.append('<li>' + ''.join(
                     f'<div class="service-option">{"<span class=preventive-label>介護予防：</span>" if i else ""}{link}</div>'
                     for i, link in enumerate(links)
@@ -145,7 +147,7 @@ def build(root: Path = ROOT) -> dict:
             sections.append(f'<section id="service-group-{group["id"]}" class="service-group"><h3>{pilot.escape(group["label"])}</h3>'
                             f'<p>{pilot.escape(group["description"])}</p><ul>{"".join(units)}</ul></section>')
         index = ('<article class="handbook-page"><h1>サービス別手引</h1>'
-                 '<p class="home-intro">全国の自治体・介護事業者向けに、国の基準と関連資料をサービス別に整理しています。</p>'
+                 '<p class="home-intro">全国の自治体・介護事業者向けに、国の基準省令・告示・国Q&amp;Aを全39サービス別に整理しています（全サービスで人員・設備・運営・記録・事故感染症虐待防止・BCP・基本報酬・国Q&amp;Aの原典リーダーを閲覧可能）。</p>'
                  '<h2 class="home-section-heading">サービスを探す</h2><div class="service-filter"><label for="service-name">サービス名で絞り込む</label>'
                  '<input id="service-name" type="search" placeholder="例：デイサービス、特養、看多機">'
                  '<button type="button" hidden>絞り込みを解除</button><p id="service-filter-status" role="status"></p>'

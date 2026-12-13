@@ -140,3 +140,23 @@ test("buildServiceNationalQaView resolves all 39 services cleanly", () => {
   assert.equal(preventiveNoDirect, 13);
   assert.equal(buildServiceNationalQaView("nonexistent-service"), null);
 });
+
+test("all 38 non-dayservice records, incident_and_infection, and business_continuity configs resolve real excerpts", () => {
+  const allIds = [...ordinance37NonDayserviceIds, ...nonOrdinance37ServiceIds];
+  assert.equal(allIds.length, 38);
+  for (const serviceId of allIds) {
+    for (const chapterId of ["records", "incident_and_infection", "business_continuity"]) {
+      const config = nationalChapterConfig(serviceId, chapterId);
+      assert.ok(config, `missing ${chapterId} config for ${serviceId}`);
+      assert.ok(config.topics.length >= 1, `${serviceId}/${chapterId} needs at least 1 topic`);
+      for (const topic of config.topics) {
+        assert.ok(topic.basis.length >= 1, `${topic.id} needs at least 1 basis reference`);
+        for (const ref of topic.basis) {
+          const excerpt = readerExcerpt(ref);
+          assert.ok(excerpt.text.length > 5, `${ref.id} should resolve official text`);
+          assert.ok(excerpt.links.length >= 1, `${ref.id} should have official link`);
+        }
+      }
+    }
+  }
+});
