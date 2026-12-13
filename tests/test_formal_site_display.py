@@ -3,7 +3,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.finalize_github_pages_site import apply_public_site_branding
+from scripts.finalize_github_pages_site import (
+    DEFAULT_CLOUDFLARE_WEB_ANALYTICS_SITE_TOKEN,
+    apply_public_site_branding,
+    attach_cloudflare_web_analytics,
+)
+from scripts.inject_cloudflare_web_analytics import BEACON_URL
 
 
 NOTICE = ("試験公開版です。最新の基準・ローカルルール・届出様式は、"
@@ -60,6 +65,22 @@ class FormalSiteDisplayTest(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "Unexpected database search copy"):
                 run_transformation(root, len(pages))
 
+
+    def test_cloudflare_web_analytics_attachment_preserves_noindex_and_fails_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pages = self.make_fixture(root)
+            run_transformation(root, len(pages))
+            summary = attach_cloudflare_web_analytics(root)
+            self.assertEqual(summary["html_pages"], len(pages))
+            self.assertEqual(summary["inserted"], len(pages))
+            for name in pages:
+                content = (root / name).read_text(encoding="utf-8")
+                self.assertEqual(content.count(BEACON_URL), 1)
+                self.assertIn(DEFAULT_CLOUDFLARE_WEB_ANALYTICS_SITE_TOKEN, content)
+                self.assertIn('name="robots" content="noindex', content)
+            with self.assertRaises(ValueError):
+                attach_cloudflare_web_analytics(root, token="invalid")
 
 if __name__ == "__main__":
     unittest.main()
