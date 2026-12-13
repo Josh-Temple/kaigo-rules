@@ -228,6 +228,8 @@ export function HandbookChapterContent({ service, chapter, full = false }: {
           <div className="additions-toc-jumps">
             {additionsQaCount > 0 ? <a href={`#handbook-qa-${service.service_id}-additions`}>この章に関連する国Q&amp;A（{additionsQaCount}件）↓</a> : null}
             <a href="#handbook-sources-additions">関連する条文・資料（{records.length}件）↓</a>
+            {!["homecaremanagement", "preventive-homecaremanagement", "welfare-equipment-rental", "preventive-welfare-equipment-rental", "specific-welfare-equipment-sale", "specific-preventive-welfare-equipment-sale"].includes(service.service_id)
+              ? <Link href="/guide/shogu-kaizen">介護職員等処遇改善加算の詳細解説を見る →</Link> : null}
           </div>
         </nav>
       ) : chapter.section_id !== "national_qa" && records.length > 0

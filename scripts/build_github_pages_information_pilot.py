@@ -21,6 +21,7 @@ PAGES = {
     "opening-guide": "通所介護の開設・運営ガイド",
     "overview": "介護制度の全体像",
     "guide": "介護制度の使い方ガイド",
+    "guide/shogu-kaizen": "介護職員等処遇改善加算の詳細解説",
     # These additional paths are already prerendered by the validated Next.js build.
     # Preserve original source/currentness warnings, not raw source databases.
     "sources": "公式資料と出典",
