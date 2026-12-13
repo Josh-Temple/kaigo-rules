@@ -11,6 +11,11 @@ import {
   nonDayserviceSafeguardingConfigs,
 } from "./national-applicability-safeguarding-configs.ts";
 import {
+  nonDayserviceDesignationConfigs,
+  nonDayserviceNotificationsConfigs,
+  nonDayserviceSourcesAndHistoryConfigs,
+} from "./national-governance-sources-configs.ts";
+import {
   nonDayserviceBusinessContinuityConfigs,
   nonDayserviceIncidentAndInfectionConfigs,
   nonDayserviceRecordsConfigs,
@@ -396,6 +401,9 @@ export const nationalChapterConfigs: Record<string, Partial<Record<string, Tier1
   safeguarding: nonDayserviceSafeguardingConfigs,
   deductions: nonDayserviceDeductionsConfigs,
   additions: nonDayserviceAdditionsConfigs,
+  designation: nonDayserviceDesignationConfigs,
+  notifications: nonDayserviceNotificationsConfigs,
+  sources_and_history: nonDayserviceSourcesAndHistoryConfigs,
   remuneration: nonDayserviceRemunerationConfigs,
 };
 

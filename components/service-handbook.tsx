@@ -221,7 +221,7 @@ export function HandbookChapterContent({ service, chapter, full = false }: {
         return dayservice ? dayserviceChecklistText(text) : text;
       })} chapterTitle={chapter.title} printable={full} showInstructions={!dayservice || full} />
       {chapter.section_id !== "staffing" || !["homevisit", "dayrehab", "dayservice"].includes(service.service_id)
-        ? <><StaffingRoles service={service} chapter={chapter} full={full} />{full && ["applicability", "staffing", "equipment", "operations", "records", "incident_and_infection", "safeguarding", "business_continuity", "remuneration", "deductions", "additions"].includes(chapter.section_id) ? <ServiceNationalStaffing serviceId={service.service_id} chapterId={chapter.section_id} /> : null}</> : null}
+        ? <><StaffingRoles service={service} chapter={chapter} full={full} />{full && ["applicability", "designation", "staffing", "equipment", "operations", "records", "incident_and_infection", "safeguarding", "business_continuity", "remuneration", "deductions", "additions", "notifications", "sources_and_history"].includes(chapter.section_id) ? <ServiceNationalStaffing serviceId={service.service_id} chapterId={chapter.section_id} /> : null}</> : null}
       {chapter.section_id === "national_qa" ? (full ? <ServiceNationalQa serviceId={service.service_id} /> : <>
         <TopicHeading>関連する国Q&A</TopicHeading>
         <p>{dayservice ? "通所介護の質問と、サービス共通の質問を探せます。各問の対象サービス・適用条件・発出日を確認してください。" : `サービス個別・共通分類の候補を合わせて${service.qa_count.toLocaleString("ja-JP")}件収載しています。共通分類は各問の条件を確認してください。`}</p>
