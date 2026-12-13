@@ -198,7 +198,7 @@ export function HandbookChapterContent({ service, chapter, full = false }: {
   const additionsNationalConfig = isAdditionsFull ? nationalChapterConfig(service.service_id, "additions") : null;
   const additionsQaCount = isAdditionsFull ? chapterInlineQaItems(service.service_id, "additions").items.length : 0;
   const additionsItemCount = additionsNationalConfig ? additionsNationalConfig.topics.reduce((sum, topic) => sum + topic.basis.length, 0) : 0;
-  const sourceItems = shown.length ? shown.map(record => <LegalRecordView key={record.id} record={record} serviceId={service.service_id} inlineText={!linkToSourceText} anchorId={full ? `record-${record.id}` : undefined} />)
+  const sourceItems = shown.length ? shown.map(record => <LegalRecordView key={record.id} record={record} serviceId={service.service_id} inlineText={!linkToSourceText} anchorId={isAdditionsFull ? `record-${record.id}` : undefined} />)
     : <p className="handbook-empty">この章への個別資料の対応付けは確認中です。関連する資料全体からも探せます。</p>;
   return (
     <section className={`section handbook-chapter${dayservice ? " handbook-dayservice" : ""}`} id={chapter.section_id}>
