@@ -83,6 +83,7 @@ export function ReaderExcerptCard({
   showCaution = true,
   showSourceTitle = true,
   showLabel = true,
+  anchorId,
   excerptOptions,
   parseFeeTable,
   resolveAppliedText,
@@ -92,6 +93,7 @@ export function ReaderExcerptCard({
   showCaution?: boolean;
   showSourceTitle?: boolean;
   showLabel?: boolean;
+  anchorId?: string;
   excerptOptions?: ReaderExcerptOptions;
   parseFeeTable?: (text: string) => FeeTableRow[] | null;
   resolveAppliedText?: (id: string, text: string) => string | null;
@@ -101,7 +103,7 @@ export function ReaderExcerptCard({
   const table = reference.family === "fee" && parseFeeTable ? parseFeeTable(excerpt.text) : null;
   const applied = excerpt.readAcross && resolveAppliedText ? resolveAppliedText(excerpt.id, excerpt.text) : null;
   return (
-    <div className="dayservice-excerpt" data-source-id={excerpt.id}>
+    <div id={anchorId} className="dayservice-excerpt" data-source-id={excerpt.id}>
       <p className="dayservice-excerpt-label">
         {showLabel && !table ? <strong>{excerpt.label}</strong> : null}
         {!showLabel || table || excerpt.label !== excerpt.locator ? <span>{excerpt.locator}</span> : null}

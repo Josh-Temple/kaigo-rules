@@ -1,6 +1,10 @@
 import { nationalChapterConfig } from "../lib/handbook/tier1-national-reader";
 import { ReaderExcerptCard } from "./national-reader-primitives";
 
+export function nationalReferenceAnchorId(topicId: string, index: number): string {
+  return `${topicId}-ref-${index}`;
+}
+
 export default function ServiceNationalStaffing({
   serviceId,
   chapterId = "staffing",
@@ -23,6 +27,7 @@ export default function ServiceNationalStaffing({
             <ReaderExcerptCard
               key={reference.id}
               reference={reference}
+              anchorId={nationalReferenceAnchorId(topic.id, index)}
               showSourceTitle={index === 0}
               showCaution={false}
             />

@@ -235,6 +235,20 @@ figure{max-width:100%;margin:18px 0}figcaption{font-weight:650}.meta,.eyebrow{fo
 .dayservice-counselor-comparison strong{display:block}.dayservice-counselor-comparison .dayservice-missing-hour{background:#faf0e8;border-color:#ac725a}
 @media screen and (max-width:760px){.dayservice-counselor-comparison{grid-template-columns:repeat(2,minmax(0,1fr))}}
 input[type=checkbox]{width:1.2rem;height:1.2rem;margin-inline-end:.3rem;flex:0 0 auto}button{font:inherit;padding:.6rem;cursor:pointer}
+.additions-toc{display:block;max-width:100%;margin:16px 0 24px;padding:14px 16px;background:#f4f8f6;border:1px solid #cfdcd4;border-left:4px solid #366858;border-radius:6px;overflow-wrap:anywhere;word-break:break-word}
+.additions-toc-title{margin:0 0 10px;font-size:1rem;line-height:1.5;color:#16263a}
+.additions-toc-title span{font-size:.86rem;font-weight:400;color:#40554a;margin-left:4px}
+.additions-toc-group+.additions-toc-group{margin-top:14px;padding-top:12px;border-top:1px solid #d5dfd8}
+.additions-toc-group-title{margin:0 0 6px;font-size:.94rem;line-height:1.5}
+.additions-toc-group-title a{color:#16263a;text-decoration:none}
+.additions-toc-group-title a:hover{text-decoration:underline}
+.additions-toc ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;margin:0;padding-left:1.25em;list-style:disc}
+.additions-toc li{min-width:0;margin:0}
+.additions-toc ul a{display:inline-flex;align-items:center;min-height:44px;padding:4px 0;color:#174c92;line-height:1.55;max-width:100%;overflow-wrap:anywhere}
+.additions-toc-jumps{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;padding-top:10px;border-top:1px solid #d5dfd8}
+.additions-toc-jumps a{display:inline-flex;align-items:center;min-height:44px;padding:4px 0;color:#174c92;font-size:.92rem;font-weight:600;overflow-wrap:anywhere}
+.dayservice-excerpt,.handbook-source{scroll-margin-top:24px}
+@media screen and (max-width:760px){.additions-toc{padding:12px 14px}.additions-toc ul{grid-template-columns:1fr;gap:2px}}
 .pilot-banner{max-width:1050px;margin:0 auto;border-color:#6b756b}
 @media print{.dayservice-treatment-period-tables>div,.dayservice-treatment-eligibility li{break-inside:avoid}.dayservice-treatment-period-tables table{display:table;overflow:visible}h2,h3,caption{break-after:avoid}body,main{background:#fff}nav,.pilot-banner,button,.site-nav{display:none}details{display:block}.dayservice-counselor-comparison{grid-template-columns:repeat(2,minmax(0,1fr))}[class*="handbook-checklist-module"][class*="printMark"]{display:inline}.dayservice-qa-print-url{display:inline;font-size:.82rem}}
 """.strip()

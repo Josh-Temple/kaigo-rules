@@ -353,7 +353,7 @@ def build():
         if not d:
             continue
         add_document(doc, "remuneration", src.get("title") or src.get("notice_number") or "報酬基準", src.get("url", ""), src.get("observed_on_jst", "取得時の掲載表示"))
-        items = d.get("items") or d.get("top_level_items", []) + d.get("numeric_child_items", [])
+        items = d.get("items") or d.get("top_level_items", []) + d.get("numeric_child_items", []) + d.get("child_items", [])
         if "top_level_items" in d:
             def line_number(item):
                 match = re.search(r"section-line-(\d+)", item.get("source_locator", ""))
@@ -366,8 +366,18 @@ def build():
                 texts = item.get("duration", "") + "\n" + texts
             if not texts:
                 texts = " / ".join(item.get("numeric_expressions", []))
-            r = add_record(item["id"], doc, item.get("marker", ""), item.get("title", "報酬項目"),
-                           texts, item.get("source_locator", ""), "構造・数値の収載／要件本文は原典確認", path,
+            if not texts and isinstance(item.get("value"), dict):
+                val = item["value"]
+                if "value" in val:
+                    texts = f'{val["value"]}{val.get("unit", "")}'
+                elif "base_value" in val:
+                    texts = f'{val["base_value"]}{val.get("unit", "")}（{val.get("increment_minutes", "")}分ごとに+{val.get("increment_units", "")}単位）'
+                elif "increment_units" in val:
+                    texts = f'{val.get("increment_minutes", "")}分ごとに+{val["increment_units"]}単位（上限{val.get("cap_units", "")}単位）'
+                elif "rate" in val:
+                    texts = str(val["rate"])
+            r = add_record(item["id"], doc, item.get("marker") or "", item.get("title") or "報酬項目",
+                           texts, item.get("source_locator") or "", "構造・数値の収載／要件本文は原典確認", path,
                            src.get("url", ""), [list(s["service_id"] for s in services).index(sid), index])
             reference(r["id"], sid, "サービス別報酬索引")
         for index, patch in enumerate(d.get("amendment_patches", [])):

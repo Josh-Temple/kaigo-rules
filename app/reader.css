@@ -248,3 +248,21 @@
 .chapter-qa-citation{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:.84rem;color:var(--muted);margin-top:10px}
 @media(max-width:760px){.chapter-qa-card{padding:12px}}
 @media print{.chapter-qa-card{background:transparent;border-color:#777;break-inside:avoid-page}.chapter-qa-links{display:none}}
+
+/* In-page Additions Table of Contents (all 39 services) */
+.additions-toc{display:block;max-width:100%;text-align:left;margin:20px 0 28px;padding:16px 20px;background:#f3f6f3;border:1px solid var(--line);border-left:4px solid #366858;border-radius:4px;overflow-wrap:anywhere;word-break:break-word}
+.additions-toc-title{margin:0 0 12px;font-size:1rem;line-height:1.5;color:#18473b}
+.additions-toc-title span{font-size:.86rem;font-weight:400;color:var(--muted);margin-left:4px}
+.additions-toc-group+.additions-toc-group{margin-top:16px;padding-top:14px;border-top:1px solid #d5dfd8}
+.additions-toc-group-title{margin:0 0 8px;font-size:.94rem;line-height:1.5}
+.additions-toc-group-title a{color:inherit;text-decoration:none}
+.additions-toc-group-title a:hover{text-decoration:underline}
+.additions-toc ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;margin:0;padding-left:1.3em}
+.additions-toc li{min-width:0;margin:0}
+.additions-toc ul a{display:inline-flex;align-items:center;min-height:44px;padding-block:4px;line-height:1.55;max-width:100%;overflow-wrap:anywhere}
+.additions-toc-jumps{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;padding-top:12px;border-top:1px solid #d5dfd8}
+.additions-toc-jumps a{display:inline-flex;align-items:center;min-height:44px;padding-block:4px;font-size:.92rem;font-weight:600;overflow-wrap:anywhere}
+.additions-toc a:focus-visible{outline:3px solid #244f9b;outline-offset:3px}
+.dayservice-excerpt,.handbook-source{scroll-margin-top:24px}
+@media(max-width:760px){.additions-toc{padding:12px 14px}.additions-toc ul{grid-template-columns:1fr;gap:2px}}
+@media print{.additions-toc{display:none}}
