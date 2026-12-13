@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readerExcerpt } from "../lib/handbook/national-reader.ts";
 import { nationalChapterConfig, tier1StaffingConfigs } from "../lib/handbook/tier1-national-reader.ts";
+import { buildServiceNationalQaView } from "../lib/handbook/service-qa-reader.ts";
 
 const ordinance37NonDayserviceIds = [
   "homevisit",
@@ -94,4 +95,48 @@ test("standardLocator resolves sub-items and multi-corpus prefixes", () => {
   assert.equal(s34Item.locator, "第3条の4第1項第1号");
   const spsItem = readerExcerpt({ family: "standard", id: "standards-preventive-support.article.2.p.1" });
   assert.equal(spsItem.locator, "第2条第1項");
+});
+
+test("all 36 applicable non-dayservice remuneration configs resolve real delegated excerpts", () => {
+  const excluded = new Set(["specific-welfare-equipment-sale", "specific-preventive-welfare-equipment-sale"]);
+  const applicableIds = [...ordinance37NonDayserviceIds, ...nonOrdinance37ServiceIds].filter(id => !excluded.has(id));
+  assert.equal(applicableIds.length, 36);
+  for (const serviceId of applicableIds) {
+    const config = nationalChapterConfig(serviceId, "remuneration");
+    assert.ok(config, `missing remuneration config for ${serviceId}`);
+    assert.ok(config.topics.length >= 1, `${serviceId}/remuneration needs at least 1 topic`);
+    for (const topic of config.topics) {
+      assert.ok(topic.basis.length >= 1, `${topic.id} needs at least 1 basis reference`);
+      for (const ref of topic.basis) {
+        const excerpt = readerExcerpt(ref);
+        assert.ok(excerpt.text.length > 5, `${ref.id} should resolve official text`);
+        assert.ok(excerpt.links.length >= 1, `${ref.id} should have official link`);
+      }
+    }
+  }
+  assert.equal(nationalChapterConfig("specific-welfare-equipment-sale", "remuneration"), undefined);
+  assert.equal(nationalChapterConfig("specific-preventive-welfare-equipment-sale", "remuneration"), undefined);
+});
+
+test("buildServiceNationalQaView resolves all 39 services cleanly", () => {
+  const all39 = ["dayservice", ...ordinance37NonDayserviceIds, ...nonOrdinance37ServiceIds];
+  assert.equal(all39.length, 39);
+  let directServices = 0;
+  let preventiveNoDirect = 0;
+  for (const serviceId of all39) {
+    const view = buildServiceNationalQaView(serviceId);
+    assert.ok(view, `missing QA view for ${serviceId}`);
+    assert.ok(view.sharedCount > 0, `${serviceId} should have shared QA candidates`);
+    assert.ok(view.caution.length > 10, `${serviceId} should have caution text`);
+    if (view.hasDirectCode) {
+      directServices += 1;
+      assert.ok(view.directCount > 0, `${serviceId} should have direct QA items`);
+    } else {
+      preventiveNoDirect += 1;
+      assert.ok(view.parentService, `${serviceId} should link to parent service`);
+    }
+  }
+  assert.equal(directServices, 26);
+  assert.equal(preventiveNoDirect, 13);
+  assert.equal(buildServiceNationalQaView("nonexistent-service"), null);
 });
