@@ -160,3 +160,48 @@ test("all 38 non-dayservice records, incident_and_infection, and business_contin
     }
   }
 });
+
+test("all 38 non-dayservice applicability and safeguarding configs resolve real excerpts", () => {
+  const allIds = [...ordinance37NonDayserviceIds, ...nonOrdinance37ServiceIds];
+  assert.equal(allIds.length, 38);
+  for (const serviceId of allIds) {
+    for (const chapterId of ["applicability", "safeguarding"]) {
+      const config = nationalChapterConfig(serviceId, chapterId);
+      assert.ok(config, `missing ${chapterId} config for ${serviceId}`);
+      assert.ok(config.topics.length >= 1, `${serviceId}/${chapterId} needs at least 1 topic`);
+      for (const topic of config.topics) {
+        assert.ok(topic.basis.length >= 1, `${topic.id} needs at least 1 basis reference`);
+        for (const ref of topic.basis) {
+          const excerpt = readerExcerpt(ref);
+          assert.ok(excerpt.text.length > 5, `${ref.id} should resolve official text`);
+          assert.ok(excerpt.links.length >= 1, `${ref.id} should have official link`);
+        }
+      }
+    }
+  }
+});
+
+test("deductions and additions delegated-notice configs resolve real excerpts for applicable services", () => {
+  const allIds = [...ordinance37NonDayserviceIds, ...nonOrdinance37ServiceIds];
+  let deductionsCount = 0;
+  let additionsCount = 0;
+  for (const serviceId of allIds) {
+    for (const chapterId of ["deductions", "additions"]) {
+      const config = nationalChapterConfig(serviceId, chapterId);
+      if (!config) continue;
+      if (chapterId === "deductions") deductionsCount += 1;
+      if (chapterId === "additions") additionsCount += 1;
+      assert.ok(config.topics.length >= 1, `${serviceId}/${chapterId} needs at least 1 topic`);
+      for (const topic of config.topics) {
+        assert.ok(topic.basis.length >= 1, `${topic.id} needs at least 1 basis reference`);
+        for (const ref of topic.basis) {
+          const excerpt = readerExcerpt(ref);
+          assert.ok(excerpt.text.length > 5, `${ref.id} should resolve official text`);
+          assert.ok(excerpt.links.length >= 1, `${ref.id} should have official link`);
+        }
+      }
+    }
+  }
+  assert.equal(deductionsCount, 34);
+  assert.equal(additionsCount, 36);
+});

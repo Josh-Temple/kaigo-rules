@@ -147,7 +147,7 @@ def build(root: Path = ROOT) -> dict:
             sections.append(f'<section id="service-group-{group["id"]}" class="service-group"><h3>{pilot.escape(group["label"])}</h3>'
                             f'<p>{pilot.escape(group["description"])}</p><ul>{"".join(units)}</ul></section>')
         index = ('<article class="handbook-page"><h1>サービス別手引</h1>'
-                 '<p class="home-intro">全国の自治体・介護事業者向けに、国の基準省令・告示・国Q&amp;Aを全39サービス別に整理しています（全サービスで人員・設備・運営・記録・事故感染症虐待防止・BCP・基本報酬・国Q&amp;Aの原典リーダーを閲覧可能）。</p>'
+                 '<p class="home-intro">全国の自治体・介護事業者向けに、国の基準省令・告示・国Q&amp;Aを全39サービス別に整理しています（全サービスで基本方針・人員・設備・運営・記録・事故感染症虐待防止・身体拘束苦情処理・BCP・基本報酬・減算・加算・国Q&amp;Aの原典リーダーを閲覧可能）。</p>'
                  '<h2 class="home-section-heading">サービスを探す</h2><div class="service-filter"><label for="service-name">サービス名で絞り込む</label>'
                  '<input id="service-name" type="search" placeholder="例：デイサービス、特養、看多機">'
                  '<button type="button" hidden>絞り込みを解除</button><p id="service-filter-status" role="status"></p>'
