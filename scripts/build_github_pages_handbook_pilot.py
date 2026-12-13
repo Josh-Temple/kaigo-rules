@@ -168,6 +168,26 @@ th{background:#f0f6f2}caption{text-align:left;font-weight:bold}
 .dayservice-qa-answer{margin:6px 0}
 .dayservice-qa-search-link{display:inline-block;margin-top:8px;font-weight:600}
 .dayservice-qa-print-url{display:none}
+.chapter-qa-section{margin:24px 0 28px;padding-top:14px;border-top:2px solid #d5dfd8;scroll-margin-top:24px}
+.chapter-qa-list{display:grid;gap:12px;margin:14px 0}
+.chapter-qa-card{padding:12px 14px;border:1px solid #c7d8d1;border-radius:8px;background:#f4f8f6;overflow-wrap:anywhere;word-break:break-word}
+.chapter-qa-card-shared{background:#faf8f2;border-color:#d8cbb0}
+.chapter-qa-head{display:grid;gap:6px;margin-bottom:8px}
+.chapter-qa-badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chapter-qa-badge{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:999px;line-height:1.4}
+.chapter-qa-badge-direct{background:#e2f0e8;color:#1b4d38;border:1px solid #9ec2ae}
+.chapter-qa-badge-shared{background:#fff4db;color:#7a4f06;border:1px solid #d9be82}
+.chapter-qa-badge-status{background:#fff;color:#40554a;border:1px solid #c6d1cc}
+.chapter-qa-meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0;font-size:.84rem;color:#40554a}
+.chapter-qa-meta strong{color:#16263a}
+.chapter-qa-scope-note{font-size:.84rem;line-height:1.6;margin:6px 0 8px;padding:6px 10px;border-left:3px solid #927500;background:#fffbea;color:#5c3d06}
+.chapter-qa-topic{font-size:.84rem;font-weight:700;color:#234c41;margin:4px 0 6px}
+.chapter-qa-question{margin:6px 0 10px;line-height:1.75;font-weight:600;color:#16263a}
+.chapter-qa-label{display:inline-block;font-size:.78rem;color:#234c41;margin-right:6px}
+.chapter-qa-answer-details{margin:8px 0 0;padding:6px 10px;background:#fff}
+.chapter-qa-answer-details>summary{min-height:44px;display:flex;align-items:center;color:#174c92;font-size:.9rem}
+.chapter-qa-answer{padding:6px 0 2px;font-size:.94rem;line-height:1.85;white-space:pre-line}
+.chapter-qa-citation{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:.84rem;color:#40554a;margin-top:8px}
 [class*="handbook-checklist-module"][class*="checklist"]{margin:14px 0;padding:12px 14px;border:1px solid #d5dfd8;border-radius:8px;background:#fbfdfc}
 [class*="handbook-checklist-module"][class*="items"]{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
 [class*="handbook-checklist-module"][class*="item"] label{display:flex;align-items:flex-start;gap:10px;padding:6px 4px;min-height:44px;cursor:pointer}
