@@ -81,7 +81,7 @@
       "id": "rem.regular-round.top.4",
       "marker": "ニ",
       "kind": "TOP_LEVEL_ITEM",
-      "title": null,
+      "title": "看取り介護加算",
       "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ニ"
@@ -90,7 +90,7 @@
       "id": "rem.regular-round.top.5",
       "marker": "ホ",
       "kind": "TOP_LEVEL_ITEM",
-      "title": null,
+      "title": "退居時情報提供加算",
       "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ホ"
@@ -99,7 +99,7 @@
       "id": "rem.regular-round.top.6",
       "marker": "ヘ",
       "kind": "TOP_LEVEL_ITEM",
-      "title": null,
+      "title": "認知症専門ケア加算",
       "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ヘ"
@@ -108,7 +108,7 @@
       "id": "rem.regular-round.top.7",
       "marker": "ト",
       "kind": "TOP_LEVEL_ITEM",
-      "title": null,
+      "title": "科学的介護推進体制加算",
       "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ト"

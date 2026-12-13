@@ -90,7 +90,7 @@
       "id": "rem.community-elderly-facility.top.5",
       "marker": "ホ",
       "kind": "TOP_LEVEL_ITEM",
-      "title": null,
+      "title": "初期加算",
       "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 7　地域密着型介護老人福祉施設入所者生活介護費 > ホ"
@@ -99,7 +99,7 @@
       "id": "rem.community-elderly-facility.top.6",
       "marker": "ヘ",
       "kind": "TOP_LEVEL_ITEM",
-      "title": null,
+      "title": "退所時栄養情報連携加算",
       "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 7　地域密着型介護老人福祉施設入所者生活介護費 > ヘ"
@@ -126,7 +126,7 @@
       "id": "rem.community-elderly-facility.top.9",
       "marker": "リ",
       "kind": "TOP_LEVEL_ITEM",
-      "title": null,
+      "title": "協力医療機関連携加算",
       "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 7　地域密着型介護老人福祉施設入所者生活介護費 > リ"
@@ -135,7 +135,7 @@
       "id": "rem.community-elderly-facility.top.10",
       "marker": "ヌ",
       "kind": "TOP_LEVEL_ITEM",
-      "title": null,
+      "title": "栄養マネジメント強化加算",
       "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 7　地域密着型介護老人福祉施設入所者生活介護費 > ヌ"
@@ -144,7 +144,7 @@
       "id": "rem.community-elderly-facility.top.11",
       "marker": "ル",
       "kind": "TOP_LEVEL_ITEM",
-      "title": null,
+      "title": "経口移行加算",
       "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 7　地域密着型介護老人福祉施設入所者生活介護費 > ル"
@@ -153,7 +153,7 @@
       "id": "rem.community-elderly-facility.top.12",
       "marker": "ヲ",
       "kind": "TOP_LEVEL_ITEM",
-      "title": null,
+      "title": "経口維持加算",
       "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 7　地域密着型介護老人福祉施設入所者生活介護費 > ヲ"
@@ -180,7 +180,7 @@
       "id": "rem.community-elderly-facility.top.15",
       "marker": "ヨ",
       "kind": "TOP_LEVEL_ITEM",
-      "title": null,
+      "title": "特別通院送迎加算",
       "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 7　地域密着型介護老人福祉施設入所者生活介護費 > ヨ"
@@ -189,7 +189,7 @@
       "id": "rem.community-elderly-facility.top.16",
       "marker": "タ",
       "kind": "TOP_LEVEL_ITEM",
-      "title": null,
+      "title": "配置医師緊急時対応加算",
       "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 7　地域密着型介護老人福祉施設入所者生活介護費 > タ"
@@ -198,7 +198,7 @@
       "id": "rem.community-elderly-facility.top.17",
       "marker": "レ",
       "kind": "TOP_LEVEL_ITEM",
-      "title": null,
+      "title": "看取り介護加算",
       "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 7　地域密着型介護老人福祉施設入所者生活介護費 > レ"
@@ -243,7 +243,7 @@
       "id": "rem.community-elderly-facility.top.22",
       "marker": "ラ",
       "kind": "TOP_LEVEL_ITEM",
-      "title": null,
+      "title": "認知症チームケア推進加算",
       "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 7　地域密着型介護老人福祉施設入所者生活介護費 > ラ"
@@ -252,7 +252,7 @@
       "id": "rem.community-elderly-facility.top.23",
       "marker": "ム",
       "kind": "TOP_LEVEL_ITEM",
-      "title": null,
+      "title": "認知症行動・心理症状緊急対応加算",
       "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 7　地域密着型介護老人福祉施設入所者生活介護費 > ム"
@@ -261,7 +261,7 @@
       "id": "rem.community-elderly-facility.top.24",
       "marker": "ウ",
       "kind": "TOP_LEVEL_ITEM",
-      "title": null,
+      "title": "褥瘡マネジメント加算",
       "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 7　地域密着型介護老人福祉施設入所者生活介護費 > ウ"
@@ -270,7 +270,7 @@
       "id": "rem.community-elderly-facility.top.25",
       "marker": "ヰ",
       "kind": "TOP_LEVEL_ITEM",
-      "title": null,
+      "title": "排せつ支援加算",
       "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 7　地域密着型介護老人福祉施設入所者生活介護費 > ヰ"

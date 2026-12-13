@@ -26,9 +26,9 @@
   },
   "coverage": {
     "indexed_top_level_items": 4,
-    "indexed_child_items": 2,
-    "total_index_entries": 6,
-    "top_level_complete": false,
+    "indexed_child_items": 13,
+    "total_index_entries": 17,
+    "top_level_complete": true,
     "item_body_complete": false,
     "legal_body_copied": false,
     "indexing_depth": "BOUNDED_SECTION_TOP_LEVEL_AND_DIRECT_NUMERIC_MARKERS"
@@ -38,7 +38,7 @@
       "id": "rem.preventive-support.top.1",
       "marker": "イ",
       "kind": "TOP_LEVEL_STRUCTURE_MARKER",
-      "title": "介護予防支援費",
+      "title": "介護予防支援費(1月につき)",
       "source_locator": "別表 指定介護予防支援介護給付費単位数表 / 介護予防支援費 / イ"
     },
     {
@@ -79,6 +79,94 @@
       "kind": "NUMERIC_STRUCTURE_MARKER",
       "title": "介護予防支援費(Ⅱ)",
       "source_locator": "別表 指定介護予防支援介護給付費単位数表 / 介護予防支援費 / イ / (2)"
+    },
+    {
+      "id": "rem.preventive-support.child.3",
+      "parent_marker": "イ",
+      "marker": "注1",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "介護予防支援費(1月につき)（注1）",
+      "source_locator": "別表 指定介護予防支援介護給付費単位数表 / 介護予防支援費 / イ / 注1"
+    },
+    {
+      "id": "rem.preventive-support.child.4",
+      "parent_marker": "イ",
+      "marker": "注2",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "介護予防支援費(1月につき)（注2）",
+      "source_locator": "別表 指定介護予防支援介護給付費単位数表 / 介護予防支援費 / イ / 注2"
+    },
+    {
+      "id": "rem.preventive-support.child.5",
+      "parent_marker": "イ",
+      "marker": "注3",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "高齢者虐待防止措置未実施減算",
+      "source_locator": "別表 指定介護予防支援介護給付費単位数表 / 介護予防支援費 / イ / 注3"
+    },
+    {
+      "id": "rem.preventive-support.child.6",
+      "parent_marker": "イ",
+      "marker": "注4",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "業務継続計画未策定減算",
+      "source_locator": "別表 指定介護予防支援介護給付費単位数表 / 介護予防支援費 / イ / 注4"
+    },
+    {
+      "id": "rem.preventive-support.child.7",
+      "parent_marker": "イ",
+      "marker": "注5",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "特別地域介護予防支援加算",
+      "source_locator": "別表 指定介護予防支援介護給付費単位数表 / 介護予防支援費 / イ / 注5"
+    },
+    {
+      "id": "rem.preventive-support.child.8",
+      "parent_marker": "イ",
+      "marker": "注6",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "中山間地域等における小規模事業所加算",
+      "source_locator": "別表 指定介護予防支援介護給付費単位数表 / 介護予防支援費 / イ / 注6"
+    },
+    {
+      "id": "rem.preventive-support.child.9",
+      "parent_marker": "イ",
+      "marker": "注7",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "中山間地域等に居住する者へのサービス提供加算",
+      "source_locator": "別表 指定介護予防支援介護給付費単位数表 / 介護予防支援費 / イ / 注7"
+    },
+    {
+      "id": "rem.preventive-support.child.10",
+      "parent_marker": "イ",
+      "marker": "注8",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "介護予防支援費(1月につき)（注8）",
+      "source_locator": "別表 指定介護予防支援介護給付費単位数表 / 介護予防支援費 / イ / 注8"
+    },
+    {
+      "id": "rem.preventive-support.child.11",
+      "parent_marker": "ロ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "初回加算",
+      "source_locator": "別表 指定介護予防支援介護給付費単位数表 / 介護予防支援費 / ロ / 注"
+    },
+    {
+      "id": "rem.preventive-support.child.12",
+      "parent_marker": "ハ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "回を限度として所定単位数を加算",
+      "source_locator": "別表 指定介護予防支援介護給付費単位数表 / 介護予防支援費 / ハ / 注"
+    },
+    {
+      "id": "rem.preventive-support.child.13",
+      "parent_marker": "ニ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "に相当する単位数を所定単位数に加算",
+      "source_locator": "別表 指定介護予防支援介護給付費単位数表 / 介護予防支援費 / ニ / 注"
     }
   ],
   "assurance": {

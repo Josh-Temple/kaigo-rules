@@ -29,8 +29,8 @@
   ],
   "coverage": {
     "indexed_top_level_items": 8,
-    "indexed_numeric_child_items": 32,
-    "total_index_entries": 40,
+    "indexed_numeric_child_items": 35,
+    "total_index_entries": 43,
     "indexing_depth": "BOUNDED_SECTION_TOP_LEVEL_AND_DIRECT_NUMERIC_MARKERS",
     "legal_body_copied": false
   },
@@ -39,49 +39,57 @@
       "id": "preventive-homenursing-remuneration-top-01",
       "marker": "イ",
       "kind": "TOP_LEVEL_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / イ"
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / イ",
+      "title": "指定介護予防訪問看護ステーションの場合"
     },
     {
       "id": "preventive-homenursing-remuneration-top-02",
       "marker": "ロ",
       "kind": "TOP_LEVEL_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ロ"
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ロ",
+      "title": "病院又は診療所の場合"
     },
     {
       "id": "preventive-homenursing-remuneration-top-03",
       "marker": "ハ",
       "kind": "TOP_LEVEL_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ハ"
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ハ",
+      "title": "初回加算"
     },
     {
       "id": "preventive-homenursing-remuneration-top-04",
       "marker": "ニ",
       "kind": "TOP_LEVEL_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ニ"
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ニ",
+      "title": "退院時共同指導加算"
     },
     {
       "id": "preventive-homenursing-remuneration-top-05",
       "marker": "ホ",
       "kind": "TOP_LEVEL_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ホ"
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ホ",
+      "title": "看護体制強化加算"
     },
     {
       "id": "preventive-homenursing-remuneration-top-06",
       "marker": "ヘ",
       "kind": "TOP_LEVEL_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ヘ"
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ヘ",
+      "title": "口腔連携強化加算"
     },
     {
       "id": "preventive-homenursing-remuneration-top-07",
       "marker": "ト",
       "kind": "TOP_LEVEL_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ト"
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ト",
+      "title": "サービス提供体制強化加算"
     },
     {
       "id": "preventive-homenursing-remuneration-top-08",
       "marker": "チ",
       "kind": "TOP_LEVEL_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / チ"
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / チ",
+      "title": "介護職員等処遇改善加算"
     }
   ],
   "child_items": [
@@ -90,6 +98,7 @@
       "parent_marker": "イ",
       "marker": "(1)",
       "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "所要時間20分未満の場合",
       "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / イ / (1)"
     },
     {
@@ -97,6 +106,7 @@
       "parent_marker": "イ",
       "marker": "(2)",
       "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "所要時間30分未満の場合",
       "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / イ / (2)"
     },
     {
@@ -104,6 +114,7 @@
       "parent_marker": "イ",
       "marker": "(3)",
       "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "所要時間30分以上1時間未満の場合",
       "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / イ / (3)"
     },
     {
@@ -111,6 +122,7 @@
       "parent_marker": "イ",
       "marker": "(4)",
       "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "所要時間1時間以上1時間30分未満の場合",
       "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / イ / (4)"
     },
     {
@@ -118,6 +130,7 @@
       "parent_marker": "イ",
       "marker": "(5)",
       "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "理学療法士、作業療法士又は言語聴覚士による訪問の場合(1回につき)",
       "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / イ / (5)"
     },
     {
@@ -125,6 +138,7 @@
       "parent_marker": "ロ",
       "marker": "(1)",
       "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "所要時間20分未満の場合",
       "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ロ / (1)"
     },
     {
@@ -132,6 +146,7 @@
       "parent_marker": "ロ",
       "marker": "(2)",
       "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "所要時間30分未満の場合",
       "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ロ / (2)"
     },
     {
@@ -139,6 +154,7 @@
       "parent_marker": "ロ",
       "marker": "(3)",
       "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "所要時間30分以上1時間未満の場合",
       "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ロ / (3)"
     },
     {
@@ -146,132 +162,151 @@
       "parent_marker": "ロ",
       "marker": "(4)",
       "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "所要時間1時間以上1時間30分未満の場合",
       "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ロ / (4)"
     },
     {
       "id": "preventive-homenursing-remuneration-child-10",
-      "parent_marker": "イ・ロ共通注",
+      "parent_marker": "ロ",
       "marker": "注1",
-      "kind": "NUMERIC_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / イ・ロ共通注 / 注1"
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "病院又は診療所の場合（注1）",
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ロ / 注1"
     },
     {
       "id": "preventive-homenursing-remuneration-child-11",
-      "parent_marker": "イ・ロ共通注",
+      "parent_marker": "ロ",
       "marker": "注2",
-      "kind": "NUMERIC_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / イ・ロ共通注 / 注2"
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "高齢者虐待防止措置未実施減算",
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ロ / 注2"
     },
     {
       "id": "preventive-homenursing-remuneration-child-12",
-      "parent_marker": "イ・ロ共通注",
+      "parent_marker": "ロ",
       "marker": "注3",
-      "kind": "NUMERIC_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / イ・ロ共通注 / 注3"
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "業務継続計画未策定減算",
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ロ / 注3"
     },
     {
       "id": "preventive-homenursing-remuneration-child-13",
-      "parent_marker": "イ・ロ共通注",
+      "parent_marker": "ロ",
       "marker": "注4",
-      "kind": "NUMERIC_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / イ・ロ共通注 / 注4"
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "夜間・早朝・深夜加算",
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ロ / 注4"
     },
     {
       "id": "preventive-homenursing-remuneration-child-14",
-      "parent_marker": "イ・ロ共通注",
+      "parent_marker": "ロ",
       "marker": "注5",
-      "kind": "NUMERIC_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / イ・ロ共通注 / 注5"
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "複数名訪問加算",
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ロ / 注5"
     },
     {
       "id": "preventive-homenursing-remuneration-child-15",
-      "parent_marker": "イ・ロ共通注",
+      "parent_marker": "ロ",
       "marker": "注6",
-      "kind": "NUMERIC_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / イ・ロ共通注 / 注6"
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "長時間訪問看護加算・特別管理",
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ロ / 注6"
     },
     {
       "id": "preventive-homenursing-remuneration-child-16",
-      "parent_marker": "イ・ロ共通注",
+      "parent_marker": "ロ",
       "marker": "注7",
-      "kind": "NUMERIC_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / イ・ロ共通注 / 注7"
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "同一敷地内建物等に居住する利用者等への減算",
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ロ / 注7"
     },
     {
       "id": "preventive-homenursing-remuneration-child-17",
-      "parent_marker": "イ・ロ共通注",
+      "parent_marker": "ロ",
       "marker": "注8",
-      "kind": "NUMERIC_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / イ・ロ共通注 / 注8"
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "特別地域介護予防訪問看護加算",
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ロ / 注8"
     },
     {
       "id": "preventive-homenursing-remuneration-child-18",
-      "parent_marker": "イ・ロ共通注",
+      "parent_marker": "ロ",
       "marker": "注9",
-      "kind": "NUMERIC_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / イ・ロ共通注 / 注9"
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "中山間地域等における小規模事業所加算",
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ロ / 注9"
     },
     {
       "id": "preventive-homenursing-remuneration-child-19",
-      "parent_marker": "イ・ロ共通注",
+      "parent_marker": "ロ",
       "marker": "注10",
-      "kind": "NUMERIC_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / イ・ロ共通注 / 注10"
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "中山間地域等に居住する者へのサービス提供加算",
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ロ / 注10"
     },
     {
       "id": "preventive-homenursing-remuneration-child-20",
-      "parent_marker": "イ・ロ共通注",
+      "parent_marker": "ロ",
       "marker": "注11",
-      "kind": "NUMERIC_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / イ・ロ共通注 / 注11"
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "緊急時訪問看護加算",
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ロ / 注11"
     },
     {
       "id": "preventive-homenursing-remuneration-child-21",
-      "parent_marker": "イ・ロ共通注",
+      "parent_marker": "ロ",
       "marker": "注12",
-      "kind": "NUMERIC_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / イ・ロ共通注 / 注12"
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "長時間訪問看護加算・特別管理",
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ロ / 注12"
     },
     {
       "id": "preventive-homenursing-remuneration-child-22",
-      "parent_marker": "イ・ロ共通注",
+      "parent_marker": "ロ",
       "marker": "注13",
-      "kind": "NUMERIC_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / イ・ロ共通注 / 注13"
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "専門管理加算",
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ロ / 注13"
     },
     {
       "id": "preventive-homenursing-remuneration-child-23",
-      "parent_marker": "イ・ロ共通注",
+      "parent_marker": "ロ",
       "marker": "注14",
-      "kind": "NUMERIC_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / イ・ロ共通注 / 注14"
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "特別指示書による頻回訪問",
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ロ / 注14"
     },
     {
       "id": "preventive-homenursing-remuneration-child-24",
-      "parent_marker": "イ・ロ共通注",
+      "parent_marker": "ロ",
       "marker": "注15",
-      "kind": "NUMERIC_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / イ・ロ共通注 / 注15"
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "病院又は診療所の場合（注15）",
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ロ / 注15"
     },
     {
       "id": "preventive-homenursing-remuneration-child-25",
-      "parent_marker": "イ・ロ共通注",
+      "parent_marker": "ロ",
       "marker": "注16",
-      "kind": "NUMERIC_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / イ・ロ共通注 / 注16"
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "単位を所定単位数から減算",
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ロ / 注16"
     },
     {
       "id": "preventive-homenursing-remuneration-child-26",
-      "parent_marker": "イ・ロ共通注",
+      "parent_marker": "ロ",
       "marker": "注17",
-      "kind": "NUMERIC_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / イ・ロ共通注 / 注17"
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "12月超利用時の減算",
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ロ / 注17"
     },
     {
       "id": "preventive-homenursing-remuneration-child-27",
       "parent_marker": "ハ",
       "marker": "(1)",
       "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "初回加算(Ⅰ)",
       "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ハ / (1)"
     },
     {
@@ -279,35 +314,64 @@
       "parent_marker": "ハ",
       "marker": "(2)",
       "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "初回加算(Ⅱ)",
       "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ハ / (2)"
     },
     {
       "id": "preventive-homenursing-remuneration-child-29",
       "parent_marker": "ハ",
       "marker": "注1",
-      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "退院・退所当日の初回訪問",
       "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ハ / 注1"
     },
     {
       "id": "preventive-homenursing-remuneration-child-30",
       "parent_marker": "ハ",
       "marker": "注2",
-      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "月につき所定単位数を加算",
       "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ハ / 注2"
     },
     {
       "id": "preventive-homenursing-remuneration-child-31",
-      "parent_marker": "ト",
-      "marker": "(1)",
-      "kind": "NUMERIC_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ト / (1)"
+      "parent_marker": "ニ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "長時間訪問看護加算・特別管理",
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ニ / 注"
     },
     {
       "id": "preventive-homenursing-remuneration-child-32",
+      "parent_marker": "ホ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "月につき所定単位数を加算",
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ホ / 注"
+    },
+    {
+      "id": "preventive-homenursing-remuneration-child-33",
+      "parent_marker": "ヘ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "連携強化加算",
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ヘ / 注"
+    },
+    {
+      "id": "preventive-homenursing-remuneration-child-34",
       "parent_marker": "ト",
-      "marker": "(2)",
-      "kind": "NUMERIC_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ト / (2)"
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "回につき次に掲げる所定単位数を加算",
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / ト / 注"
+    },
+    {
+      "id": "preventive-homenursing-remuneration-child-35",
+      "parent_marker": "チ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "に相当する単位数を所定単位数に加算",
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 2 介護予防訪問看護費 / チ / 注"
     }
   ],
   "relation_metadata": [
