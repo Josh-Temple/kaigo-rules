@@ -13,6 +13,7 @@ import { dayserviceChapterParagraphHeading, dayserviceChecklistText, dayserviceR
 import DayserviceHandbookChapter from "./dayservice-handbook";
 import ServiceNationalStaffing from "./service-national-staffing";
 import ServiceNationalQa from "./service-national-qa";
+import ServiceChapterQa from "./service-chapter-qa";
 
 const evidenceNames: Record<HandbookEvidence["kind"], string> = {
   national_standard: "国の基準省令",
@@ -230,6 +231,7 @@ export function HandbookChapterContent({ service, chapter, full = false }: {
           <Link href="/qa">国Q&A全体を見る →</Link>
         </div>
       </>) : <>
+        {full ? <ServiceChapterQa serviceId={service.service_id} chapterId={chapter.section_id} chapterTitle={chapter.title} /> : null}
         <TopicHeading id={`handbook-sources-${chapter.section_id}`}>{dayservice ? "根拠を確認する" : <>関連する条文・資料 <small>（{records.length}件）</small></>}</TopicHeading>
         {dayservice ? <p className="meta">この章に関連する資料の候補です。適用関係は原典で確認してください。{hasReadAcross ? "準用する条文は読替え前の原文を表示します。準用元が訪問介護などの場合は、そのサービス名のまま表示されます。" : null}</p>
           : full ? <p className="meta">この章に関連する資料の候補です。適用関係は原典で確認してください。準用する条文は、読替え前の原文を表示します。</p> : null}

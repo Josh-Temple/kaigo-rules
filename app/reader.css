@@ -222,3 +222,29 @@
   .dayservice-checks{break-inside:avoid-page}
   .dayservice-source-caution,.dayservice-read-across,.dayservice-local{background:transparent;border-color:#555}
 }
+
+/* Inline chapter Q&A cards for non-dayservice chapters */
+.chapter-qa-section{margin:28px 0 32px;padding-top:16px;border-top:2px solid var(--line);scroll-margin-top:24px}
+.chapter-qa-list{display:grid;gap:14px;margin:16px 0}
+.chapter-qa-card{padding:14px 16px;border:1px solid #c7d8d1;border-radius:6px;background:#f4f8f6;scroll-margin-top:24px;overflow-wrap:anywhere;word-break:break-word}
+.chapter-qa-card-shared{background:#faf8f2;border-color:#d8cbb0}
+.chapter-qa-head{display:grid;gap:6px;margin-bottom:8px}
+.chapter-qa-badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chapter-qa-badge{display:inline-block;font-size:.76rem;font-weight:700;padding:2px 8px;border-radius:999px;line-height:1.4}
+.chapter-qa-badge-direct{background:#e2f0e8;color:#1b4d38;border:1px solid #9ec2ae}
+.chapter-qa-badge-shared{background:#fff4db;color:#7a4f06;border:1px solid #d9be82}
+.chapter-qa-badge-status{background:#fff;color:var(--muted);border:1px solid var(--line)}
+.chapter-qa-meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0;font-size:.84rem;color:var(--muted)}
+.chapter-qa-meta strong{color:var(--text)}
+.chapter-qa-scope-note{font-size:.84rem;line-height:1.6;margin:6px 0 8px;padding:6px 10px;border-left:3px solid #a3843d;background:#fffaf0;color:#5c3d06}
+.chapter-qa-topic{font-size:.84rem;font-weight:700;color:#234c41;margin:4px 0 6px}
+.chapter-qa-question{margin:6px 0 10px;line-height:1.75;font-weight:600}
+.chapter-qa-label{display:inline-block;font-size:.78rem;color:#234c41;margin-right:6px}
+.chapter-qa-answer-details{border-top:1px solid #d5dfd8;margin-top:8px;padding-top:4px}
+.chapter-qa-answer-details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:650;color:var(--link);font-size:.9rem}
+.chapter-qa-answer-details>summary:focus-visible{outline:3px solid #244f9b;outline-offset:3px}
+.chapter-qa-answer{padding:8px 0 2px;font-size:.94rem;line-height:1.85;white-space:pre-line}
+.chapter-qa-answer p{margin:0 0 8px}
+.chapter-qa-citation{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:.84rem;color:var(--muted);margin-top:10px}
+@media(max-width:760px){.chapter-qa-card{padding:12px}}
+@media print{.chapter-qa-card{background:transparent;border-color:#777;break-inside:avoid-page}.chapter-qa-links{display:none}}
