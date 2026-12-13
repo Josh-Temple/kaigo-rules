@@ -1350,3 +1350,48 @@ export const nonDayserviceRemunerationConfigs: Partial<Record<string, Tier1Staff
     ],
   },
 };
+
+const deductionsHeading = "減算に関する国の大臣基準・算定方法（別告示）を読む";
+const additionsHeading = "加算・施設基準に関する国の大臣基準（別告示）を読む";
+
+function deriveFilteredRemunerationConfigs(
+  mode: "deductions" | "additions",
+): Partial<Record<string, Tier1StaffingConfig>> {
+  const result: Partial<Record<string, Tier1StaffingConfig>> = {};
+  for (const [serviceId, config] of Object.entries(nonDayserviceRemunerationConfigs)) {
+    if (!config) continue;
+    const topics = config.topics
+      .filter(topic => {
+        if (mode === "deductions") {
+          return (
+            topic.id.endsWith("-notice27") ||
+            topic.id.endsWith("-notice95-deductions") ||
+            topic.id.endsWith("-notice95")
+          );
+        }
+        return (
+          topic.id.endsWith("-notice95-additions") ||
+          topic.id.endsWith("-notice96") ||
+          (serviceId === "preventive-support" && topic.id.endsWith("-notice95"))
+        );
+      })
+      .map(topic => ({
+        ...topic,
+        id: topic.id.replace("national-remuneration-", `national-${mode}-`),
+      }));
+    if (topics.length === 0) continue;
+    result[serviceId] = {
+      serviceId,
+      heading: mode === "deductions" ? deductionsHeading : additionsHeading,
+      intro: config.intro,
+      topics,
+    };
+  }
+  return result;
+}
+
+export const nonDayserviceDeductionsConfigs: Partial<Record<string, Tier1StaffingConfig>> =
+  deriveFilteredRemunerationConfigs("deductions");
+
+export const nonDayserviceAdditionsConfigs: Partial<Record<string, Tier1StaffingConfig>> =
+  deriveFilteredRemunerationConfigs("additions");
