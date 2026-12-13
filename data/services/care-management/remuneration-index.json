@@ -25,10 +25,10 @@
     "version_note": "厚生労働省の現行統合表示でsection境界と構造markerを確認。令和8年厚生労働省告示第87号の反映を表示上確認したが、service/item-level currentnessの独立確立とは扱わない。"
   },
   "coverage": {
-    "indexed_top_level_items": 6,
-    "indexed_child_items": 2,
-    "total_index_entries": 8,
-    "top_level_complete": false,
+    "indexed_top_level_items": 10,
+    "indexed_child_items": 22,
+    "total_index_entries": 32,
+    "top_level_complete": true,
     "item_body_complete": false,
     "legal_body_copied": false,
     "indexing_depth": "BOUNDED_SECTION_TOP_LEVEL_AND_DIRECT_NUMERIC_MARKERS"
@@ -38,7 +38,7 @@
       "id": "rem.care-management.top.1",
       "marker": "イ",
       "kind": "TOP_LEVEL_STRUCTURE_MARKER",
-      "title": "居宅介護支援費",
+      "title": "居宅介護支援費(1月につき)",
       "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / イ"
     },
     {
@@ -75,6 +75,34 @@
       "kind": "TOP_LEVEL_STRUCTURE_MARKER",
       "title": "退院・退所加算",
       "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / ヘ"
+    },
+    {
+      "id": "rem.care-management.top.7",
+      "marker": "ト",
+      "kind": "TOP_LEVEL_STRUCTURE_MARKER",
+      "title": "通院時情報連携加算",
+      "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / ト"
+    },
+    {
+      "id": "rem.care-management.top.8",
+      "marker": "チ",
+      "kind": "TOP_LEVEL_STRUCTURE_MARKER",
+      "title": "緊急時等居宅カンファレンス加算",
+      "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / チ"
+    },
+    {
+      "id": "rem.care-management.top.9",
+      "marker": "リ",
+      "kind": "TOP_LEVEL_STRUCTURE_MARKER",
+      "title": "ターミナルケアマネジメント加算",
+      "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / リ"
+    },
+    {
+      "id": "rem.care-management.top.10",
+      "marker": "ヌ",
+      "kind": "TOP_LEVEL_STRUCTURE_MARKER",
+      "title": "介護職員等処遇改善加算",
+      "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / ヌ"
     }
   ],
   "child_items": [
@@ -93,6 +121,166 @@
       "kind": "NUMERIC_STRUCTURE_MARKER",
       "title": "居宅介護支援費(Ⅱ)",
       "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / イ / (2)"
+    },
+    {
+      "id": "rem.care-management.child.3",
+      "parent_marker": "イ",
+      "marker": "注1",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "居宅介護支援費(1月につき)（注1）",
+      "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / イ / 注1"
+    },
+    {
+      "id": "rem.care-management.child.4",
+      "parent_marker": "イ",
+      "marker": "注2",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "居宅介護支援費(1月につき)（注2）",
+      "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / イ / 注2"
+    },
+    {
+      "id": "rem.care-management.child.5",
+      "parent_marker": "イ",
+      "marker": "注3",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "高齢者虐待防止措置未実施減算",
+      "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / イ / 注3"
+    },
+    {
+      "id": "rem.care-management.child.6",
+      "parent_marker": "イ",
+      "marker": "注4",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "業務継続計画未策定減算",
+      "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / イ / 注4"
+    },
+    {
+      "id": "rem.care-management.child.7",
+      "parent_marker": "イ",
+      "marker": "注5",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "同一敷地内建物等に居住する利用者等への減算",
+      "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / イ / 注5"
+    },
+    {
+      "id": "rem.care-management.child.8",
+      "parent_marker": "イ",
+      "marker": "注6",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "運営基準減算",
+      "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / イ / 注6"
+    },
+    {
+      "id": "rem.care-management.child.9",
+      "parent_marker": "イ",
+      "marker": "注7",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "特別地域居宅介護支援加算",
+      "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / イ / 注7"
+    },
+    {
+      "id": "rem.care-management.child.10",
+      "parent_marker": "イ",
+      "marker": "注8",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "中山間地域等における小規模事業所加算",
+      "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / イ / 注8"
+    },
+    {
+      "id": "rem.care-management.child.11",
+      "parent_marker": "イ",
+      "marker": "注9",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "中山間地域等に居住する者へのサービス提供加算",
+      "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / イ / 注9"
+    },
+    {
+      "id": "rem.care-management.child.12",
+      "parent_marker": "イ",
+      "marker": "注10",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "特定事業所集中減算",
+      "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / イ / 注10"
+    },
+    {
+      "id": "rem.care-management.child.13",
+      "parent_marker": "イ",
+      "marker": "注11",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "居宅介護支援費(1月につき)（注11）",
+      "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / イ / 注11"
+    },
+    {
+      "id": "rem.care-management.child.14",
+      "parent_marker": "ロ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "月につき所定単位数を加算",
+      "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / ロ / 注"
+    },
+    {
+      "id": "rem.care-management.child.15",
+      "parent_marker": "ハ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "月につき次に掲げる所定単位数を加算",
+      "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / ハ / 注"
+    },
+    {
+      "id": "rem.care-management.child.16",
+      "parent_marker": "ニ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "月につき所定単位数を加算",
+      "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / ニ / 注"
+    },
+    {
+      "id": "rem.care-management.child.17",
+      "parent_marker": "ホ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "回を限度として所定単位数を加算",
+      "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / ホ / 注"
+    },
+    {
+      "id": "rem.care-management.child.18",
+      "parent_marker": "ヘ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "別表指定施設サービス等介護給付費単位数表の介護福祉施設サービスのレの在宅・入所相互利用加算",
+      "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / ヘ / 注"
+    },
+    {
+      "id": "rem.care-management.child.19",
+      "parent_marker": "ト",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "回を限度として所定単位数を加算",
+      "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / ト / 注"
+    },
+    {
+      "id": "rem.care-management.child.20",
+      "parent_marker": "チ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "回を限度として所定単位数を加算",
+      "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / チ / 注"
+    },
+    {
+      "id": "rem.care-management.child.21",
+      "parent_marker": "リ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "月につき所定単位数を加算",
+      "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / リ / 注"
+    },
+    {
+      "id": "rem.care-management.child.22",
+      "parent_marker": "ヌ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "に相当する単位数を所定単位数に加算",
+      "source_locator": "別表 指定居宅介護支援介護給付費単位数表 / 居宅介護支援費 / ヌ / 注"
     }
   ],
   "assurance": {

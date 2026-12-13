@@ -72,7 +72,7 @@
       "id": "rem.nursing-small-scale-multifunctional.top.3",
       "marker": "ハ",
       "kind": "TOP_LEVEL_ITEM",
-      "title": null,
+      "title": "初期加算",
       "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 8　複合型サービス費 > ハ"
@@ -81,7 +81,7 @@
       "id": "rem.nursing-small-scale-multifunctional.top.4",
       "marker": "ニ",
       "kind": "TOP_LEVEL_ITEM",
-      "title": null,
+      "title": "認知症加算",
       "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 8　複合型サービス費 > ニ"
@@ -90,7 +90,7 @@
       "id": "rem.nursing-small-scale-multifunctional.top.5",
       "marker": "ホ",
       "kind": "TOP_LEVEL_ITEM",
-      "title": null,
+      "title": "認知症行動・心理症状緊急対応加算",
       "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 8　複合型サービス費 > ホ"
@@ -99,7 +99,7 @@
       "id": "rem.nursing-small-scale-multifunctional.top.6",
       "marker": "ヘ",
       "kind": "TOP_LEVEL_ITEM",
-      "title": null,
+      "title": "若年性認知症利用者受入加算",
       "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 8　複合型サービス費 > ヘ"
@@ -108,7 +108,7 @@
       "id": "rem.nursing-small-scale-multifunctional.top.7",
       "marker": "ト",
       "kind": "TOP_LEVEL_ITEM",
-      "title": null,
+      "title": "栄養アセスメント加算",
       "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 8　複合型サービス費 > ト"
