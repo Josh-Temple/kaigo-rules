@@ -3,11 +3,26 @@ import { legalDocument, legalHref, type LegalRecord } from "../lib/working-handb
 import { safeHandbookEvidenceUrl } from "../lib/handbook/reader-content";
 import { handbookReaderText } from "../lib/handbook/public-copy";
 
-export default function LegalRecordView({ record, serviceId, expanded = false, inlineText = true }: {
+export function legalRecordDisplayTitle(label: string | undefined, title: string): string {
+  const trimmedLabel = (label || "").trim();
+  const trimmedTitle = title.trim();
+  if (!trimmedLabel || !trimmedTitle) return trimmedTitle;
+  if (trimmedTitle === trimmedLabel) return "";
+  if (trimmedTitle.startsWith(trimmedLabel)) {
+    const rest = trimmedTitle.slice(trimmedLabel.length);
+    if (/^[\s\u3000]+/u.test(rest)) {
+      return rest.replace(/^[\s\u3000]+/u, "");
+    }
+  }
+  return trimmedTitle;
+}
+
+export default function LegalRecordView({ record, serviceId, expanded = false, inlineText = true, anchorId }: {
   record: LegalRecord;
   serviceId?: string;
   expanded?: boolean;
   inlineText?: boolean;
+  anchorId?: string;
 }) {
   const document = legalDocument(record.document_id);
   const references = serviceId ? record.service_references[serviceId] || [] : [];
@@ -15,11 +30,12 @@ export default function LegalRecordView({ record, serviceId, expanded = false, i
   const paragraphReferences = [...new Set(references.filter(r => r.node_id !== record.id).map(r => r.label))];
   const officialUrl = safeHandbookEvidenceUrl(record.url) || safeHandbookEvidenceUrl(document?.url);
   const historicalNotice = document?.category === "notices" && record.state.includes("旧版");
+  const displayTitle = legalRecordDisplayTitle(record.label, record.title);
   return (
-    <details className="handbook-source" open={expanded}>
+    <details id={anchorId} className="handbook-source" open={expanded}>
       <summary>
         <span className="handbook-source-label">{record.label || "項目"}</span>
-        <span>{record.title}</span>
+        {displayTitle ? <span>{displayTitle}</span> : null}
         {historicalNotice ? <strong>旧版・現行の判断には使用しない</strong> : null}
       </summary>
       <div className="handbook-source-content">

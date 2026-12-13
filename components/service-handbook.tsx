@@ -11,7 +11,9 @@ import qaMeta from "../data/qa-corpus-meta.json";
 import { isStaffingScopeOrException, readerEvidenceTitle, readerEvidenceLocator, safeHandbookEvidenceUrl, readerLabel, readerRequirementTitle, requirementCopy, separateHandbookParagraphs, splitDayserviceRegionalText, type HandbookAuthoritySegment } from "../lib/handbook/reader-content";
 import { dayserviceChapterParagraphHeading, dayserviceChecklistText, dayserviceReadableText, dayserviceRoleParagraphHeading } from "../lib/handbook/dayservice-reader-editorial";
 import DayserviceHandbookChapter from "./dayservice-handbook";
-import ServiceNationalStaffing from "./service-national-staffing";
+import ServiceNationalStaffing, { nationalReferenceAnchorId } from "./service-national-staffing";
+import { nationalChapterConfig } from "../lib/handbook/tier1-national-reader";
+import { chapterInlineQaItems } from "../lib/handbook/chapter-inline-qa";
 import ServiceNationalQa from "./service-national-qa";
 import ServiceChapterQa from "./service-chapter-qa";
 
@@ -192,7 +194,11 @@ export function HandbookChapterContent({ service, chapter, full = false }: {
       ? <TopicHeading>{dayserviceChapterParagraphHeading(chapter.section_id, index)}</TopicHeading> : null}
     <HandbookProse text={handbookReaderText(service.service_id === "dayservice" ? dayserviceReadableText(chapter.section_id, paragraph) : paragraph)} readable={dayservice} />
   </div>);
-  const sourceItems = shown.length ? shown.map(record => <LegalRecordView key={record.id} record={record} serviceId={service.service_id} inlineText={!linkToSourceText} />)
+  const isAdditionsFull = full && chapter.section_id === "additions";
+  const additionsNationalConfig = isAdditionsFull ? nationalChapterConfig(service.service_id, "additions") : null;
+  const additionsQaCount = isAdditionsFull ? chapterInlineQaItems(service.service_id, "additions").items.length : 0;
+  const additionsItemCount = additionsNationalConfig ? additionsNationalConfig.topics.reduce((sum, topic) => sum + topic.basis.length, 0) : 0;
+  const sourceItems = shown.length ? shown.map(record => <LegalRecordView key={record.id} record={record} serviceId={service.service_id} inlineText={!linkToSourceText} anchorId={full ? `record-${record.id}` : undefined} />)
     : <p className="handbook-empty">この章への個別資料の対応付けは確認中です。関連する資料全体からも探せます。</p>;
   return (
     <section className={`section handbook-chapter${dayservice ? " handbook-dayservice" : ""}`} id={chapter.section_id}>
@@ -203,7 +209,28 @@ export function HandbookChapterContent({ service, chapter, full = false }: {
       {full ? <p className="handbook-return-link"><Link href={`/services/${service.service_id}#${chapter.section_id}`}>{service.label}の手引に戻る</Link></p> : null}
       {!full && chapter.section_id === "staffing" && !["dayservice", "dayrehab", "homevisit"].includes(service.service_id)
         ? <p className="handbook-primary-action"><Link href={detailHref}>人員基準を確認する（配置・資格・勤務の条件）</Link></p> : null}
-      {chapter.section_id !== "national_qa" && records.length > 0
+      {isAdditionsFull ? (
+        <nav id="additions-toc" className="additions-toc" aria-label="このページの加算目次">
+          <p className="additions-toc-title">
+            <strong>このページの加算目次</strong>
+            {additionsItemCount > 0 ? <span>（主要基準{additionsItemCount}項目）</span> : null}
+          </p>
+          {additionsNationalConfig ? additionsNationalConfig.topics.map(topic => (
+            <div key={topic.id} className="additions-toc-group">
+              <p className="additions-toc-group-title"><a href={`#${topic.id}`}><strong>{topic.title}</strong></a></p>
+              <ul>
+                {topic.basis.map((reference, index) => (
+                  <li key={reference.id}><a href={`#${nationalReferenceAnchorId(topic.id, index)}`}>{reference.label || reference.id}</a></li>
+                ))}
+              </ul>
+            </div>
+          )) : null}
+          <div className="additions-toc-jumps">
+            {additionsQaCount > 0 ? <a href={`#handbook-qa-${service.service_id}-additions`}>この章に関連する国Q&amp;A（{additionsQaCount}件）↓</a> : null}
+            <a href="#handbook-sources-additions">関連する条文・資料（{records.length}件）↓</a>
+          </div>
+        </nav>
+      ) : chapter.section_id !== "national_qa" && records.length > 0
         ? <p className="handbook-quick-link"><a href={`#handbook-sources-${chapter.section_id}`}>この章の関連資料へ移動 ↓</a></p>
         : null}
       {chapter.section_id === "staffing" && ["homevisit", "dayrehab", "dayservice"].includes(service.service_id)
