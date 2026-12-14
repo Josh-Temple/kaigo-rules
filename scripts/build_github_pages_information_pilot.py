@@ -23,7 +23,7 @@ PAGES = {
     "guide": "介護制度の使い方ガイド",
     "guide/shogu-kaizen": "介護職員等処遇改善加算の詳細解説",
     "guide/safety-compliance": "BCP・高齢者虐待防止・身体拘束廃止・感染症対策の横断解説",
-    "guide/life-productivity": "LIFE（科学的介護推進体制加算）・生産性向上推進体制加算の横断解説",
+    "guide/life-productivity": "LIFE関連加算（ADL維持等加算・科学的介護推進体制加算等）・生産性向上推進体制加算の横断解説",
     "guide/dementia-oral-nutrition": "認知症関連加算・研修／口腔・栄養関連加算の横断解説",
     # These additional paths are already prerendered by the validated Next.js build.
     # Preserve original source/currentness warnings, not raw source databases.

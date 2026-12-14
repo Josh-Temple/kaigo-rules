@@ -77,7 +77,7 @@ export default function GuidePage() {
             <small>詳細を見る →</small>
           </Link>
           <Link className="entry-row" href="/guide/life-productivity">
-            <span>00-C　LIFE（科学的介護推進体制加算）・生産性向上推進体制加算の横断解説</span>
+            <span>00-C　LIFE関連加算（ADL維持等加算・科学的介護推進体制加算等）・生産性向上推進体制加算の横断解説</span>
             <small>詳細を見る →</small>
           </Link>
           <Link className="entry-row" href="/guide/dementia-oral-nutrition">
