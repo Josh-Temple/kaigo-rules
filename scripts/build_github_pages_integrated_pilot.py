@@ -24,14 +24,17 @@ import localize_github_pages_links_pilot as navigation
 import build_github_pages_information_pilot as information
 import build_github_pages_fee_details_pilot as fee_details
 import build_github_pages_legislation_pilot as legislation
+from search_index_codec import decode_search_dataset
 
 ROOT = Path(__file__).resolve().parents[1]
 STATIC_FILES = {
     "index.html", "app.mjs", "search.mjs", "rank-core.mjs", "style.css",
-    "services.json", "global.json", "global.json.gz", "load-json.mjs", "qa.html", "qa-app.mjs", "qa-projection.mjs",
+    "services.json", "core.json", "core.json.gz", "codec.mjs", "load-json.mjs", "qa.html", "qa-app.mjs", "qa-projection.mjs",
     "qa-core.mjs", "qa-options.json", "qa.json", "qa.json.gz",
 }
-GROUPS = {"law", "ordinance", "unitPrice", "delegated", "notice", "qa"}
+CORE_GROUPS = {"law", "ordinance", "unitPrice", "delegated", "notice"}
+QA_GROUPS = {"qa"}
+GROUPS = CORE_GROUPS | QA_GROUPS
 ROW_FIELDS = {"id", "title", "href", "excerpt", "excerptField", "sourceUrl", "serviceId",
               "serviceLabel", "regionClass", "unitPrice", "checkedAt", "statusText", "fields",
               "serviceCode", "scope", "currentServiceScope", "issuedSource", "number"}
@@ -92,13 +95,13 @@ def integrate(handbook_dir: Path, search_dir: Path, *, with_information: bool = 
     actual = {p.name for p in entries if p.is_file()}
     if actual != expected:
         raise RuntimeError("Unexpected file or link in search experiment")
-    raw_global = (source / "global.json").read_bytes()
+    raw_core = (source / "core.json").read_bytes()
     try:
-        with gzip.open(source / "global.json.gz", "rb") as stream:
-            inflated = stream.read(len(raw_global) + 1)
+        with gzip.open(source / "core.json.gz", "rb") as stream:
+            inflated = stream.read(len(raw_core) + 1)
     except (OSError, EOFError) as error:
         raise RuntimeError("Invalid compressed search dataset") from error
-    if inflated != raw_global:
+    if inflated != raw_core:
         raise RuntimeError("Compressed search dataset does not match the scanned original")
     raw_qa = (source / "qa.json").read_bytes()
     try:
@@ -108,12 +111,15 @@ def integrate(handbook_dir: Path, search_dir: Path, *, with_information: bool = 
         raise RuntimeError("Invalid compressed Q&A dataset") from error
     if inflated_qa != raw_qa:
         raise RuntimeError("Compressed Q&A dataset does not match the scanned original")
-    qa_payload = json.loads(raw_qa.decode("utf-8"))
-    if not isinstance(qa_payload, dict) or set(qa_payload) != {"qa"} or qa_payload["qa"] != json.loads(raw_global.decode("utf-8"))["qa"]:
-        raise RuntimeError("Q&A dataset does not match global search Q&A rows")
+    core_groups = decode_search_dataset(json.loads(raw_core.decode("utf-8")))
+    if not isinstance(core_groups, dict) or set(core_groups) != CORE_GROUPS:
+        raise RuntimeError("Unexpected core search dataset groups")
+    qa_groups = decode_search_dataset(json.loads(raw_qa.decode("utf-8")))
+    if not isinstance(qa_groups, dict) or set(qa_groups) != QA_GROUPS:
+        raise RuntimeError("Unexpected Q&A search dataset groups")
     nested_expected = set()
     if "qa-details" in detail_dirs:
-        rows = json.loads((source / "global.json").read_text(encoding="utf-8"))["qa"]
+        rows = qa_groups["qa"]
         ids = {qa_details.safe_id(row["id"]) for row in rows}
         direct = json.loads((ROOT / "data/qa-direct-evidence.json").read_text(encoding="utf-8"))
         for alias, item in direct.items():
@@ -161,9 +167,10 @@ def integrate(handbook_dir: Path, search_dir: Path, *, with_information: bool = 
         data = file.read_bytes()
         if any(pattern.search(data) for pattern in SECRET_PATTERNS):
             raise RuntimeError("Secret-like material detected in private pilot")
-    for name in ["global.json", *service_files]:
-        groups = json.loads((source / name).read_text(encoding="utf-8"))
-        if not isinstance(groups, dict) or set(groups) != GROUPS:
+    datasets_to_validate = [("core.json", CORE_GROUPS), ("qa.json", QA_GROUPS), *((name, GROUPS) for name in service_files)]
+    for name, expected_groups in datasets_to_validate:
+        groups = decode_search_dataset(json.loads((source / name).read_text(encoding="utf-8")))
+        if not isinstance(groups, dict) or set(groups) != expected_groups:
             raise RuntimeError("Unexpected search dataset groups")
         for rows in groups.values():
             if not isinstance(rows, list):
