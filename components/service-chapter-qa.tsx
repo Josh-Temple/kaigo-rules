@@ -74,16 +74,25 @@ export default function ServiceChapterQa({
   serviceId,
   chapterId,
   chapterTitle,
+  excludeIds,
+  headingTag = "h3",
 }: {
   serviceId: string;
   chapterId: string;
   chapterTitle: string;
+  excludeIds?: readonly string[];
+  headingTag?: "h2" | "h3";
 }) {
-  if (serviceId === "dayservice" || chapterId === "national_qa") return null;
+  if (chapterId === "national_qa") return null;
 
-  const result = chapterInlineQaItems(serviceId, chapterId);
+  const result = chapterInlineQaItems(
+    serviceId,
+    chapterId,
+    excludeIds?.length ? { excludeIds } : undefined,
+  );
   if (result.items.length === 0) return null;
 
+  const Heading = headingTag;
   const headingId = `chapter-qa-heading-${serviceId}-${chapterId}`;
   const hasShared = result.items.some((item) => item.scopeKind === "shared");
   const totalSummary =
@@ -100,9 +109,9 @@ export default function ServiceChapterQa({
       className="dayservice-source-block chapter-qa-section"
       aria-labelledby={headingId}
     >
-      <h3 id={headingId}>
+      <Heading id={headingId}>
         この章に関連する国Q&amp;A <small>（{totalSummary}）</small>
-      </h3>
+      </Heading>
       <p className="meta">
         「{chapterTitle}」に関連する厚生労働省Q&amp;A集の候補（収載済み・現行性未確認）です。
         {hasShared

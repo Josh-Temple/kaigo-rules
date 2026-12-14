@@ -5,6 +5,8 @@ import { basicFeeTable, dayserviceAppliedText } from "../lib/handbook/dayservice
 import HandbookChecklist from "./handbook-checklist";
 import HandbookPrint from "./handbook-print";
 import DayserviceTreatmentImprovement2026 from "./dayservice-treatment-improvement-2026";
+import { chapterInlineQaItems } from "../lib/handbook/chapter-inline-qa";
+import ServiceChapterQa from "./service-chapter-qa";
 import { NationalQaCard, OfficialLink, ReaderExcerptCard, StaffingRoleOverview } from "./national-reader-primitives";
 
 function LifeCounselorExample() {
@@ -195,6 +197,10 @@ export default function DayserviceHandbookChapter({ chapter, full }: { service: 
   const navigationId = isStaffing ? "staffing-role-navigation" : `${chapter.section_id}-topic-navigation`;
   const href = handbookChapterHref("dayservice", chapter.section_id);
   const totalTopics = groups.reduce((sum, group) => sum + group.topics.length, 0);
+  const curatedQaIds = groups.flatMap(group => group.topics.flatMap(topic => topic.qa || []));
+  const additionsQaCount = isAdditionsFull
+    ? chapterInlineQaItems("dayservice", "additions", { excludeIds: curatedQaIds }).items.length
+    : 0;
   return <section className="section handbook-chapter handbook-dayservice dayservice-national-reader" id={chapter.section_id}>
     <p className="eyebrow">第{String(chapter.number).padStart(2, "0")}章</p>
     {!full ? <h2><Link href={href}>{chapter.title}</Link></h2> : null}
@@ -212,7 +218,10 @@ export default function DayserviceHandbookChapter({ chapter, full }: { service: 
     {groups.length ? <nav className={isStaffing ? "handbook-role-navigation dayservice-topic-navigation" : isAdditionsFull ? "additions-toc" : "dayservice-topic-navigation"} id={isStaffing ? undefined : navigationId} aria-label={isStaffing ? "職種・適用区分から探す" : isAdditionsFull ? "このページの加算目次" : "この章の項目"}>
       {isAdditionsFull ? <p className="additions-toc-title"><strong>このページの加算目次</strong><span>（{totalTopics}項目）</span></p> : null}
       {groups.filter(group => !isStaffing || group.topics !== dayserviceStaffingTopics).map(group => <div key={group.title} className={isAdditionsFull ? "additions-toc-group" : undefined}><p className={isAdditionsFull ? "additions-toc-group-title" : undefined}><strong>{group.title}</strong></p><ul>{group.topics.map(topic => <li key={topic.id}>{expanded ? <a href={`#${topic.id}`}>{topic.title}</a> : <Link href={`${href}#${topic.id}`}>{topic.title}</Link>}</li>)}</ul></div>)}
-      {isAdditionsFull ? <div className="additions-toc-jumps"><a href="#handbook-sources-additions">資料の種類・出典へ移動 ↓</a></div> : null}
+      {isAdditionsFull ? <div className="additions-toc-jumps">
+        {additionsQaCount > 0 ? <a href="#handbook-qa-dayservice-additions">この章に関連する国Q&amp;A（{additionsQaCount}件）↓</a> : null}
+        <a href="#handbook-sources-additions">資料の種類・出典へ移動 ↓</a>
+      </div> : null}
       {isStaffing ? <div><p><strong>勤務時間の計算例から読む</strong></p><ul><li><a href="#staffing-role-life-counselor-example">生活相談員の計算例</a></li><li><a href="#staffing-role-care-worker-example">介護職員の計算例</a></li></ul></div> : null}
     </nav> : null}
     {expanded ? groups.flatMap(group => group.topics).map(topic => <ReadingTopic key={topic.id} topic={topic} full={full} navigationId={navigationId} requirementIds={chapter.role_sections?.find(role => topic.id === `staffing-role-${role.id}`)?.requirements.map(item => item.id)} />) : null}
@@ -222,6 +231,7 @@ export default function DayserviceHandbookChapter({ chapter, full }: { service: 
     {isStaffing ? <details className="dayservice-checks" open={full}><summary>人員基準の確認用チェック欄</summary>
       <p>提供時間数を確認するときは、計画と実績を区別してください。<a href="#staffing-role-life-counselor-qa">提供時間数についての国Q&A（平成24年度・問11）</a></p>
       <HandbookChecklist items={chapter.checkpoints} chapterTitle={chapter.title} /></details> : null}
+    {full ? <ServiceChapterQa serviceId="dayservice" chapterId={chapter.section_id} chapterTitle={chapter.title} excludeIds={curatedQaIds} headingTag="h2" /> : null}
     {full ? <HandbookPrint /> : null}
     <div id={`handbook-sources-${chapter.section_id}`} className="handbook-inline-links">
       {!full ? <Link href={href}>この章を詳しく読む →</Link> : <Link href="/handbook/dayservice/sources-and-history">資料の種類・出典を確認する →</Link>}
