@@ -12,6 +12,8 @@ import care from "../../data/care-insurance-act-nodes.json" with { type: "json" 
 import ordinance from "../../data/ordinance37-nodes.json" with { type: "json" };
 import qa from "../../data/qa-corpus.json" with { type: "json" };
 import qaMeta from "../../data/qa-corpus-meta.json" with { type: "json" };
+import qaSupplemental from "../../data/qa-corpus-supplemental.json" with { type: "json" };
+import qaSupplementalMeta from "../../data/qa-corpus-supplemental-meta.json" with { type: "json" };
 import { publicNoticeRecords } from "../../lib/notice-database.ts";
 import { listServices } from "../../lib/service-catalog.ts";
 import { publicUnitPriceRows } from "../../lib/unit-price-discovery.ts";
@@ -91,7 +93,7 @@ function notices() {
 }
 
 function questions() {
-  return qa.map((q) => ({
+  return [...qa, ...qaSupplemental].map((q) => ({
     id: q.id, title: q.question,
     href: "/qa/" + encodeURIComponent(q.id),
     excerptField: 1, sourceUrl: "",
@@ -154,6 +156,10 @@ export function buildPilot() {
   if (!Array.isArray(qa) || qa.length !== qaMeta.rows_included ||
       qaMeta.review_status !== "INGESTED_UNREVIEWED") {
     throw new Error("Q&A corpus or review-status contract changed; reassess before producing a pilot");
+  }
+  if (!Array.isArray(qaSupplemental) || qaSupplemental.length !== qaSupplementalMeta.rows_included ||
+      qaSupplementalMeta.review_status !== "INGESTED_UNREVIEWED") {
+    throw new Error("Supplemental Q&A corpus contract changed; reassess before producing a pilot");
   }
   const temporaryRoot = fs.realpathSync(os.tmpdir());
   const sourceRoot = fs.realpathSync(root);

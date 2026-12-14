@@ -5,7 +5,7 @@ export const metadata = pageMetadata("制度DB横断検索", "介護保険法、
 import Link from "next/link";
 import careNodesData from "../../../data/care-insurance-act-nodes.json";
 import ordinanceNodesData from "../../../data/ordinance37-nodes.json";
-import qaCorpusData from "../../../data/qa-corpus.json";
+import { mergedQaCorpus as qaCorpusData } from "../../../lib/qa-corpus";
 import { listPublicUnitPriceServices, searchPublicUnitPrices, unitPriceHref } from "../../../lib/unit-price-discovery";
 import { publicNoticeRecords } from "../../../lib/notice-database";
 import { databaseSearchExcerpt, rankDatabaseSearch } from "../../../lib/database-search";

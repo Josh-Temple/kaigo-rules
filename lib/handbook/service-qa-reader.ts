@@ -1,4 +1,4 @@
-import qaCorpusData from "../../data/qa-corpus.json" with { type: "json" };
+import { mergedQaCorpus as qaCorpusData } from "../qa-corpus.ts";
 import qaMetaData from "../../data/qa-corpus-meta.json" with { type: "json" };
 import qaRelationsData from "../../data/qa-service-relations.generated.json" with { type: "json" };
 import serviceManifestData from "../../data/services/manifest.json" with { type: "json" };

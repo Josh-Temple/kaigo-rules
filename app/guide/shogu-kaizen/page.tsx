@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { pageMetadata } from "../../../lib/site-metadata";
 import nationalCorpus from "../../../data/shared/remuneration-delegated/national-corpus.json";
-import qaCorpus from "../../../data/qa-corpus.json";
+import { mergedQaCorpus as qaCorpus } from "../../../lib/qa-corpus";
 import manifest from "../../../data/services/manifest.json";
 
 export const metadata = pageMetadata(
@@ -30,7 +30,10 @@ const NEW_R8_SERVICE_IDS = new Set([
 
 const SELECTED_QA_IDS = [
   "qa.mhlw.3b504af01d74b4ea3d8d",
-  "qa.mhlw.9123ac88f0427cb9bc1e",
+  "qa.mhlw.supp.65423c482840057d41f9",
+  "qa.mhlw.supp.76e40c05a001396d27ad",
+  "qa.mhlw.supp.0697fd2883f4dd30c3a5",
+  "qa.mhlw.supp.c69e9119cbdead78f7bb",
   "qa.mhlw.b5228aff08d29882b0f5",
   "qa.mhlw.2f13d13132acbce74dd7",
   "qa.mhlw.38e6df93ab7265cac0a0",

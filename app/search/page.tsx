@@ -7,7 +7,7 @@ import { notFound, redirect } from "next/navigation";
 import ServiceContextLinks from "../../components/service-context-links";
 import QuestionAuthorityPanel from "../../components/question-authority-panel";
 import questionsData from "../../data/questions.json";
-import qaCorpusData from "../../data/qa-corpus.json";
+import { mergedQaCorpus as qaCorpusData } from "../../lib/qa-corpus";
 import rulesData from "../../data/ordinance37-nodes.json";
 import rulesReviewData from "../../data/ordinance37-review.json";
 import feeNodesData from "../../data/remuneration-current-skeleton.json";

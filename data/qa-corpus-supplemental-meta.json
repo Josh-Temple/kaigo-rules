@@ -1,0 +1,90 @@
+{
+  "format_version": 1,
+  "overlay_kind": "POST_WORKBOOK_OFFICIAL_MHLW_QA_PDFS",
+  "base_corpus_file": "data/qa-corpus.json",
+  "base_workbook_sha256": "2b3e658d1659b42423fe1d3f7cc8b2fd24b58914ce65a6d15d16d0b64fc26c6b",
+  "base_workbook_url": "https://www.mhlw.go.jp/content/12300000/001751835.xlsx",
+  "generated_at": "2026-12-14",
+  "review_status": "INGESTED_UNREVIEWED",
+  "rows_included": 19,
+  "counts_by_service": {
+    "01": 12,
+    "03": 2,
+    "13": 1,
+    "14": 1,
+    "25": 1,
+    "XX": 2
+  },
+  "counts_by_vol": {
+    "Vol.1558": 11,
+    "Vol.1524": 2,
+    "Vol.1523": 1,
+    "Vol.1502": 4,
+    "Vol.1501": 1
+  },
+  "sources": [
+    {
+      "vol": "Vol.1558",
+      "issued_date": "2026-12-04",
+      "issued_date_jp": "令和8年12月4日",
+      "title": "「介護職員等処遇改善加算に関するＱ＆Ａ（第２版）」について",
+      "official_pdf_url": "https://www.mhlw.go.jp/content/001776729.pdf",
+      "official_pdf_sha256": "6ea2d23ff309936edf8b861794599a3050e559b3ae9ede344d65858f5adc86d8",
+      "rows_included": 11
+    },
+    {
+      "vol": "Vol.1524",
+      "issued_date": "2026-07-14",
+      "issued_date_jp": "令和8年7月14日",
+      "title": "「令和６年度介護報酬改定に関するＱ＆Ａ（Vol.18）（令和８年７月14日）」の送付について",
+      "official_pdf_url": "https://www.mhlw.go.jp/content/001722883.pdf",
+      "official_pdf_sha256": "c7044fc36dce5231816f026a4c6a14f11c6c89bf94ba21828940a14780c80a6c",
+      "rows_included": 2
+    },
+    {
+      "vol": "Vol.1523",
+      "issued_date": "2026-07-13",
+      "issued_date_jp": "令和8年7月13日",
+      "title": "「「指定居宅サービスに要する費用の額の算定に関する基準（訪問通所サービス、居宅療養管理指導及び福祉用具貸与に係る部分）及び指定居宅介護支援に要する費用の額の算定に関する基準の制定に伴う実施上の留意事項について」等の一部改正について」の発出等に伴うＱ＆Ａ（Vol.２）（令和８年７月13日）の送付について",
+      "official_pdf_url": "https://www.mhlw.go.jp/content/001722713.pdf",
+      "official_pdf_sha256": "b89328d399e4add92a92d57ed86e681129160dd75f582de2826049ca1a3ca832",
+      "rows_included": 1
+    },
+    {
+      "vol": "Vol.1502",
+      "issued_date": "2026-05-08",
+      "issued_date_jp": "令和8年5月8日",
+      "title": "「「指定居宅サービスに要する費用の額の算定に関する基準（訪問通所サービス、居宅療養管理指導及び福祉用具貸与に係る部分）及び指定居宅介護支援に要する費用の額の算定に関する基準の制定に伴う実施上の留意事項について」等の一部改正について」の発出に伴うＱ＆Ａ（令和８年５月８日）",
+      "official_pdf_url": "https://www.mhlw.go.jp/content/001698614.pdf",
+      "official_pdf_sha256": "5592ae7819b447253e92cbf6ebf2d7a0e070ca6c711dcdee9cec28bc4f78cf0e",
+      "rows_included": 4
+    },
+    {
+      "vol": "Vol.1501",
+      "issued_date": "2026-05-08",
+      "issued_date_jp": "令和8年5月8日",
+      "title": "「訪問看護事業所の看護師等がD to P with Nによるオンライン診療の補助を行った場合の令和８年度診療報酬改定を踏まえた評価に関するＱ＆Ａ」の送付について",
+      "official_pdf_url": "https://www.mhlw.go.jp/content/001698479.pdf",
+      "official_pdf_sha256": "ed7b59c116a7826afbbb223b703fe82794b7004ba7d3bce30b512127ab5a776d",
+      "rows_included": 1
+    }
+  ],
+  "superseded_base_qa_ids": [
+    "qa.mhlw.76763f0699a2e642b1e8",
+    "qa.mhlw.7b8831aff7cab3f37354",
+    "qa.mhlw.90e1c6493cce3f086768",
+    "qa.mhlw.9123ac88f0427cb9bc1e",
+    "qa.mhlw.a78ce4ab6e3c45fbf2a5",
+    "qa.mhlw.a874ea205a8086428474",
+    "qa.mhlw.f782fba933c73ecc8794"
+  ],
+  "amended_base_qa_ids": [
+    "qa.mhlw.76763f0699a2e642b1e8",
+    "qa.mhlw.7b8831aff7cab3f37354",
+    "qa.mhlw.90e1c6493cce3f086768",
+    "qa.mhlw.9123ac88f0427cb9bc1e",
+    "qa.mhlw.a78ce4ab6e3c45fbf2a5",
+    "qa.mhlw.a874ea205a8086428474",
+    "qa.mhlw.f782fba933c73ecc8794"
+  ]
+}
