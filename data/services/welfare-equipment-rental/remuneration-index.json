@@ -29,7 +29,8 @@
     "section_lines_observed": 10,
     "top_level_items": 1,
     "numeric_child_items": 2,
-    "total_index_entries": 3
+    "total_index_entries": 10,
+    "indexed_child_items": 7
   },
   "top_level_items": [
     {
@@ -72,5 +73,63 @@
     "publication": "BLOCKED",
     "route_exposure": "BLOCKED",
     "automatic_verification_promotion_allowed": false
-  }
+  },
+  "child_items": [
+    {
+      "id": "remuneration.welfare-equipment-rental.child.001",
+      "parent_marker": "11",
+      "marker": "注1",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "高齢者虐待防止措置未実施減算",
+      "source_locator": "11 福祉用具貸与費 / 11 / 注1"
+    },
+    {
+      "id": "remuneration.welfare-equipment-rental.child.002",
+      "parent_marker": "11",
+      "marker": "注2",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "業務継続計画未策定減算",
+      "source_locator": "11 福祉用具貸与費 / 11 / 注2"
+    },
+    {
+      "id": "remuneration.welfare-equipment-rental.child.003",
+      "parent_marker": "11",
+      "marker": "注3",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "特別地域における搬出入費用の加算",
+      "source_locator": "11 福祉用具貸与費 / 11 / 注3"
+    },
+    {
+      "id": "remuneration.welfare-equipment-rental.child.004",
+      "parent_marker": "11",
+      "marker": "注4",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "中山間地域等における小規模事業所の搬出入費用の加算",
+      "source_locator": "11 福祉用具貸与費 / 11 / 注4"
+    },
+    {
+      "id": "remuneration.welfare-equipment-rental.child.005",
+      "parent_marker": "11",
+      "marker": "注5",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "中山間地域等における小規模事業所の搬出入費用の加算",
+      "source_locator": "11 福祉用具貸与費 / 11 / 注5"
+    },
+    {
+      "id": "remuneration.welfare-equipment-rental.child.006",
+      "parent_marker": "11",
+      "marker": "注6",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "軽度者に対する福祉用具貸与の算定除外",
+      "source_locator": "11 福祉用具貸与費 / 11 / 注6"
+    },
+    {
+      "id": "remuneration.welfare-equipment-rental.child.007",
+      "parent_marker": "11",
+      "marker": "注7",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "他サービス利用中の算定除外",
+      "source_locator": "11 福祉用具貸与費 / 11 / 注7"
+    }
+  ]
 }

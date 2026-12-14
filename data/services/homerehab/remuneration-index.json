@@ -29,7 +29,8 @@
     "section_lines_observed": 29,
     "top_level_items": 5,
     "numeric_child_items": 10,
-    "total_index_entries": 15
+    "total_index_entries": 35,
+    "indexed_child_items": 20
   },
   "top_level_items": [
     {
@@ -198,5 +199,167 @@
     "publication": "BLOCKED",
     "route_exposure": "BLOCKED",
     "automatic_verification_promotion_allowed": false
-  }
+  },
+  "child_items": [
+    {
+      "id": "remuneration.homerehab.child.001",
+      "parent_marker": "イ",
+      "marker": "注1",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "基本報酬の算定要件",
+      "source_locator": "4 訪問リハビリテーション費 / イ / 注1"
+    },
+    {
+      "id": "remuneration.homerehab.child.002",
+      "parent_marker": "イ",
+      "marker": "注2",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "高齢者虐待防止措置未実施減算",
+      "source_locator": "4 訪問リハビリテーション費 / イ / 注2"
+    },
+    {
+      "id": "remuneration.homerehab.child.003",
+      "parent_marker": "イ",
+      "marker": "注3",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "業務継続計画未策定減算",
+      "source_locator": "4 訪問リハビリテーション費 / イ / 注3"
+    },
+    {
+      "id": "remuneration.homerehab.child.004",
+      "parent_marker": "イ",
+      "marker": "注4",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "同一敷地内建物等に居住する利用者等への減算",
+      "source_locator": "4 訪問リハビリテーション費 / イ / 注4"
+    },
+    {
+      "id": "remuneration.homerehab.child.005",
+      "parent_marker": "イ",
+      "marker": "注5",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "特別地域訪問リハビリテーション加算",
+      "source_locator": "4 訪問リハビリテーション費 / イ / 注5"
+    },
+    {
+      "id": "remuneration.homerehab.child.006",
+      "parent_marker": "イ",
+      "marker": "注6",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "中山間地域等における小規模事業所加算",
+      "source_locator": "4 訪問リハビリテーション費 / イ / 注6"
+    },
+    {
+      "id": "remuneration.homerehab.child.007",
+      "parent_marker": "イ",
+      "marker": "注7",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "訪問リハビリテーション費の算定要件（注7）",
+      "source_locator": "4 訪問リハビリテーション費 / イ / 注7"
+    },
+    {
+      "id": "remuneration.homerehab.child.008",
+      "parent_marker": "イ",
+      "marker": "注8",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "短期集中リハビリテーション実施加算",
+      "source_locator": "4 訪問リハビリテーション費 / イ / 注8"
+    },
+    {
+      "id": "remuneration.homerehab.child.009",
+      "parent_marker": "イ",
+      "marker": "注9",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "リハビリテーションマネジメント加算",
+      "source_locator": "4 訪問リハビリテーション費 / イ / 注9"
+    },
+    {
+      "id": "remuneration.homerehab.child.010",
+      "parent_marker": "イ",
+      "marker": "注10",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "認知症短期集中リハビリテーション実施加算",
+      "source_locator": "4 訪問リハビリテーション費 / イ / 注10"
+    },
+    {
+      "id": "remuneration.homerehab.child.011",
+      "parent_marker": "イ",
+      "marker": "注11",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "口腔連携強化加算",
+      "source_locator": "4 訪問リハビリテーション費 / イ / 注11"
+    },
+    {
+      "id": "remuneration.homerehab.child.012",
+      "parent_marker": "イ",
+      "marker": "注12",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "主治医の特別な指示がある場合の算定除外",
+      "source_locator": "4 訪問リハビリテーション費 / イ / 注12"
+    },
+    {
+      "id": "remuneration.homerehab.child.013",
+      "parent_marker": "イ",
+      "marker": "注13",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "他サービス利用中の算定除外",
+      "source_locator": "4 訪問リハビリテーション費 / イ / 注13"
+    },
+    {
+      "id": "remuneration.homerehab.child.014",
+      "parent_marker": "イ",
+      "marker": "注14",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "訪問リハビリテーション費の算定要件（注14）",
+      "source_locator": "4 訪問リハビリテーション費 / イ / 注14"
+    },
+    {
+      "id": "remuneration.homerehab.child.015",
+      "parent_marker": "ロ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "リハビリテーション実施計画に基づく算定要件",
+      "source_locator": "4 訪問リハビリテーション費 / ロ / 注"
+    },
+    {
+      "id": "remuneration.homerehab.child.016",
+      "parent_marker": "ハ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "移行支援加算",
+      "source_locator": "4 訪問リハビリテーション費 / ハ / 注"
+    },
+    {
+      "id": "remuneration.homerehab.child.017",
+      "parent_marker": "ニ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "他の加算との併算定調整",
+      "source_locator": "4 訪問リハビリテーション費 / ニ / 注"
+    },
+    {
+      "id": "remuneration.homerehab.child.018",
+      "parent_marker": "ニ",
+      "marker": "(1)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "サービス提供体制強化加算(Ⅰ)",
+      "source_locator": "4 訪問リハビリテーション費 / ニ / (1)"
+    },
+    {
+      "id": "remuneration.homerehab.child.019",
+      "parent_marker": "ニ",
+      "marker": "(2)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "サービス提供体制強化加算(Ⅱ)",
+      "source_locator": "4 訪問リハビリテーション費 / ニ / (2)"
+    },
+    {
+      "id": "remuneration.homerehab.child.020",
+      "parent_marker": "ホ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "介護職員等処遇改善加算の算定要件",
+      "source_locator": "4 訪問リハビリテーション費 / ホ / 注"
+    }
+  ]
 }

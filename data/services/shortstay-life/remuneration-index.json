@@ -29,7 +29,8 @@
     "section_lines_observed": 152,
     "top_level_items": 9,
     "numeric_child_items": 102,
-    "total_index_entries": 111
+    "total_index_entries": 148,
+    "indexed_child_items": 37
   },
   "top_level_items": [
     {
@@ -1240,5 +1241,303 @@
     "publication": "BLOCKED",
     "route_exposure": "BLOCKED",
     "automatic_verification_promotion_allowed": false
-  }
+  },
+  "child_items": [
+    {
+      "id": "remuneration.shortstay-life.child.001",
+      "parent_marker": "イ",
+      "marker": "(1)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "単独型短期入所生活介護費",
+      "source_locator": "8 短期入所生活介護費 / イ / (1)"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.002",
+      "parent_marker": "イ",
+      "marker": "(2)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "併設型短期入所生活介護費",
+      "source_locator": "8 短期入所生活介護費 / イ / (2)"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.003",
+      "parent_marker": "ロ",
+      "marker": "(1)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "単独型ユニット型短期入所生活介護費",
+      "source_locator": "8 短期入所生活介護費 / ロ / (1)"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.004",
+      "parent_marker": "ロ",
+      "marker": "(2)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "併設型ユニット型短期入所生活介護費",
+      "source_locator": "8 短期入所生活介護費 / ロ / (2)"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.005",
+      "parent_marker": "ロ",
+      "marker": "注1",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "夜勤職員配置条件・減算・加算",
+      "source_locator": "8 短期入所生活介護費 / ロ / 注1"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.006",
+      "parent_marker": "ロ",
+      "marker": "注2",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "ユニット型短期入所生活介護費の算定要件（注2）",
+      "source_locator": "8 短期入所生活介護費 / ロ / 注2"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.007",
+      "parent_marker": "ロ",
+      "marker": "注3",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "身体拘束廃止未実施減算",
+      "source_locator": "8 短期入所生活介護費 / ロ / 注3"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.008",
+      "parent_marker": "ロ",
+      "marker": "注4",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "高齢者虐待防止措置未実施減算",
+      "source_locator": "8 短期入所生活介護費 / ロ / 注4"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.009",
+      "parent_marker": "ロ",
+      "marker": "注5",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "業務継続計画未策定減算",
+      "source_locator": "8 短期入所生活介護費 / ロ / 注5"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.010",
+      "parent_marker": "ロ",
+      "marker": "注6",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "共生型サービスの算定",
+      "source_locator": "8 短期入所生活介護費 / ロ / 注6"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.011",
+      "parent_marker": "ロ",
+      "marker": "注7",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "生活相談員配置等加算",
+      "source_locator": "8 短期入所生活介護費 / ロ / 注7"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.012",
+      "parent_marker": "ロ",
+      "marker": "注8",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "他の加算との併算定調整",
+      "source_locator": "8 短期入所生活介護費 / ロ / 注8"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.013",
+      "parent_marker": "ロ",
+      "marker": "注9",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "機能訓練指導員配置・個別機能訓練加算",
+      "source_locator": "8 短期入所生活介護費 / ロ / 注9"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.014",
+      "parent_marker": "ロ",
+      "marker": "注10",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "個別機能訓練加算",
+      "source_locator": "8 短期入所生活介護費 / ロ / 注10"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.015",
+      "parent_marker": "ロ",
+      "marker": "注11",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "看護体制加算",
+      "source_locator": "8 短期入所生活介護費 / ロ / 注11"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.016",
+      "parent_marker": "ロ",
+      "marker": "(3)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "看護体制加算(Ⅲ)イ",
+      "source_locator": "8 短期入所生活介護費 / ロ / (3)"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.017",
+      "parent_marker": "ロ",
+      "marker": "(4)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "看護体制加算(Ⅲ)ロ",
+      "source_locator": "8 短期入所生活介護費 / ロ / (4)"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.018",
+      "parent_marker": "ロ",
+      "marker": "(5)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "看護体制加算(Ⅳ)イ",
+      "source_locator": "8 短期入所生活介護費 / ロ / (5)"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.019",
+      "parent_marker": "ロ",
+      "marker": "(6)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "看護体制加算(Ⅳ)ロ",
+      "source_locator": "8 短期入所生活介護費 / ロ / (6)"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.020",
+      "parent_marker": "ハ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "口腔連携強化加算",
+      "source_locator": "8 短期入所生活介護費 / ハ / 注"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.021",
+      "parent_marker": "ニ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "療養食加算の算定要件（注）",
+      "source_locator": "8 短期入所生活介護費 / ニ / 注"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.022",
+      "parent_marker": "ホ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "在宅中重度者受入加算の算定要件（注）",
+      "source_locator": "8 短期入所生活介護費 / ホ / 注"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.023",
+      "parent_marker": "ヘ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "他の加算との併算定調整",
+      "source_locator": "8 短期入所生活介護費 / ヘ / 注"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.024",
+      "parent_marker": "ト",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "他の加算との併算定調整",
+      "source_locator": "8 短期入所生活介護費 / ト / 注"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.025",
+      "parent_marker": "ト",
+      "marker": "(1)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "生産性向上推進体制加算(Ⅰ)",
+      "source_locator": "8 短期入所生活介護費 / ト / (1)"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.026",
+      "parent_marker": "ト",
+      "marker": "(2)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "生産性向上推進体制加算(Ⅱ)",
+      "source_locator": "8 短期入所生活介護費 / ト / (2)"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.027",
+      "parent_marker": "チ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "他の加算との併算定調整",
+      "source_locator": "8 短期入所生活介護費 / チ / 注"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.028",
+      "parent_marker": "チ",
+      "marker": "(1)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "サービス提供体制強化加算(Ⅰ)",
+      "source_locator": "8 短期入所生活介護費 / チ / (1)"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.029",
+      "parent_marker": "チ",
+      "marker": "(2)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "サービス提供体制強化加算(Ⅱ)",
+      "source_locator": "8 短期入所生活介護費 / チ / (2)"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.030",
+      "parent_marker": "チ",
+      "marker": "(3)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "サービス提供体制強化加算(Ⅲ)",
+      "source_locator": "8 短期入所生活介護費 / チ / (3)"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.031",
+      "parent_marker": "リ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "介護職員等処遇改善加算の算定要件",
+      "source_locator": "8 短期入所生活介護費 / リ / 注"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.032",
+      "parent_marker": "リ",
+      "marker": "(1)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "介護職員等処遇改善加算(Ⅰ)イ",
+      "source_locator": "8 短期入所生活介護費 / リ / (1)"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.033",
+      "parent_marker": "リ",
+      "marker": "(2)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "介護職員等処遇改善加算(Ⅰ)ロ",
+      "source_locator": "8 短期入所生活介護費 / リ / (2)"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.034",
+      "parent_marker": "リ",
+      "marker": "(3)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "介護職員等処遇改善加算(Ⅱ)イ",
+      "source_locator": "8 短期入所生活介護費 / リ / (3)"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.035",
+      "parent_marker": "リ",
+      "marker": "(4)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "介護職員等処遇改善加算(Ⅱ)ロ",
+      "source_locator": "8 短期入所生活介護費 / リ / (4)"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.036",
+      "parent_marker": "リ",
+      "marker": "(5)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "介護職員等処遇改善加算(Ⅲ)",
+      "source_locator": "8 短期入所生活介護費 / リ / (5)"
+    },
+    {
+      "id": "remuneration.shortstay-life.child.037",
+      "parent_marker": "リ",
+      "marker": "(6)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "介護職員等処遇改善加算(Ⅳ)",
+      "source_locator": "8 短期入所生活介護費 / リ / (6)"
+    }
+  ]
 }

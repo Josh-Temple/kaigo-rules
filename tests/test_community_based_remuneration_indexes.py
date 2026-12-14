@@ -92,7 +92,7 @@ class CommunityBasedRemunerationIndexesTest(unittest.TestCase):
             self.assertFalse(index["coverage"]["item_body_complete"])
             self.assertEqual(
                 index["coverage"]["total_index_entries"],
-                len(index["top_level_items"]) + len(index["numeric_child_items"]),
+                len(index["top_level_items"]) + len(index["numeric_child_items"]) + len(index.get("child_items", [])),
             )
             self.assertTrue(all(
                 row["source_locator"].startswith("別表 指定地域密着型サービス介護給付費単位数表")
