@@ -215,12 +215,16 @@ export default function DayserviceHandbookChapter({ chapter, full }: { service: 
       <p>この2項目は説明と図解を充実させています。算定前に告示・大臣基準・留意事項と、後続改正の有無を確認してください。</p>
     </aside> : null}
     {full && ["remuneration", "additions", "deductions"].includes(chapter.section_id) ? <p className="handbook-role-warning">掲載する報酬本文の適用版・改正附則と、参照される大臣基準・留意事項の照合は未完了です。この章だけでは算定可否を確定できません。</p> : null}
+    {full && ["business_continuity", "incident_and_infection", "safeguarding", "deductions"].includes(chapter.section_id) ? <p className="handbook-quick-link"><Link href="/guide/safety-compliance">BCP・虐待防止・身体拘束・感染症の横断解説を見る →</Link></p> : null}
     {groups.length ? <nav className={isStaffing ? "handbook-role-navigation dayservice-topic-navigation" : isAdditionsFull ? "additions-toc" : "dayservice-topic-navigation"} id={isStaffing ? undefined : navigationId} aria-label={isStaffing ? "職種・適用区分から探す" : isAdditionsFull ? "このページの加算目次" : "この章の項目"}>
       {isAdditionsFull ? <p className="additions-toc-title"><strong>このページの加算目次</strong><span>（{totalTopics}項目）</span></p> : null}
       {groups.filter(group => !isStaffing || group.topics !== dayserviceStaffingTopics).map(group => <div key={group.title} className={isAdditionsFull ? "additions-toc-group" : undefined}><p className={isAdditionsFull ? "additions-toc-group-title" : undefined}><strong>{group.title}</strong></p><ul>{group.topics.map(topic => <li key={topic.id}>{expanded ? <a href={`#${topic.id}`}>{topic.title}</a> : <Link href={`${href}#${topic.id}`}>{topic.title}</Link>}</li>)}</ul></div>)}
       {isAdditionsFull ? <div className="additions-toc-jumps">
         {additionsQaCount > 0 ? <a href="#handbook-qa-dayservice-additions">この章に関連する国Q&amp;A（{additionsQaCount}件）↓</a> : null}
         <a href="#handbook-sources-additions">資料の種類・出典へ移動 ↓</a>
+        <Link href="/guide/shogu-kaizen">介護職員等処遇改善加算の詳細解説を見る →</Link>
+        <Link href="/guide/life-productivity">LIFE・生産性向上推進体制加算の横断解説 →</Link>
+        <Link href="/guide/dementia-oral-nutrition">認知症・口腔・栄養関連加算の横断解説 →</Link>
       </div> : null}
       {isStaffing ? <div><p><strong>勤務時間の計算例から読む</strong></p><ul><li><a href="#staffing-role-life-counselor-example">生活相談員の計算例</a></li><li><a href="#staffing-role-care-worker-example">介護職員の計算例</a></li></ul></div> : null}
     </nav> : null}
