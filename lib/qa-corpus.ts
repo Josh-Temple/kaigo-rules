@@ -39,3 +39,38 @@ for (const item of supplementalQaCorpus) {
 export function isSupplementalQaItem(item: MergedQaItem): item is SupplementalQaItem {
   return Boolean(item.official_pdf_url && item.id.startsWith("qa.mhlw.supp."));
 }
+
+export type QaVolBadgeInfo = {
+  volNumber: number | null;
+  volLabel: string | null;
+  isSupplementalLatest: boolean;
+  isRecentR6Plus: boolean;
+};
+
+function toHalfWidthDigits(value: string): string {
+  return value.replace(/[０-９]/g, (ch) =>
+    String.fromCharCode(ch.charCodeAt(0) - 0xfee0),
+  );
+}
+
+export function extractQaVolBadge(
+  issuedSource: string,
+  opts?: { id?: string; sourceId?: string },
+): QaVolBadgeInfo {
+  const text = issuedSource || "";
+  const m =
+    text.match(/介護保険最新情報\s*Vol\.?\s*([0-9０-９]+)/i) ||
+    text.match(/Vol\.?\s*([0-9０-９]+)/i);
+  const volNumber = m ? Number.parseInt(toHalfWidthDigits(m[1]), 10) : null;
+  const isSupp =
+    opts?.sourceId === "mhlw-qa-supplemental" ||
+    Boolean(opts?.id?.startsWith("qa.mhlw.supp."));
+  const isSupplementalLatest = isSupp || (volNumber !== null && volNumber >= 1501);
+  const isRecentR6Plus = !isSupplementalLatest && volNumber !== null && volNumber >= 1200;
+  return {
+    volNumber,
+    volLabel: volNumber !== null ? `Vol.${volNumber}` : null,
+    isSupplementalLatest,
+    isRecentR6Plus,
+  };
+}

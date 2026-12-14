@@ -247,13 +247,14 @@ def integrate(handbook_dir: Path, search_dir: Path, *, with_information: bool = 
         encoding="utf-8",
     )
     information_links = (
-        '<nav class="home-actions" aria-label="テーマ別横断ガイド"><h2 class="home-section-heading">テーマ別の横断解説ガイド</h2><ul>'
-        '<li><a href="./guide/shogu-kaizen/index.html">介護職員等処遇改善加算</a><p>区分・要件・届出・公式PDF・Q&amp;A</p></li>'
-        '<li><a href="./guide/safety-compliance/index.html">BCP・虐待防止・身体拘束・感染症</a><p>義務化項目・減算要件・公式マニュアルPDF</p></li>'
-        '<li><a href="./guide/life-productivity/index.html">LIFE関連加算（ADL維持等加算等）・生産性向上</a><p>BI評価・提出頻度・国保中央会移管・公式PDF</p></li>'
-        '<li><a href="./guide/dementia-oral-nutrition/index.html">認知症関連加算・研修／口腔・栄養</a><p>基礎研修・チームケア・一体的取組・公式PDF</p></li>'
-        '<li><a href="./guide/end-of-life-medical/index.html">看取り介護・ターミナルケア・協力医療機関</a><p>令和6年義務化・連携会議見直し・配置医師対応</p></li>'
-        '<li><a href="./guide/care-management/index.html">居宅介護支援・ケアマネジメント</a><p>特定事業所加算・入退院連携・モニタリング</p></li>'
+        '<nav class="home-actions home-guide-hub" aria-label="テーマ別横断ガイド"><h2 class="home-section-heading">テーマ別の横断解説ガイド</h2>'
+        '<p class="home-guide-lead">複数サービスに共通する主要加算・義務化テーマを、告示・公式PDF・国Q&amp;Aとあわせて整理しています。</p><ul>'
+        '<li><a class="home-guide-card" href="./guide/shogu-kaizen/index.html"><span class="home-guide-tag">加算・処遇</span><strong class="home-guide-title">介護職員等処遇改善加算</strong><span class="home-guide-desc">区分・要件・届出・公式PDF・Q&amp;A</span><span class="home-guide-arrow" aria-hidden="true">解説を見る →</span></a></li>'
+        '<li><a class="home-guide-card" href="./guide/safety-compliance/index.html"><span class="home-guide-tag">義務化・減算</span><strong class="home-guide-title">BCP・虐待防止・身体拘束・感染症</strong><span class="home-guide-desc">義務化項目・減算要件・公式マニュアルPDF</span><span class="home-guide-arrow" aria-hidden="true">解説を見る →</span></a></li>'
+        '<li><a class="home-guide-card" href="./guide/life-productivity/index.html"><span class="home-guide-tag">LIFE・DX</span><strong class="home-guide-title">LIFE関連加算（ADL維持等加算等）・生産性向上</strong><span class="home-guide-desc">BI評価・提出頻度・国保中央会移管・公式PDF</span><span class="home-guide-arrow" aria-hidden="true">解説を見る →</span></a></li>'
+        '<li><a class="home-guide-card" href="./guide/dementia-oral-nutrition/index.html"><span class="home-guide-tag">認知症・口腔栄養</span><strong class="home-guide-title">認知症関連加算・研修／口腔・栄養</strong><span class="home-guide-desc">基礎研修・チームケア・一体的取組・公式PDF</span><span class="home-guide-arrow" aria-hidden="true">解説を見る →</span></a></li>'
+        '<li><a class="home-guide-card" href="./guide/end-of-life-medical/index.html"><span class="home-guide-tag">看取り・医療連携</span><strong class="home-guide-title">看取り介護・ターミナルケア・協力医療機関</strong><span class="home-guide-desc">令和6年義務化・連携会議見直し・配置医師対応</span><span class="home-guide-arrow" aria-hidden="true">解説を見る →</span></a></li>'
+        '<li><a class="home-guide-card" href="./guide/care-management/index.html"><span class="home-guide-tag">ケアマネ</span><strong class="home-guide-title">居宅介護支援・ケアマネジメント</strong><span class="home-guide-desc">特定事業所加算・入退院連携・モニタリング</span><span class="home-guide-arrow" aria-hidden="true">解説を見る →</span></a></li>'
         '</ul></nav>'
         '<nav class="home-footer-links" aria-label="関連資料・ガイド"><h2 class="home-section-heading">関連資料・ガイド</h2><ul>'
         '<li><a href="./databases/index.html">制度DBの入口</a></li>'

@@ -134,20 +134,34 @@ def build(root: Path = ROOT) -> dict:
                     '<nav class="chapter-list" aria-labelledby="chapter-list-heading"><h2 id="chapter-list-heading">章の目次</h2><ol>' + "".join(chapter_links) +
                     '</ol></nav></article>')
             dest.write_text(pilot.html_page(service_label, body, "../../styles.css"), encoding="utf-8")
-        group_nav = ''.join(f'<li><a href="#service-group-{g["id"]}">{pilot.escape(g["label"])}</a></li>' for g in groups)
+        group_nav = ''.join(
+            f'<li><a href="#service-group-{g["id"]}" data-group-id="{pilot.escape(g["id"])}">{pilot.escape(g["label"])}</a></li>'
+            for g in groups
+        )
         sections = []
         for group in groups:
             units = []
             for unit in group['units']:
-                links = [f'<a href="./services/{sid}/index.html">{pilot.escape(labels[sid])}</a>' for sid in unit['service_ids']]
-                units.append('<li>' + ''.join(
-                    f'<div class="service-option">{"<span class=preventive-label>介護予防：</span>" if i else ""}{link}</div>'
-                    for i, link in enumerate(links)
-                ) + '</li>')
-            sections.append(f'<section id="service-group-{group["id"]}" class="service-group"><h3>{pilot.escape(group["label"])}</h3>'
-                            f'<p>{pilot.escape(group["description"])}</p><ul>{"".join(units)}</ul></section>')
+                items_html = []
+                for i, sid in enumerate(unit['service_ids']):
+                    link = f'<a href="./services/{sid}/index.html">{pilot.escape(labels[sid])}</a>'
+                    prefix = '<span class="preventive-label">介護予防：</span>' if i else ''
+                    items_html.append(
+                        f'<div class="service-option" data-service-id="{pilot.escape(sid)}">'
+                        f'<span class="service-option-main">{prefix}{link}</span></div>'
+                    )
+                units.append('<li>' + ''.join(items_html) + '</li>')
+            sections.append(
+                f'<section id="service-group-{group["id"]}" class="service-group" data-group-id="{pilot.escape(group["id"])}">'
+                f'<h3>{pilot.escape(group["label"])}</h3>'
+                f'<p>{pilot.escape(group["description"])}</p><ul>{"".join(units)}</ul></section>'
+            )
         index = ('<article class="handbook-page"><h1>サービス別手引</h1>'
                  '<p class="home-intro">全国の自治体・介護事業者向けに、国の基準省令・告示・国Q&amp;Aを全39サービス別に整理しています（全39サービス・全15章すべてで介護保険法・基準省令・告示・国Q&amp;Aの原典リーダーを閲覧可能）。</p>'
+                 '<section id="my-services" class="my-services" aria-label="マイサービス" hidden>'
+                 '<div class="my-services-head"><h2 class="my-services-title">マイサービス</h2>'
+                 '<span class="my-services-note">この端末に保存</span></div>'
+                 '<ul class="my-services-list"></ul></section>'
                  '<h2 class="home-section-heading">サービスを探す</h2><div class="service-filter"><label for="service-name">サービス名で絞り込む</label>'
                  '<input id="service-name" type="search" placeholder="例：デイサービス、特養、看多機">'
                  '<button type="button" hidden>絞り込みを解除</button><p id="service-filter-status" role="status"></p>'

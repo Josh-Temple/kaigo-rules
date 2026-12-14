@@ -34,6 +34,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const input = filter.querySelector("input");
   const status = filter.querySelector("[role=status]");
   const nav = document.querySelector(".service-groups");
+  const navList = nav ? nav.querySelector("ul") : null;
   const sections = Array.from(document.querySelectorAll(".service-group"));
   const normalize = text => text.normalize("NFKC").toLowerCase().trim();
   const clear = filter.querySelector("button");
@@ -51,41 +52,183 @@ document.addEventListener("DOMContentLoaded", function () {
     "認知症対応型共同生活介護": "グループホーム",
     "介護予防認知症対応型共同生活介護": "介護予防グループホーム"
   };
+
+  let activeGroup = "all";
+  if (navList) {
+    const allLi = document.createElement("li");
+    const allBtn = document.createElement("button");
+    allBtn.type = "button";
+    allBtn.className = "service-tab";
+    allBtn.dataset.groupId = "all";
+    allBtn.setAttribute("aria-pressed", "true");
+    allBtn.textContent = "すべて（" + document.querySelectorAll(".service-option").length + "）";
+    allLi.append(allBtn);
+    navList.prepend(allLi);
+
+    navList.querySelectorAll("a[href^='#service-group-']").forEach(link => {
+      const gid = link.dataset.groupId || link.getAttribute("href").replace("#service-group-", "");
+      const section = document.getElementById("service-group-" + gid);
+      const count = section ? section.querySelectorAll(".service-option").length : 0;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "service-tab";
+      btn.dataset.groupId = gid;
+      btn.setAttribute("aria-pressed", "false");
+      btn.textContent = link.textContent.trim() + "（" + count + "）";
+      link.replaceWith(btn);
+    });
+
+    navList.addEventListener("click", (e) => {
+      const btn = e.target.closest("button.service-tab");
+      if (!btn) return;
+      activeGroup = btn.dataset.groupId || "all";
+      update();
+    });
+  }
+
   function update() {
     const terms = normalize(input.value).split(/\s+/).filter(Boolean);
+    const filteringByText = terms.length > 0;
     let total = 0;
     for (const section of sections) {
+      const gid = section.dataset.groupId || section.id.replace("service-group-", "");
+      const groupVisible = filteringByText || activeGroup === "all" || activeGroup === gid;
       let count = 0;
       for (const item of section.querySelectorAll("li")) {
         let matches = 0;
         for (const option of item.querySelectorAll(".service-option")) {
-          const name = option.querySelector("a").textContent.trim();
+          const anchor = option.querySelector("a");
+          const name = anchor ? anchor.textContent.trim() : "";
           const label = normalize(option.textContent + " " + (aliases[name] || ""));
-          option.hidden = !terms.every(term => label.includes(term));
-          if (!option.hidden) matches++;
+          const matched = groupVisible && terms.every(term => label.includes(term));
+          option.hidden = !matched;
+          if (matched) matches++;
         }
         item.hidden = matches === 0;
         count += matches;
       }
       section.hidden = count === 0;
-      const groupLink = nav.querySelector('a[href="#' + section.id + '"]');
-      groupLink.closest("li").hidden = section.hidden;
       total += count;
     }
-    nav.hidden = total === 0;
-    clear.hidden = !input.value;
-    status.textContent = terms.length
-      ? (total ? total + "件のサービスが見つかりました。" : "一致するサービスがありません。別の名前で検索するか、絞り込みを解除して種類から探してください。")
-      : "";
+    if (navList) {
+      navList.querySelectorAll("button.service-tab").forEach(btn => {
+        const gid = btn.dataset.groupId || "all";
+        const isActive = !filteringByText && activeGroup === gid;
+        btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+        btn.classList.toggle("is-active", isActive);
+      });
+    }
+    if (nav) nav.hidden = filteringByText && total === 0;
+    clear.hidden = !input.value && activeGroup === "all";
+    if (filteringByText) {
+      status.textContent = total
+        ? total + "件のサービスが見つかりました。"
+        : "一致するサービスがありません。別の名前で検索するか、絞り込みを解除して種類から探してください。";
+    } else if (activeGroup !== "all") {
+      const activeSec = document.getElementById("service-group-" + activeGroup);
+      const heading = activeSec && activeSec.querySelector("h3") ? activeSec.querySelector("h3").textContent : "";
+      status.textContent = heading + "のサービス（" + total + "件）を表示中。";
+    } else {
+      status.textContent = "";
+    }
   }
+
   clear.addEventListener("click", () => {
     input.value = "";
+    activeGroup = "all";
     update();
     input.focus();
   });
   input.addEventListener("input", update);
   update();
   filter.hidden = false;
+
+  // My Services (localStorage pin)
+  const PIN_KEY = "kaigo-pinned-services-v1";
+  const mySection = document.getElementById("my-services");
+  const myList = mySection ? mySection.querySelector(".my-services-list") : null;
+  if (!mySection || !myList) return;
+
+  const serviceCatalog = new Map();
+  document.querySelectorAll(".service-option").forEach(option => {
+    const a = option.querySelector("a");
+    if (!a) return;
+    const href = a.getAttribute("href") || "";
+    const sid = option.dataset.serviceId || (href.match(/services\/([a-z0-9-]+)\//) || [])[1];
+    if (!sid) return;
+    option.dataset.serviceId = sid;
+    serviceCatalog.set(sid, { id: sid, label: a.textContent.trim(), href });
+  });
+
+  let storageAvailable = false;
+  let pinned = [];
+  try {
+    const raw = JSON.parse(localStorage.getItem(PIN_KEY) || "[]");
+    if (Array.isArray(raw)) {
+      pinned = raw.filter(id => typeof id === "string" && serviceCatalog.has(id));
+    }
+    localStorage.setItem(PIN_KEY, JSON.stringify(pinned));
+    storageAvailable = true;
+  } catch {
+    storageAvailable = false;
+  }
+  if (!storageAvailable) return;
+
+  function savePinned() {
+    try { localStorage.setItem(PIN_KEY, JSON.stringify(pinned)); } catch {}
+  }
+
+  function renderPinned() {
+    myList.textContent = "";
+    for (const sid of pinned) {
+      const info = serviceCatalog.get(sid);
+      if (!info) continue;
+      const li = document.createElement("li");
+      li.className = "my-service-chip";
+      const link = document.createElement("a");
+      link.href = info.href;
+      link.textContent = info.label;
+      const unpin = document.createElement("button");
+      unpin.type = "button";
+      unpin.className = "my-service-unpin";
+      unpin.setAttribute("aria-label", info.label + "の固定を解除");
+      unpin.textContent = "×";
+      unpin.addEventListener("click", () => togglePin(sid));
+      li.append(link, unpin);
+      myList.append(li);
+    }
+    mySection.hidden = pinned.length === 0;
+    document.querySelectorAll(".service-pin-btn").forEach(btn => {
+      const sid = btn.dataset.serviceId;
+      const isPinned = pinned.includes(sid);
+      const info = serviceCatalog.get(sid);
+      btn.setAttribute("aria-pressed", isPinned ? "true" : "false");
+      btn.classList.toggle("is-pinned", isPinned);
+      btn.textContent = isPinned ? "★" : "☆";
+      if (info) btn.setAttribute("aria-label", info.label + (isPinned ? "の固定を解除" : "をマイサービスに固定"));
+    });
+  }
+
+  function togglePin(sid) {
+    const idx = pinned.indexOf(sid);
+    if (idx >= 0) pinned.splice(idx, 1);
+    else pinned.push(sid);
+    savePinned();
+    renderPinned();
+  }
+
+  document.querySelectorAll(".service-option").forEach(option => {
+    const sid = option.dataset.serviceId;
+    if (!sid || !serviceCatalog.has(sid)) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "service-pin-btn";
+    btn.dataset.serviceId = sid;
+    btn.addEventListener("click", () => togglePin(sid));
+    option.append(btn);
+  });
+
+  renderPinned();
 });
 document.addEventListener("DOMContentLoaded", function () {
   const boxes = Array.from(document.querySelectorAll('article.handbook-page input[type="checkbox"]'));
@@ -118,6 +261,155 @@ document.addEventListener("DOMContentLoaded", function () {
     if (old) old.replaceWith(note, clear); else boxes[0].parentNode.before(note, clear);
   } catch { /* Keep the print and PDF instructions when browser storage is unavailable. */ }
 });
+// Phase 2: Chapter Quick TOC (collapsible)
+document.addEventListener("DOMContentLoaded", function () {
+  const article = document.querySelector("article.handbook-page");
+  if (!article || document.querySelector(".service-filter") || document.querySelector(".chapter-list")) return;
+  const chapter = article.querySelector("section.handbook-chapter");
+  if (!chapter || article.querySelector(".chapter-quick-toc")) return;
+
+  const rawHeadings = Array.from(chapter.querySelectorAll("h2, h3, .handbook-role > h4"));
+  const entries = [];
+  const usedIds = new Set(Array.from(document.querySelectorAll("[id]")).map(el => el.id));
+  let seq = 1;
+
+  for (const heading of rawHeadings) {
+    if (heading.closest("details, nav, .additions-toc, .handbook-role-navigation")) continue;
+    const text = heading.textContent.replace(/\s+/g, " ").trim();
+    if (!text) continue;
+    let id = heading.id;
+    if (!id) {
+      while (usedIds.has("toc-sec-" + seq)) seq++;
+      id = "toc-sec-" + seq++;
+      heading.id = id;
+      usedIds.add(id);
+    }
+    entries.push({ id, text, level: heading.tagName.toLowerCase() });
+  }
+  if (entries.length < 2) return;
+
+  const details = document.createElement("details");
+  details.className = "chapter-quick-toc";
+  const summary = document.createElement("summary");
+  summary.textContent = "この章の目次（" + entries.length + "項目）";
+  const list = document.createElement("ol");
+  list.className = "chapter-quick-toc-list";
+
+  for (const entry of entries) {
+    const li = document.createElement("li");
+    li.className = "toc-level-" + entry.level;
+    const a = document.createElement("a");
+    a.href = "#" + encodeURIComponent(entry.id);
+    a.textContent = entry.text;
+    a.addEventListener("click", () => {
+      if (window.innerWidth <= 768) details.open = false;
+    });
+    li.append(a);
+    list.append(li);
+  }
+  details.append(summary, list);
+  chapter.parentNode.insertBefore(details, chapter);
+});
+
+// Phase 4: One-tap URL copy for headings, inline Q&A cards, and Q&A detail pages
+document.addEventListener("DOMContentLoaded", function () {
+  const article = document.querySelector("article.handbook-page, article.answer-page");
+  if (!article) return;
+
+  let toastTimer = null;
+  function showToast(message) {
+    let toast = document.getElementById("kaigo-copy-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "kaigo-copy-toast";
+      toast.className = "copy-toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2200);
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.top = "-9999px";
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand("copy");
+    area.remove();
+    if (!ok) throw new Error("copy failed");
+  }
+
+  function makeCopyButton(getUrl, ariaLabel, compact) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = compact ? "copy-url-btn copy-url-btn-compact" : "copy-url-btn";
+    btn.textContent = "URLコピー";
+    btn.setAttribute("aria-label", ariaLabel);
+    let resetTimer = null;
+    btn.addEventListener("click", async () => {
+      try {
+        await copyText(getUrl());
+        btn.textContent = "コピー済";
+        btn.classList.add("is-copied");
+        showToast("URLをコピーしました");
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          btn.textContent = "URLコピー";
+          btn.classList.remove("is-copied");
+        }, 2000);
+      } catch {
+        showToast("コピーできませんでした。ブラウザの共有機能をご利用ください");
+      }
+    });
+    return btn;
+  }
+
+  const baseUrl = location.origin + location.pathname + location.search;
+
+  for (const heading of article.querySelectorAll("h2, h3")) {
+    if (heading.closest("details.handbook-source, nav, .my-services") || heading.querySelector(".copy-url-btn")) continue;
+    const targetId = heading.id || (heading.closest("section[id]") ? heading.closest("section[id]").id : "");
+    if (!targetId) continue;
+    const labelText = heading.textContent.trim().slice(0, 40);
+    heading.classList.add("has-copy-url");
+    heading.appendChild(
+      makeCopyButton(() => baseUrl + "#" + encodeURIComponent(targetId), "「" + labelText + "」のURLをコピー", true)
+    );
+  }
+
+  for (const card of article.querySelectorAll("article.chapter-qa-card[id]")) {
+    const head = card.querySelector(".chapter-qa-head");
+    if (!head || head.querySelector(".copy-url-btn")) continue;
+    const strong = card.querySelector(".chapter-qa-meta strong");
+    const qaLabel = strong ? strong.textContent.trim() : "国Q&A";
+    const row = head.querySelector(".chapter-qa-badges") || head;
+    row.appendChild(
+      makeCopyButton(() => baseUrl + "#" + encodeURIComponent(card.id), qaLabel + "のURLをコピー", true)
+    );
+  }
+
+  if (article.classList.contains("answer-page") && !article.querySelector(".service-filter")) {
+    const h1 = article.querySelector("h1");
+    if (h1 && !article.querySelector(".qa-detail-copy-wrap") && !article.querySelector("section.handbook-chapter")) {
+      const wrap = document.createElement("div");
+      wrap.className = "qa-detail-copy-wrap";
+      wrap.appendChild(makeCopyButton(() => location.href, "このページのURLをコピー", false));
+      h1.insertAdjacentElement("afterend", wrap);
+    }
+  }
+});
+
 '''
 STYLES = """
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;margin:0;line-height:1.75;color:#25332d;background:#f6f8f7}
@@ -266,7 +558,110 @@ input[type=checkbox]{width:1.2rem;height:1.2rem;margin-inline-end:.3rem;flex:0 0
 .handbook-source>p{white-space:pre-wrap;margin:.6rem 0}
 @media screen and (max-width:760px){.handbook-checkpoints:has(input[type=checkbox]){padding:8px 12px}.source-list li{padding:9px 0}}
 .pilot-banner{max-width:1050px;margin:0 auto;border-color:#6b756b}
-@media print{.dayservice-treatment-period-tables>div,.dayservice-treatment-eligibility li{break-inside:avoid}.dayservice-treatment-period-tables table{display:table;overflow:visible}h2,h3,caption{break-after:avoid}body,main{background:#fff}nav,.pilot-banner,button,.site-nav{display:none}details{display:block}.dayservice-counselor-comparison{grid-template-columns:repeat(2,minmax(0,1fr))}[class*="handbook-checklist-module"][class*="printMark"]{display:inline}.dayservice-qa-print-url{display:inline;font-size:.82rem}}
+/* === Phase 1-4 UI Improvements === */
+:root{--reader-font-scale:1;--reader-line-height:1.72;--reader-text:#23312b;--reader-heading:#16263a;--reader-muted:#4a5d53;--reader-accent:#2b6754;--reader-accent-soft:#eef6f2;--reader-border:#cfdcd4;--reader-border-strong:#b6c9be;--reader-surface:#fbfdfc;--reader-warn-border:#9a6b00;--reader-warn-bg:#fffbeb;--reader-warn-text:#3d2e08}
+html{font-size:calc(100% * var(--reader-font-scale));-webkit-text-size-adjust:100%}
+html[data-font-size="large"]{--reader-font-scale:1.15}
+body{color:var(--reader-text);line-height:var(--reader-line-height);font-feature-settings:"palt" 0}
+main p{margin:0 0 .9rem}
+main ul,main ol{margin:.5rem 0 1rem}
+h1{color:var(--reader-heading);letter-spacing:-.01em;margin:.35rem 0 1rem}
+h2{color:var(--reader-heading);margin:2.1rem 0 .85rem;padding-bottom:.4rem;border-bottom:2px solid var(--reader-border-strong);line-height:1.4}
+h3{color:#1f3b32;margin:1.55rem 0 .6rem;line-height:1.45}
+h4{font-size:1.04rem;color:var(--reader-heading);margin:1.25rem 0 .5rem;line-height:1.5}
+.handbook-reader-paragraph,.dayservice-applied-text{margin:.85rem 0;line-height:var(--reader-line-height)}
+.dayservice-reader-overview,.dayservice-reader-questions,.dayservice-local,.handbook-calculation-example,.staffing-reading-guide,.dayservice-staffing-overview{border:1px solid #c9dbd1;border-left:4px solid var(--reader-accent);border-radius:0 8px 8px 0;background:var(--reader-accent-soft);padding:13px 15px;margin:16px 0}
+.handbook-working-note,.handbook-role-warning,.dayservice-source-caution,.dayservice-read-across,.notice{border:1px solid #e6d7a8;border-left:4px solid var(--reader-warn-border);border-radius:0 8px 8px 0;background:var(--reader-warn-bg);color:var(--reader-warn-text);padding:12px 15px;margin:14px 0;line-height:1.68}
+.scope-note{border:1px solid var(--reader-border);border-left:4px solid #6b7f74;border-radius:0 8px 8px 0;background:#f4f7f5;color:var(--reader-muted);padding:11px 14px;margin:14px 0;font-size:.92rem;line-height:1.65}
+details.handbook-source{padding:0;margin:14px 0;border:1px solid var(--reader-border);border-left:4px solid var(--reader-accent);border-radius:8px;background:var(--reader-surface);overflow:hidden;transition:border-color .15s ease,box-shadow .15s ease}
+details.handbook-source[open]{border-color:#9ab7a8;border-left-color:var(--reader-heading);background:#fff;box-shadow:0 2px 8px rgba(22,38,58,.06)}
+details.handbook-source>summary{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-height:48px;padding:12px 46px 12px 14px;cursor:pointer;list-style:none;font-weight:650;line-height:1.5;color:var(--reader-heading);background:#f4f8f6;overflow-wrap:anywhere}
+details.handbook-source>summary::-webkit-details-marker{display:none}
+details.handbook-source>summary::marker{content:""}
+details.handbook-source>summary::after{content:"＋";position:absolute;right:12px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:999px;background:#e1ede7;color:var(--reader-accent);font-size:.95rem;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+details.handbook-source[open]>summary{background:#e8f1ec;border-bottom:1px solid var(--reader-border)}
+details.handbook-source[open]>summary::after{content:"−";background:var(--reader-heading);color:#fff}
+details.handbook-source>summary:hover{background:#eaf2ee}
+details.handbook-source>summary .handbook-source-label{margin:0;flex-shrink:0}
+details.handbook-source>.handbook-source-content{padding:12px 14px 14px;margin-top:0}
+details.handbook-source>p{white-space:pre-wrap;margin:0;padding:12px 14px;line-height:var(--reader-line-height)}
+details.handbook-source>p+p{padding-top:0}
+details.handbook-source>p:last-child{padding-bottom:14px}
+table{border-collapse:collapse;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;width:100%;margin:16px 0;font-size:.92rem;line-height:1.55;background:linear-gradient(to right,#fff 30%,rgba(255,255,255,0)),linear-gradient(to right,rgba(255,255,255,0),#fff 70%) 0 100%,radial-gradient(farthest-side at 0 50%,rgba(22,38,58,.14),rgba(22,38,58,0)),radial-gradient(farthest-side at 100% 50%,rgba(22,38,58,.14),rgba(22,38,58,0)) 0 100%;background-repeat:no-repeat;background-size:32px 100%,32px 100%,12px 100%,12px 100%;background-position:0 0,100% 0,0 0,100% 0;background-attachment:local,local,scroll,scroll}
+th,td{border:1px solid #c6d1cc;padding:8px 10px;text-align:left;vertical-align:top;min-width:6.5em}
+thead th{background:#eaf2ed;color:var(--reader-heading);font-weight:700}
+tbody tr:nth-child(even) td{background:#f8fbf9}
+caption{text-align:left;font-weight:700;padding:6px 0;color:var(--reader-heading)}
+.dayservice-table-scroll,.dayservice-time-example-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 20px;border:1px solid #c6d1cc;border-radius:8px;background:#fff}
+.dayservice-table-scroll table,.dayservice-time-example-scroll table{display:table;margin:0;background:none}
+.dayservice-fee-table{border-collapse:separate;border-spacing:0;min-width:34rem;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+.dayservice-fee-table caption{padding:10px 12px;background:#eaf2ed;border-bottom:1px solid #c6d1cc}
+.dayservice-fee-table caption span{display:block;position:sticky;left:12px;width:max-content;max-width:calc(100vw - 64px)}
+.dayservice-fee-table th,.dayservice-fee-table td{padding:8px 10px;border:0;border-right:1px solid #d5dfd8;border-bottom:1px solid #d5dfd8;white-space:nowrap;text-align:right;min-width:auto}
+.dayservice-fee-table th:first-child{position:sticky;left:0;z-index:1;text-align:left;background:#fff;box-shadow:2px 0 4px rgba(22,38,58,.08)}
+.dayservice-fee-table thead th:first-child{z-index:2;background:#eaf2ed}
+.dayservice-fee-table tbody tr:nth-child(even) th:first-child{background:#f8fbf9}
+.dayservice-table-help{font-size:.84rem;color:var(--reader-muted);margin:0 0 6px}
+.site-nav a.site-nav-search{background:#2563a8;color:#fff;border:1px solid #7db4ea;border-radius:999px;padding:8px 14px;text-decoration:none;white-space:nowrap}
+.site-nav a.site-nav-search:hover{background:#1d4f87;color:#fff}
+.font-size-toggle{display:inline-flex;align-items:center;gap:4px;font-size:14px}
+.font-size-toggle-label{color:#cfe0f2;font-size:12px;font-weight:600;margin-right:2px}
+.font-size-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:44px;padding:4px 10px;border:1px solid #6e94ba;border-radius:999px;background:transparent;color:#e6f0fa;font-size:13px;font-weight:600;line-height:1.2;cursor:pointer;user-select:none}
+.font-size-btn[aria-pressed="true"]{background:#fff;border-color:#fff;color:#16263a}
+.font-size-btn:hover{border-color:#fff}
+.my-services{margin:1rem 0 1.25rem;padding:12px 14px;border:1px solid #9ec2ae;border-left:4px solid #1f4d3b;border-radius:8px;background:#f4f8f6}
+.my-services[hidden]{display:none}
+.my-services-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.my-services-title{margin:0;font-size:1.05rem;color:#16263a;border:0;padding:0}
+.my-services-note{font-size:.8rem;color:#40554a}
+.my-services-list{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.my-service-chip{display:inline-flex;align-items:center;border:1px solid #bfd0c6;border-radius:999px;background:#fff;max-width:100%}
+.my-service-chip a{display:inline-flex;align-items:center;min-height:44px;padding:6px 6px 6px 14px;color:#174c92;font-weight:650;text-decoration:none}
+.my-service-chip a:hover{text-decoration:underline}
+.my-service-unpin{min-width:44px;min-height:44px;padding:0;border:0;border-left:1px solid #d5dfd8;border-radius:0 999px 999px 0;background:transparent;color:#40554a;font-size:1.05rem;line-height:1}
+.my-service-unpin:hover{background:#eef3f0;color:#16263a}
+.service-groups ul{gap:8px}
+.service-tab{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid #bfd0c6;border-radius:999px;background:#f4f8f6;color:#174c92;font-size:.92rem;font-weight:600;white-space:nowrap}
+.service-tab:hover{background:#e6f0eb}
+.service-tab.is-active,.service-tab[aria-pressed="true"]{background:#16263a;border-color:#16263a;color:#fff}
+.service-option{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.service-option-main{flex:1;min-width:0}
+.service-pin-btn{flex:0 0 auto;min-width:44px;min-height:44px;padding:0;border:1px solid #cfdcd4;border-radius:8px;background:#fbfdfc;color:#54665b;font-size:1.15rem;line-height:1}
+.service-pin-btn:hover{background:#eef3f0}
+.service-pin-btn.is-pinned{background:#fff7e0;border-color:#c99a2e;color:#926100}
+.home-guide-hub{margin:1.75rem 0}
+.home-guide-lead{margin:.35rem 0 1rem;color:#40554a;font-size:.94rem}
+.home-guide-hub ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.home-guide-hub li{border:0;padding:0}
+.home-guide-card{display:flex;flex-direction:column;gap:4px;height:100%;padding:14px 16px;border:1px solid #bfd0c6;border-left:4px solid #366858;border-radius:8px;background:#fbfdfc;text-decoration:none;color:inherit}
+.home-guide-card:hover{background:#f0f6f3;border-color:#366858}
+.home-guide-tag{align-self:flex-start;font-size:.76rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#e2f0e8;color:#1b4d38}
+.home-guide-title{font-size:1rem;line-height:1.45;color:#174c92;text-decoration:underline;text-underline-offset:.16em}
+.home-guide-desc{font-size:.88rem;line-height:1.55;color:#40554a}
+.home-guide-arrow{margin-top:auto;padding-top:4px;font-size:.86rem;font-weight:650;color:#1f4d3b}
+.chapter-quick-toc{margin:1rem 0 1.25rem;padding:0;border:1px solid #bfd0c6;border-left:4px solid #16263a;border-radius:8px;background:#f7faf8;overflow:hidden}
+.chapter-quick-toc>summary{display:flex;align-items:center;min-height:46px;padding:10px 14px;font-weight:700;color:#16263a;cursor:pointer;background:#edf4f0}
+.chapter-quick-toc-list{list-style:none;margin:0;padding:8px 14px 12px;display:grid;gap:4px}
+.chapter-quick-toc-list a{display:block;padding:6px 4px;min-height:38px;color:#174c92;text-decoration:none;border-radius:4px}
+.chapter-quick-toc-list a:hover{background:#e8f1ec;text-decoration:underline}
+.chapter-quick-toc-list .toc-level-h3{padding-left:14px;font-size:.93rem}
+.chapter-quick-toc-list .toc-level-h4{padding-left:26px;font-size:.88rem;color:#40554a}
+.chapter-qa-badge-latest{background:#9a2b1f;color:#fff;border:1px solid #7d2117;letter-spacing:.02em}
+.chapter-qa-badge-vol-r6{background:#e3eef9;color:#143e73;border:1px solid #96b7db}
+.chapter-qa-badge-vol{background:#eef3f0;color:#2f443a;border:1px solid #c3d1c9}
+.qa-detail-badges{margin:6px 0 10px}
+.has-copy-url{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.copy-url-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 12px;border:1px solid #9ab0a4;border-radius:999px;background:#fff;color:#174c92;font-size:.82rem;font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer}
+.copy-url-btn-compact{min-height:36px;padding:4px 10px;font-size:.78rem}
+.copy-url-btn:hover{background:#eef5f1}
+.copy-url-btn.is-copied{background:#1b4d38;border-color:#1b4d38;color:#fff}
+.qa-detail-copy-wrap{margin:8px 0 12px}
+.copy-toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#16263a;color:#fff;padding:10px 16px;border-radius:999px;font-size:.88rem;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.22);transition:opacity .18s ease,transform .18s ease;z-index:9999}
+.copy-toast.is-visible{opacity:1;transform:translate(-50%,0)}
+@media screen and (max-width:680px){.home-guide-hub ul{grid-template-columns:1fr}}
+@media screen and (max-width:600px){main{padding:14px 14px 64px}h2{font-size:1.22rem;margin:1.75rem 0 .75rem}h3{font-size:1.06rem;margin:1.35rem 0 .5rem}.dayservice-reader-overview,.dayservice-reader-questions,.dayservice-local,.handbook-calculation-example,.staffing-reading-guide,.dayservice-staffing-overview,.handbook-working-note,.handbook-role-warning,.dayservice-source-caution,.dayservice-read-across,.notice{padding:11px 13px}details.handbook-source>summary{padding:11px 42px 11px 12px;font-size:.95rem}details.handbook-source>summary::after{right:10px;width:24px;height:24px}details.handbook-source>.handbook-source-content,details.handbook-source>p{padding:10px 12px}table{font-size:.86rem}th,td{padding:7px 8px;min-width:6em}.dayservice-fee-table{min-width:30rem;font-size:.84rem}.dayservice-fee-table th,.dayservice-fee-table td{padding:7px 8px;min-width:auto}.copy-url-btn-compact{min-height:44px;padding:6px 12px}}
+@media screen and (max-width:480px){.site-header-inner{padding:8px 12px;gap:6px 10px}.site-nav{gap:4px 8px}.site-nav a{padding:8px 6px;font-size:.88rem}.site-nav a.site-nav-search{padding:8px 12px}}
+@media print{.dayservice-treatment-period-tables>div,.dayservice-treatment-eligibility li{break-inside:avoid}.dayservice-treatment-period-tables table{display:table;overflow:visible}h2,h3,caption{break-after:avoid}body,main{background:#fff}nav,.pilot-banner,button,.site-nav{display:none}details{display:block}.dayservice-counselor-comparison{grid-template-columns:repeat(2,minmax(0,1fr))}[class*="handbook-checklist-module"][class*="printMark"]{display:inline}.dayservice-qa-print-url{display:inline;font-size:.82rem}html[data-font-size]{font-size:100%}details.handbook-source{border-left-color:#333;box-shadow:none}details.handbook-source>summary::after{display:none}table{display:table;overflow:visible;background:none}.dayservice-table-scroll,.dayservice-time-example-scroll{overflow:visible;border:0}.dayservice-fee-table th:first-child{position:static;box-shadow:none}.chapter-quick-toc,.copy-url-btn,.copy-toast,.qa-detail-copy-wrap,.font-size-toggle,.my-services,.service-pin-btn{display:none!important}}
 """.strip()
 
 

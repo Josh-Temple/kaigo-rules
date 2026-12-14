@@ -32,6 +32,23 @@
     </select>
     <button type="submit">検索する</button>
   </form>
+  <section id="search-filters" class="chip-groups" aria-label="かんたん絞り込み">
+    <div class="chip-row" role="group" aria-label="資料種別で絞り込む">
+      <span class="chip-row-label">資料種別</span>
+      <div id="category-chips" class="chip-list"></div>
+    </div>
+    <div class="chip-row" role="group" aria-label="サービスで絞り込む">
+      <span class="chip-row-label">サービス</span>
+      <div id="service-chips" class="chip-list"></div>
+    </div>
+  </section>
+  <section id="search-history" class="chip-groups" aria-label="最近の検索" hidden>
+    <div class="chip-row">
+      <span class="chip-row-label">最近の検索</span>
+      <div id="history-chips" class="chip-list"></div>
+      <button id="history-clear" type="button" class="chip-clear">履歴をクリア</button>
+    </div>
+  </section>
   <p>複数の語を空白で区切ると、すべての語を含む資料を探します。</p>
   <p id="status" role="status" aria-live="polite">検索データを準備しています。</p>
   <div id="results"></div>

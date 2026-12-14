@@ -12,6 +12,22 @@ const service = document.querySelector("#service");
 const category = document.querySelector("#category");
 const status = document.querySelector("#status");
 const results = document.querySelector("#results");
+const categoryChips = document.querySelector("#category-chips");
+const serviceChips = document.querySelector("#service-chips");
+const historySection = document.querySelector("#search-history");
+const historyChips = document.querySelector("#history-chips");
+const historyClear = document.querySelector("#history-clear");
+const HISTORY_KEY = "kaigo_rules_search_history_v1";
+const MAX_HISTORY = 5;
+const QUICK_SERVICE_IDS = ["dayservice", "homevisit", "dayrehab", "shortstay", "care-management"];
+const HIGHLIGHT_SYNONYMS = [
+  ["bcp", "業務継続計画"],
+  ["デイサービス", "通所介護"],
+  ["デイケア", "通所リハビリテーション", "通所リハ"],
+  ["看護師", "看護職員", "准看護師"],
+  ["相談員", "生活相談員"],
+  ["計画書", "計画"],
+];
 const localLegalDetails = document.querySelector('meta[name="kaigo-legal-local-details"]')?.content === "true";
 const localQaDetails = document.querySelector('meta[name="kaigo-qa-local-details"]')?.content === "true";
 const cache = new Map();
@@ -41,6 +57,189 @@ function element(tag, text) {
   const node = document.createElement(tag);
   node.textContent = text;
   return node;
+}
+
+function highlightTerms(rawQuery) {
+  const norm = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
+  const baseTerms = norm(rawQuery).split(" ").filter(Boolean);
+  const expanded = new Set();
+  for (const term of baseTerms) {
+    expanded.add(term);
+    const group = HIGHLIGHT_SYNONYMS.find((items) => items.some((x) => norm(x) === term));
+    if (group) {
+      for (const alt of group) expanded.add(norm(alt));
+    }
+  }
+  return [...expanded].filter(Boolean).sort((a, b) => b.length - a.length);
+}
+
+function renderHighlightedParagraph(text, rawQuery) {
+  const p = document.createElement("p");
+  const str = String(text || "");
+  const terms = highlightTerms(rawQuery);
+  if (!str || !terms.length) {
+    p.textContent = str;
+    return p;
+  }
+  const normChars = [];
+  const origStarts = [];
+  const origEnds = [];
+  for (let i = 0; i < str.length; ) {
+    const cp = str.codePointAt(i);
+    const ch = String.fromCodePoint(cp);
+    const next = i + ch.length;
+    const mapped = ch.normalize("NFKC").toLowerCase();
+    for (let j = 0; j < mapped.length; j += 1) {
+      normChars.push(mapped[j]);
+      origStarts.push(i);
+      origEnds.push(next);
+    }
+    i = next;
+  }
+  const normalized = normChars.join("");
+  const ranges = [];
+  for (const term of terms) {
+    let from = 0;
+    while (from < normalized.length) {
+      const idx = normalized.indexOf(term, from);
+      if (idx < 0) break;
+      ranges.push([origStarts[idx], origEnds[idx + term.length - 1]]);
+      from = idx + term.length;
+    }
+  }
+  if (!ranges.length) {
+    p.textContent = str;
+    return p;
+  }
+  ranges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+  const merged = [];
+  for (const [s, e] of ranges) {
+    if (!merged.length || s > merged[merged.length - 1][1]) {
+      merged.push([s, e]);
+    } else if (e > merged[merged.length - 1][1]) {
+      merged[merged.length - 1][1] = e;
+    }
+  }
+  let cursor = 0;
+  for (const [s, e] of merged) {
+    if (s > cursor) p.append(str.slice(cursor, s));
+    const mark = element("mark", str.slice(s, e));
+    mark.className = "search-hit";
+    p.append(mark);
+    cursor = e;
+  }
+  if (cursor < str.length) p.append(str.slice(cursor));
+  return p;
+}
+
+function readHistory() {
+  if (typeof localStorage === "undefined") return [];
+  try {
+    const raw = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+    if (!Array.isArray(raw)) return [];
+    return raw.filter((x) => typeof x === "string" && x.trim()).slice(0, MAX_HISTORY);
+  } catch {
+    return [];
+  }
+}
+
+function saveHistory(term) {
+  const cleaned = String(term || "").trim();
+  if (!cleaned || typeof localStorage === "undefined") return;
+  const next = [cleaned, ...readHistory().filter((x) => x !== cleaned)].slice(0, MAX_HISTORY);
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
+  } catch {}
+  renderHistoryChips();
+}
+
+function clearHistory() {
+  if (typeof localStorage !== "undefined") {
+    try { localStorage.removeItem(HISTORY_KEY); } catch {}
+  }
+  renderHistoryChips();
+}
+
+function syncUrlAndSearch() {
+  const params = new URLSearchParams();
+  if (query.value.trim()) params.set("q", query.value.trim());
+  if (service.value) params.set("service", service.value);
+  if (category.value) params.set("category", category.value);
+  history.replaceState(null, "", location.pathname + (params.size ? "?" + params : ""));
+  updateActiveChips();
+  display().catch(handleError);
+}
+
+function updateActiveChips() {
+  if (categoryChips && typeof categoryChips.querySelectorAll === "function") {
+    for (const btn of categoryChips.querySelectorAll("button[data-category]")) {
+      const active = btn.dataset.category === category.value;
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      btn.className = active ? "search-chip is-active" : "search-chip";
+    }
+  }
+  if (serviceChips && typeof serviceChips.querySelectorAll === "function") {
+    for (const btn of serviceChips.querySelectorAll("button[data-service]")) {
+      const active = btn.dataset.service === service.value;
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      btn.className = active ? "search-chip is-active" : "search-chip";
+    }
+  }
+}
+
+function renderCategoryChips() {
+  if (!categoryChips) return;
+  const entries = [["", "すべて"], ...GROUPS.map((g) => [g, labels[g] || g])];
+  categoryChips.replaceChildren();
+  for (const [value, label] of entries) {
+    const btn = element("button", label);
+    btn.type = "button";
+    btn.className = "search-chip";
+    btn.dataset.category = value;
+    btn.addEventListener("click", () => {
+      category.value = value;
+      syncUrlAndSearch();
+    });
+    categoryChips.append(btn);
+  }
+  updateActiveChips();
+}
+
+function renderServiceChips() {
+  if (!serviceChips) return;
+  serviceChips.replaceChildren();
+  const quick = services.filter((s) => QUICK_SERVICE_IDS.includes(s.id));
+  const picked = quick.length ? quick : services.slice(0, 5);
+  const entries = [{ id: "", label: "全サービス" }, ...picked];
+  for (const item of entries) {
+    const btn = element("button", item.label);
+    btn.type = "button";
+    btn.className = "search-chip";
+    btn.dataset.service = item.id;
+    btn.addEventListener("click", () => {
+      service.value = item.id;
+      syncUrlAndSearch();
+    });
+    serviceChips.append(btn);
+  }
+  updateActiveChips();
+}
+
+function renderHistoryChips() {
+  if (!historySection || !historyChips) return;
+  const items = readHistory();
+  historySection.hidden = !items.length;
+  historyChips.replaceChildren();
+  for (const term of items) {
+    const btn = element("button", term);
+    btn.type = "button";
+    btn.className = "search-chip history-chip";
+    btn.addEventListener("click", () => {
+      query.value = term;
+      syncUrlAndSearch();
+    });
+    historyChips.append(btn);
+  }
 }
 
 function internalLink(label, href) {
@@ -149,7 +348,7 @@ async function display() {
       // the current site, and do not trust a row with an off-origin URL.
       card.append(internalLink(row.title, resultHref(group, row, q)));
       const excerpt = Number.isInteger(row.excerptField) ? row.fields[row.excerptField]?.value : row.excerpt;
-      if (excerpt) card.append(element("p", databaseSearchExcerpt(excerpt, q)));
+      if (excerpt) card.append(renderHighlightedParagraph(databaseSearchExcerpt(excerpt, q), q));
       if (row.statusText) card.append(element("p", row.statusText));
       appendSource(card, row.sourceUrl);
       section.insertBefore(card, more);
@@ -167,9 +366,10 @@ async function display() {
     details.append(element("summary", "一致しなかった資料種別（" + emptyGroups.length + "）"));
     details.append(element("p", emptyGroups.join("、")));
     results.append(details);
-    if (!count) results.prepend(element("p", "語を短くするか、サービス・資料種別を広げて検索してください。"));
+    if (!count && typeof results.prepend === "function") results.prepend(element("p", "語を短くするか、サービス・資料種別を広げて検索してください。"));
   }
   status.textContent = count.toLocaleString("ja-JP") + "件見つかりました。";
+  saveHistory(q);
   status.dataset.searchMs = String(duration);
 }
 
@@ -179,13 +379,11 @@ function handleError(error) {
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  const params = new URLSearchParams();
-  if (query.value.trim()) params.set("q", query.value.trim());
-  if (service.value) params.set("service", service.value);
-  if (category.value) params.set("category", category.value);
-  history.replaceState(null, "", location.pathname + (params.size ? "?" + params : ""));
-  display().catch(handleError);
+  syncUrlAndSearch();
 });
+if (service && typeof service.addEventListener === "function") service.addEventListener("change", updateActiveChips);
+if (category && typeof category.addEventListener === "function") category.addEventListener("change", updateActiveChips);
+if (historyClear && typeof historyClear.addEventListener === "function") historyClear.addEventListener("click", clearHistory);
 
 try {
   services = await json("services.json");
@@ -203,5 +401,8 @@ try {
   service.value = requestedService;
   const requestedCategory = params.get("category") || "";
   category.value = GROUPS.includes(requestedCategory) ? requestedCategory : "";
+  renderCategoryChips();
+  renderServiceChips();
+  renderHistoryChips();
   await display();
 } catch (error) { handleError(error); }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { extractQaVolBadge } from "../lib/qa-corpus";
 import {
   chapterInlineQaItems,
   type ChapterInlineQaItem,
@@ -14,6 +15,7 @@ function ChapterQaCard({
   const isDirect = item.scopeKind === "direct";
   const detailHref = `/qa/${encodeURIComponent(item.id)}?reader=1`;
   const numberLabel = item.number ? `問${item.number}` : "国Q&A";
+  const volBadge = extractQaVolBadge(item.issuedSource, { id: item.id, sourceId: item.sourceId });
 
   return (
     <article
@@ -32,6 +34,19 @@ function ChapterQaCard({
           >
             {isDirect ? "サービス個別" : "共通分類・要確認"}
           </span>
+          {volBadge.isSupplementalLatest ? (
+            <span className="chapter-qa-badge chapter-qa-badge-latest">
+              {volBadge.volLabel ? `${volBadge.volLabel}・最新補完` : "最新補完"}
+            </span>
+          ) : volBadge.volLabel ? (
+            <span
+              className={`chapter-qa-badge ${
+                volBadge.isRecentR6Plus ? "chapter-qa-badge-vol-r6" : "chapter-qa-badge-vol"
+              }`}
+            >
+              {volBadge.volLabel}
+            </span>
+          ) : null}
           <span className="chapter-qa-badge chapter-qa-badge-status">
             収載済み・現行性未確認
           </span>
