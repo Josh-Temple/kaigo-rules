@@ -14,6 +14,15 @@ const foundationLayers = [
   { label: "国Q&A", detail: "個別論点の行政解釈" },
 ];
 
+const crossServiceGuides = [
+  { href: "/guide/shogu-kaizen", title: "介護職員等処遇改善加算", detail: "区分・キャリアパス要件・届出・公式PDF・Q&A" },
+  { href: "/guide/safety-compliance", title: "BCP・高齢者虐待防止・身体拘束廃止・感染症対策", detail: "義務化項目・減算要件・公式マニュアルPDF" },
+  { href: "/guide/life-productivity", title: "LIFE関連加算（ADL維持等加算等）・生産性向上", detail: "BI評価・提出頻度・国保中央会移管・公式PDF" },
+  { href: "/guide/dementia-oral-nutrition", title: "認知症関連加算・研修／口腔・栄養関連加算", detail: "基礎研修・チームケア・一体的取組・公式PDF" },
+  { href: "/guide/end-of-life-medical", title: "看取り介護・ターミナルケア・協力医療機関", detail: "令和6年義務化・連携会議見直し・配置医師対応" },
+  { href: "/guide/care-management", title: "居宅介護支援・ケアマネジメント", detail: "特定事業所加算・入退院連携・テレビ電話モニタリング" },
+];
+
 export default function HomePage() {
   return (
     <>
@@ -52,6 +61,25 @@ export default function HomePage() {
           <Link href="/services/homevisit"><strong>訪問介護</strong><span>管理者・サービス提供責任者・訪問介護員等</span></Link>
         </div>
         <p><Link href="/services">39サービスから選ぶ →</Link></p>
+      </section>
+
+      <section className="home-section">
+        <p className="eyebrow">テーマ別ガイド</p>
+        <h2>サービス横断の主要加算・義務化テーマ</h2>
+        <p className="lead">
+          複数サービスに共通する加算や運営基準の義務化テーマを、告示条文・公式PDF・国Q&amp;Aとあわせて整理しています。
+        </p>
+        <div className="entry-links">
+          {crossServiceGuides.map((guide) => (
+            <Link className="entry-row" href={guide.href} key={guide.href}>
+              <span>{guide.title}</span>
+              <small>{guide.detail} →</small>
+            </Link>
+          ))}
+        </div>
+        <p className="home-more-link">
+          <Link href="/guide">介護制度の使い方ガイド一覧を見る →</Link>
+        </p>
       </section>
 
       <section className="home-section">

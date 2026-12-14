@@ -84,6 +84,14 @@ export default function GuidePage() {
             <span>00-D　認知症関連加算・研修／口腔・栄養関連加算の横断解説</span>
             <small>詳細を見る →</small>
           </Link>
+          <Link className="entry-row" href="/guide/end-of-life-medical">
+            <span>00-E　看取り介護・ターミナルケア・協力医療機関の横断解説</span>
+            <small>詳細を見る →</small>
+          </Link>
+          <Link className="entry-row" href="/guide/care-management">
+            <span>00-F　居宅介護支援・ケアマネジメント（特定事業所加算・入退院連携・モニタリング）の横断解説</span>
+            <small>詳細を見る →</small>
+          </Link>
           {practicalGuideJourneys.map((journey, index) => (
             <Link
               className="entry-row"
