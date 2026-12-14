@@ -23,13 +23,45 @@ NAV_TARGETS = (
 )
 
 
+FONT_SIZE_SCRIPT = (
+    '<script>(function(){var k="kaigo-font-size-v1",r=document.documentElement;'
+    'function apply(v){var lg=v==="large";if(lg)r.setAttribute("data-font-size","large");'
+    'else r.removeAttribute("data-font-size");'
+    'document.querySelectorAll("[data-font-size-btn]").forEach(function(b){'
+    'var on=b.getAttribute("data-font-size-btn")===(lg?"large":"normal");'
+    'b.setAttribute("aria-pressed",on?"true":"false");});}'
+    'try{if(localStorage.getItem(k)==="large")r.setAttribute("data-font-size","large");}catch(e){}'
+    'document.addEventListener("DOMContentLoaded",function(){'
+    'apply(r.getAttribute("data-font-size")==="large"?"large":"normal");'
+    'function act(ev){var b=ev.target&&ev.target.closest&&ev.target.closest("[data-font-size-btn]");'
+    'if(!b)return;if(ev.type==="keydown"&&ev.key!=="Enter"&&ev.key!==" ")return;'
+    'if(ev.type==="keydown")ev.preventDefault();var v=b.getAttribute("data-font-size-btn");'
+    'apply(v);try{localStorage.setItem(k,v);}catch(e){}}'
+    'document.addEventListener("click",act);document.addEventListener("keydown",act);});})();</script>'
+)
+
+FONT_SIZE_TOGGLE = (
+    '<div class="font-size-toggle" role="group" aria-label="文字サイズ">'
+    '<span class="font-size-toggle-label">文字</span>'
+    '<span class="font-size-btn" role="button" tabindex="0" data-font-size-btn="normal" aria-pressed="true">標準</span>'
+    '<span class="font-size-btn" role="button" tabindex="0" data-font-size-btn="large" aria-pressed="false">大</span>'
+    '</div>'
+)
+
+
 def site_header(prefix: str, available: set[str] | None = None) -> str:
     home = prefix + "index.html"
-    links = [
-        f'<a href="{prefix}{target}">{label}</a>'
-        for target, label in NAV_TARGETS
-        if available is None or target in available
-    ]
+    links = []
+    for target, label in NAV_TARGETS:
+        if available is not None and target not in available:
+            continue
+        if target == "databases/search/index.html":
+            links.append(
+                f'<a class="site-nav-search" href="{prefix}{target}">'
+                '<span aria-hidden="true">&#x1F50D;</span> 制度DB検索</a>'
+            )
+        else:
+            links.append(f'<a href="{prefix}{target}">{label}</a>')
     nav_html = (
         '<nav class="site-nav" aria-label="主要メニュー">' + "".join(links) + "</nav>"
         if links else ""
@@ -37,11 +69,12 @@ def site_header(prefix: str, available: set[str] | None = None) -> str:
     return (
         '<header class="site-header"><div class="site-header-inner">'
         f'<a class="site-brand" href="{home}">' + BETA_LABEL + "</a>"
-        + nav_html + "</div></header>"
+        + nav_html + FONT_SIZE_TOGGLE + "</div></header>"
     )
 
 
 BODY = re.compile(r"<body(?=[\s>])[^>]*>",re.I)
+HEAD_END = re.compile(r"</head\s*>", re.I)
 FALSE_PRIVATE_RE = re.compile(re.escape(FALSE_PRIVATE))
 
 def prepare(root: Path) -> dict:
@@ -67,6 +100,7 @@ def prepare(root: Path) -> dict:
         # previous private-preview label.
         depth=len(page.relative_to(root).parts)-1
         prefix="../"*depth or "./"
+        content = HEAD_END.sub(lambda m: FONT_SIZE_SCRIPT + m.group(0), content, count=1)
         content, n=BODY.subn(lambda m: m.group(0)+site_header(prefix, available_nav),content,count=1)
         if n!=1 or FALSE_PRIVATE in content:
             raise RuntimeError("Cannot visibly identify beta output: "+page.name)

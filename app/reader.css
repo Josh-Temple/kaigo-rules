@@ -266,3 +266,30 @@
 .dayservice-excerpt,.handbook-source{scroll-margin-top:24px}
 @media(max-width:760px){.additions-toc{padding:12px 14px}.additions-toc ul{grid-template-columns:1fr;gap:2px}}
 @media print{.additions-toc{display:none}}
+
+/* === Phase 1 sync: Font-scale tokens, typography, rich .handbook-source & mobile table scroll === */
+:root{--reader-font-scale:1;--reader-line-height:1.72;--reader-accent:#2b6754;--reader-accent-soft:#eef6f2;--reader-heading:#16263a}
+html{font-size:calc(100% * var(--reader-font-scale));-webkit-text-size-adjust:100%}
+html[data-font-size="large"]{--reader-font-scale:1.15}
+.handbook-page,.handbook-dayservice{line-height:var(--reader-line-height)}
+.handbook-dayservice .handbook-prose p,.dayservice-original p{line-height:1.78}
+.handbook-page details.handbook-source,.answer-page details.handbook-source{padding:0;margin:14px 0;border:1px solid var(--line);border-left:4px solid var(--reader-accent);border-radius:8px;background:var(--surface);overflow:hidden;transition:border-color .15s ease,box-shadow .15s ease}
+.handbook-page details.handbook-source[open],.answer-page details.handbook-source[open]{border-color:#9ab7a8;border-left-color:var(--reader-heading);box-shadow:0 2px 8px rgba(22,38,58,.06)}
+.handbook-page details.handbook-source>summary,.answer-page details.handbook-source>summary{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-height:48px;padding:12px 46px 12px 14px;cursor:pointer;list-style:none;font-weight:650;line-height:1.5;color:var(--reader-heading);background:#f4f8f6;overflow-wrap:anywhere}
+.handbook-page details.handbook-source>summary::-webkit-details-marker,.answer-page details.handbook-source>summary::-webkit-details-marker{display:none}
+.handbook-page details.handbook-source>summary::marker,.answer-page details.handbook-source>summary::marker{content:""}
+.handbook-page details.handbook-source>summary::after,.answer-page details.handbook-source>summary::after{content:"＋";position:absolute;right:12px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:999px;background:#e1ede7;color:var(--reader-accent);font-size:.95rem;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+.handbook-page details.handbook-source[open]>summary,.answer-page details.handbook-source[open]>summary{background:#e8f1ec;border-bottom:1px solid var(--line)}
+.handbook-page details.handbook-source[open]>summary::after,.answer-page details.handbook-source[open]>summary::after{content:"−";background:var(--reader-heading);color:#fff}
+.handbook-page details.handbook-source>summary .handbook-source-label,.answer-page details.handbook-source>summary .handbook-source-label{margin:0;flex-shrink:0;display:inline-block;font-size:.82rem;font-weight:700;color:#2e4a3d;background:#e6f0ea;padding:2px 8px;border-radius:4px}
+.handbook-page details.handbook-source>.handbook-source-content,.answer-page details.handbook-source>.handbook-source-content{padding:12px 14px 14px}
+.handbook-page details.handbook-source>p,.answer-page details.handbook-source>p{white-space:pre-wrap;margin:0;padding:12px 14px;line-height:var(--reader-line-height)}
+.handbook-page details.handbook-source>p+p,.answer-page details.handbook-source>p+p{padding-top:0}
+.handbook-page details.handbook-source>p:last-child,.answer-page details.handbook-source>p:last-child{padding-bottom:14px}
+.answer-page table,.handbook-page table:not(.dayservice-fee-table){border-collapse:collapse;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;width:100%;margin:16px 0;font-size:.92rem;line-height:1.55}
+.answer-page th,.answer-page td,.handbook-page table:not(.dayservice-fee-table) th,.handbook-page table:not(.dayservice-fee-table) td{border:1px solid #c6d1cc;padding:8px 10px;text-align:left;vertical-align:top;min-width:6.5em}
+.answer-page thead th,.handbook-page table:not(.dayservice-fee-table) thead th{background:#eaf2ed;color:var(--reader-heading);font-weight:700}
+.answer-page tbody tr:nth-child(even) td{background:#f8fbf9}
+.dayservice-table-scroll,.dayservice-time-example-scroll{-webkit-overflow-scrolling:touch;border-radius:8px}
+@media(max-width:600px){.handbook-page details.handbook-source>summary,.answer-page details.handbook-source>summary{padding:11px 42px 11px 12px;font-size:.95rem}.handbook-page details.handbook-source>summary::after,.answer-page details.handbook-source>summary::after{right:10px;width:24px;height:24px}.handbook-page details.handbook-source>.handbook-source-content,.handbook-page details.handbook-source>p,.answer-page details.handbook-source>p{padding:10px 12px}.answer-page table,.handbook-page table:not(.dayservice-fee-table){font-size:.86rem}.answer-page th,.answer-page td,.handbook-page table:not(.dayservice-fee-table) th,.handbook-page table:not(.dayservice-fee-table) td{padding:7px 8px;min-width:6em}.dayservice-fee-table{min-width:30rem;font-size:.84rem}}
+@media print{html[data-font-size]{font-size:100%}.handbook-page details.handbook-source,.answer-page details.handbook-source{border-left-color:#333;box-shadow:none}.handbook-page details.handbook-source>summary::after,.answer-page details.handbook-source>summary::after{display:none}.answer-page table,.handbook-page table:not(.dayservice-fee-table){display:table;overflow:visible}}
