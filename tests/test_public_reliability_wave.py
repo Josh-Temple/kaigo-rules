@@ -24,7 +24,7 @@ REGIONS = ["一級地", "二級地", "三級地", "四級地",
 
 
 def make_head(path, *, noindex=False):
-    title = f"ページ {path} | 介護ルール"
+    title = f"ページ {path} | 介護のきまり事典"
     return (
         "<html><head><meta charset=\"utf-8\">"
         f"<title>{title}</title>"

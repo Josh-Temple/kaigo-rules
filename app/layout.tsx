@@ -10,8 +10,8 @@ import "./reader.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: "介護ルール | 制度の根拠と実務をつなぐ",
-    template: "%s | 介護ルール",
+    default: "介護のきまり事典 | 制度の根拠と実務をつなぐ",
+    template: "%s | 介護のきまり事典",
   },
   description: "介護保険法、基準省令、解釈通知、報酬、厚生労働省Q&Aを関係付け、実務上の疑問から公式の根拠へたどれるように整理します。",
   verification: {
@@ -24,7 +24,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="ja">
       <body>
         <header className="site-header">
-          <Link className="brand" href="/">介護ルール</Link>
+          <Link className="brand" href="/">介護のきまり事典</Link>
           <ServiceNavigation />
         </header>
         <main>{children}</main>

@@ -21,12 +21,13 @@ from scripts.audit_github_pages_migration_readiness import inspect
 from scripts.handbook_reader_enhancements import READER_ENHANCEMENTS
 from scripts.inject_cloudflare_web_analytics import inject as inject_cloudflare_web_analytics
 
+SITE_NAME = "介護のきまり事典"
 PREVIOUS_LABEL = "Kaigo Rules 試験公開版"
 PREVIOUS_NOTICE = "試験公開版です。最新の基準・ローカルルール・届出様式は、必ず国の原典および所管の指定権者・保険者（自治体）にご確認ください。"
 CURRENT_NOTICE = "最新の基準・ローカルルール・届出様式は、必ず国の原典および所管の指定権者・保険者（自治体）にご確認ください。"
 REQUIRED_CAUTION = CURRENT_NOTICE
 OBSOLETE_BANNER = (
-    '<div class="pilot-banner"><strong>Kaigo Rules</strong>'
+    f'<div class="pilot-banner"><strong>{SITE_NAME}</strong>'
     "<p>現在の本番とは別の試作品です。法令の現行性・適用条件・自治体の基準を必ず原典で確認してください。"
     "この試作品では印刷・対話操作やサイト内リンクの一部が本番と異なる場合があります。</p></div>"
 )
@@ -102,10 +103,10 @@ def apply_public_site_branding(root: Path, expected_html_count: int) -> dict[str
         old = page.read_text(encoding="utf-8")
         if PREVIOUS_LABEL not in old or PREVIOUS_NOTICE not in old or REQUIRED_CAUTION not in old:
             raise RuntimeError("Missing safety banner or expected published page: " + str(page))
-        new = old.replace(PREVIOUS_LABEL, "Kaigo Rules").replace(PREVIOUS_NOTICE, CURRENT_NOTICE)
+        new = old.replace(PREVIOUS_LABEL, SITE_NAME).replace(PREVIOUS_NOTICE, CURRENT_NOTICE)
         removed_obsolete_banners += new.count(OBSOLETE_BANNER)
         new = new.replace(OBSOLETE_BANNER, "")
-        new = new.replace(" — 静的移行検証</title>", " — Kaigo Rules</title>")
+        new = new.replace(" — 静的移行検証</title>", f" — {SITE_NAME}</title>")
         relative = page.relative_to(root).as_posix()
         if relative == "index.html":
             new = new.replace("制度DB横断検索を試す", "制度DBを横断検索する")
@@ -117,7 +118,7 @@ def apply_public_site_branding(root: Path, expected_html_count: int) -> dict[str
                 raise RuntimeError("Unexpected database search copy")
             new = new.replace(
                 "<title>制度DB検索・非公開の移行検証</title>",
-                "<title>制度DB検索 — Kaigo Rules</title>",
+                f"<title>制度DB検索 — {SITE_NAME}</title>",
             )
             new = new.replace(
                 "<strong>検索の移行検証用・公開不可</strong>",
@@ -132,7 +133,7 @@ def apply_public_site_branding(root: Path, expected_html_count: int) -> dict[str
                 raise RuntimeError("Unexpected Q&A search copy")
             new = new.replace(
                 "<title>国Q&A検索・非公開の移行検証</title>",
-                "<title>国Q&A検索 — Kaigo Rules</title>",
+                f"<title>国Q&A検索 — {SITE_NAME}</title>",
             )
             new = new.replace(
                 "<strong>国Q&A検索の移行検証用・公開不可</strong>",

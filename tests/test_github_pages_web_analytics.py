@@ -9,7 +9,7 @@ TOKEN = "b0ce75d6709d4f369cdbcdeb8dbe5d2b"
 HTML = (
     '<!doctype html><html lang="ja"><head><title>Page</title>'
     '<meta name="robots" content="noindex,nofollow,noarchive"></head>'
-    '<body><main><h1>介護ルール</h1></main></body></html>'
+    '<body><main><h1>介護のきまり事典</h1></main></body></html>'
 )
 
 
@@ -33,7 +33,7 @@ class CloudflareWebAnalyticsTests(unittest.TestCase):
                 self.assertEqual(content.count(BEACON_URL), 1)
                 self.assertIn(snippet(TOKEN), content)
                 self.assertIn('content="noindex,nofollow,noarchive"', content)
-                self.assertIn("<main><h1>介護ルール</h1></main>", content)
+                self.assertIn("<main><h1>介護のきまり事典</h1></main>", content)
             self.assertEqual((root / "styles.css").read_text(), "body{}")
 
     def test_reject_malformed_html_and_missing_instrumentation(self):

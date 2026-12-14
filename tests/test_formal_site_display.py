@@ -51,6 +51,8 @@ class FormalSiteDisplayTest(unittest.TestCase):
                 self.assertIn("最新の基準・ローカルルール・届出様式は、必ず国の原典および所管の指定権者・保険者（自治体）にご確認ください。", content)
                 self.assertNotIn("一般公開していません", content)
                 self.assertNotIn("現在の本番とは別の試作品です。", content)
+                self.assertIn("介護のきまり事典", content)
+                self.assertNotIn("Kaigo Rules", content)
             self.assertIn('href="./databases/search/index.html"', contents["index.html"])
             self.assertIn("検索対象には現行性や人手確認が未完了", contents["databases/search/index.html"])
             self.assertIn("現在の取扱いは未確認", contents["databases/search/qa.html"])

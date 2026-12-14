@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "利用上の注意・免責事項",
-  description: "介護ルールの情報を利用する際の注意事項と免責事項です。",
+  description: "介護のきまり事典の情報を利用する際の注意事項と免責事項です。",
   alternates: { canonical: "/about" },
 };
 
@@ -13,7 +13,7 @@ export default function AboutPage() {
       <p className="eyebrow">利用上の注意・免責事項</p>
       <h1>このサイトの情報を使うときに確認してほしいこと</h1>
       <p className="lead">
-        介護ルールは、介護保険制度の実務で、対象サービスから公式資料へたどり着きやすくするための情報整理サイトです。
+        介護のきまり事典は、介護保険制度の実務で、対象サービスから公式資料へたどり着きやすくするための情報整理サイトです。
         行政機関による公式な解釈や、個別案件への判断を示すものではありません。
       </p>
 
