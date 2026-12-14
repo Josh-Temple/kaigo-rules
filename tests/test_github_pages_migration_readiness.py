@@ -16,7 +16,7 @@ class MigrationReadinessTest(unittest.TestCase):
         for name in readiness.REQUIRED:
             file = base / name
             file.parent.mkdir(parents=True, exist_ok=True)
-            file.write_text('{"law": [{"href": "/law/1"}], "qa": []}' if file.suffix == ".json"
+            file.write_text(('{"qa": []}' if file.name == "qa.json" else '{"law": [{"href": "/law/1"}]}') if file.suffix == ".json"
                             else '<html><body>検証ページ</body></html>', encoding="utf-8")
         return base / "index.html"
 
@@ -92,7 +92,7 @@ class MigrationReadinessTest(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "budget"):
                 with patch.object(readiness, "PAGES_BUDGET_BYTES", 10):
                     readiness.inspect(root)
-            (root / "databases/search/global.json").write_text('[]', encoding="utf-8")
+            (root / "databases/search/core.json").write_text('[]', encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, "global search"):
                 readiness.inspect(root)
 

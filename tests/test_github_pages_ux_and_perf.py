@@ -86,12 +86,12 @@ class GitHubPagesUxAndPerfTest(unittest.TestCase):
                 encoding="utf-8",
             )
             (search / "qa-options.json").write_text("[]", encoding="utf-8")
-            groups = {g: [] for g in integrated_pilot.GROUPS}
-            for name in ("global.json", "service-dayservice.json"):
-                (search / name).write_text(json.dumps(groups), encoding="utf-8")
-            (search / "global.json.gz").write_bytes(gzip.compress((search / "global.json").read_bytes(), mtime=0))
+            core_groups = {g: [] for g in integrated_pilot.CORE_GROUPS}
+            (search / "core.json").write_text(json.dumps(core_groups), encoding="utf-8")
+            (search / "core.json.gz").write_bytes(gzip.compress((search / "core.json").read_bytes(), mtime=0))
             (search / "qa.json").write_text(json.dumps({"qa": []}), encoding="utf-8")
             (search / "qa.json.gz").write_bytes(gzip.compress((search / "qa.json").read_bytes(), mtime=0))
+            (search / "service-dayservice.json").write_text(json.dumps({g: [] for g in integrated_pilot.GROUPS}), encoding="utf-8")
 
             integrated_pilot.integrate(out, search)
             db_index = out / "databases/index.html"

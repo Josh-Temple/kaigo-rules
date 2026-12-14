@@ -35,11 +35,12 @@ import {
 import { rankDatabaseSearch } from "../lib/database-search.ts";
 import { buildPilot } from "../experiments/github-pages-db/build.mjs";
 import { chromePath, chromeSmoke } from "../experiments/github-pages-db/chrome-smoke.mjs";
-import { loadJson } from "../experiments/github-pages-db/load-json.mjs";
+import { loadJson, decodeSearchDataset } from "../experiments/github-pages-db/load-json.mjs";
 
 const pilot = buildPilot();
 console.log("Private DB pilot: " + pilot.bytes + " bytes / " + pilot.files.length +
-  " files; global.json=" + pilot.files.find((f) => f.name === "global.json").bytes +
+  " files; core.json.gz=" + pilot.files.find((f) => f.name === "core.json.gz").bytes +
+  " bytes; qa.json.gz=" + pilot.files.find((f) => f.name === "qa.json.gz").bytes +
   " bytes; service nodes checked=" + pilot.checkedServiceNodes);
 after(() => fs.rmSync(pilot.dir, { recursive: true, force: true }));
 const browser = await import(pathToFileURL(path.join(pilot.dir, "search.mjs")));
@@ -47,7 +48,8 @@ const qaBrowser = await import(pathToFileURL(path.join(pilot.dir, "qa-core.mjs")
 const qaProjection = await import(pathToFileURL(path.join(pilot.dir, "qa-projection.mjs")));
 const services = listServices();
 const publicServices = services.filter((s) => publicSourceFamiliesForService(s.service_id).length);
-const readRows = (file) => JSON.parse(fs.readFileSync(path.join(pilot.dir, file), "utf8"));
+const readRows = (file) => decodeSearchDataset(JSON.parse(fs.readFileSync(path.join(pilot.dir, file), "utf8")));
+const readGlobalRows = () => ({ ...readRows("core.json"), qa: readRows("qa.json").qa });
 const join = (x) => x.filter(Boolean).join(" ");
 
 function fixture(serviceId) {
@@ -125,7 +127,7 @@ test("projection keeps the original search results and links across services", {
     "業務継続計画", "ＢＣＰ", "看護師", "デイサービス", "介護職員　配置",
     "地域区分", "架空語ゼロ件xyz",
   ];
-  const cases = [{ id: "", file: "global.json", words }];
+  const cases = [{ id: "", file: "", words }];
   for (const service of publicServices) {
     cases.push({ id: service.service_id, file: "service-" + service.service_id + ".json",
       words: ["看護職員", "生活相談員", "常勤換算", "送迎", "ＢＣＰ", "地域区分"] });
@@ -133,7 +135,7 @@ test("projection keeps the original search results and links across services", {
   let comparisons = 0;
   for (const c of cases) {
     const reference = fixture(c.id);
-    const data = readRows(c.file);
+    const data = c.file ? readRows(c.file) : readGlobalRows();
     for (const q of c.words) {
       const expected = reference(q);
       const found = browser.runSearch(data, q);
@@ -148,7 +150,9 @@ test("projection keeps the original search results and links across services", {
 });
 
 test("category filtering and projection exclude internal metadata fields", () => {
-  const data = readRows("global.json");
+  const data = readGlobalRows();
+  assert.equal(fs.existsSync(path.join(pilot.dir, "global.json")), false);
+  assert.equal(fs.existsSync(path.join(pilot.dir, "global.json.gz")), false);
   const all = browser.runSearch(data, "看護職員");
   assert.ok(all.qa.length > 0);
   for (const selected of browser.GROUPS) {
@@ -168,10 +172,13 @@ test("category filtering and projection exclude internal metadata fields", () =>
   assert.ok(relative === ".." || relative.startsWith(".." + path.sep) || path.isAbsolute(relative));
 });
 
-test("compressed global data is lossless and falls back when unsupported or invalid", async () => {
-  const raw = fs.readFileSync(path.join(pilot.dir, "global.json"));
-  const compressed = fs.readFileSync(path.join(pilot.dir, "global.json.gz"));
-  assert.deepEqual(gunzipSync(compressed), raw);
+test("compressed sharded v2 data is lossless and falls back when unsupported or invalid", async () => {
+  const rawCore = fs.readFileSync(path.join(pilot.dir, "core.json"));
+  const compressedCore = fs.readFileSync(path.join(pilot.dir, "core.json.gz"));
+  assert.deepEqual(gunzipSync(compressedCore), rawCore);
+  const rawQa = fs.readFileSync(path.join(pilot.dir, "qa.json"));
+  const compressedQa = fs.readFileSync(path.join(pilot.dir, "qa.json.gz"));
+  assert.deepEqual(gunzipSync(compressedQa), rawQa);
   const payload = { qa: [{ id: "qa.example", question: "質問" }] };
   const json = JSON.stringify(payload);
   const packed = gzipSync(Buffer.from(json));
@@ -181,22 +188,23 @@ test("compressed global data is lossless and falls back when unsupported or inva
     return new Response(url.endsWith(".gz") ? packed : json, { status: 200 });
   };
   assert.equal(typeof DecompressionStream, "function");
-  assert.deepEqual(await loadJson("./global.json", { fetcher }), payload);
-  assert.deepEqual(calls, ["./global.json.gz"]);
+  assert.deepEqual(await loadJson("./core.json", { fetcher }), payload);
+  assert.deepEqual(calls, ["./core.json.gz"]);
   calls = [];
   assert.deepEqual(await loadJson("./qa.json", { fetcher }), payload);
   assert.deepEqual(calls, ["./qa.json.gz"]);
   calls = [];
-  assert.deepEqual(await loadJson("./global.json", { fetcher, decompress: null }), payload);
-  assert.deepEqual(calls, ["./global.json"]);
+  assert.deepEqual(await loadJson("./core.json", { fetcher, decompress: null }), payload);
+  assert.deepEqual(calls, ["./core.json"]);
   calls = [];
   const broken = async (url) => {
     calls.push(url);
     return new Response(url.endsWith(".gz") ? "invalid gzip" : json, { status: 200 });
   };
-  assert.deepEqual(await loadJson("./global.json", { fetcher: broken }), payload);
-  assert.deepEqual(calls, ["./global.json.gz", "./global.json"]);
-  console.log("Global index: " + raw.length + " bytes; gzip=" + compressed.length + " bytes; lossless");
+  assert.deepEqual(await loadJson("./core.json", { fetcher: broken }), payload);
+  assert.deepEqual(calls, ["./core.json.gz", "./core.json"]);
+  console.log("Sharded V2 index: core=" + rawCore.length + "B (gz=" + compressedCore.length +
+    "B), qa=" + rawQa.length + "B (gz=" + compressedQa.length + "B); lossless");
 });
 
 test("private legal membership index matches the original publication policy", { timeout: 300000 }, () => {
@@ -252,7 +260,7 @@ test("private legal membership index matches the original publication policy", {
 });
 
 test("all Q&A entries preserve the current search, filters and pagination", { timeout: 120000 }, () => {
-  const projected = readRows("global.json").qa.map(qaProjection.qaFromSearchRow);
+  const projected = readRows("qa.json").qa.map(qaProjection.qaFromSearchRow);
   const keys = ["id", "service_code", "service_label", "scope", "current_service_scope",
     "standard_label", "topic", "question", "answer", "issued_source", "number"];
   assert.equal(projected.length, qa.length);
@@ -368,7 +376,7 @@ test("rendered Next.js search agrees with the private browser index", { timeout:
       });
       assert.equal(extracted.status, 0, "Could not read rendered search groups: " + extracted.stderr);
       const actual = JSON.parse(extracted.stdout);
-      const rows = readRows(serviceId ? "service-" + serviceId + ".json" : "global.json");
+      const rows = serviceId ? readRows("service-" + serviceId + ".json") : readGlobalRows();
       const ranked = browser.runSearch(rows, q);
       for (const group of browser.GROUPS) {
         let visible = ranked[group].slice(0, 10);
@@ -382,7 +390,7 @@ test("rendered Next.js search agrees with the private browser index", { timeout:
       }
     }
     console.log("Rendered Next.js parity: " + cases.length + " / " + cases.length + " scenarios");
-    const allQa = readRows("global.json").qa.map(qaProjection.qaFromSearchRow);
+    const allQa = readRows("qa.json").qa.map(qaProjection.qaFromSearchRow);
     const qaCases = [
       { q: "看護職員" }, { q: "ＢＣＰ" }, { q: "存在しない語xyz" },
       { service: "16", page: "2", reader: "1" },

@@ -116,8 +116,9 @@ export async function chromeSmoke(dir, requestedWidth, options = {}) {
       "searchMs:Number(s.dataset.searchMs),readyMs:performance.now()," +
       "heapBytes:performance.memory ? performance.memory.usedJSHeapSize : null," +
       "gzipSupported:typeof DecompressionStream==='function'," +
-      "gzipLoaded:performance.getEntriesByType('resource').some(e=>new URL(e.name).pathname.endsWith('/global.json.gz'))," +
-      "rawLoaded:performance.getEntriesByType('resource').some(e=>new URL(e.name).pathname.endsWith('/global.json'))}; })()";
+      "gzipLoaded:performance.getEntriesByType('resource').some(e=>new URL(e.name).pathname.endsWith('/core.json.gz'))" +
+      "&&performance.getEntriesByType('resource').some(e=>new URL(e.name).pathname.endsWith('/qa.json.gz'))," +
+      "rawLoaded:performance.getEntriesByType('resource').some(e=>{const p=new URL(e.name).pathname;return p.endsWith('/core.json')||p.endsWith('/qa.json');})}; })()";
     let result = null;
     const searchDeadline = Date.now() + 30000;
     while (!result && Date.now() < searchDeadline) {

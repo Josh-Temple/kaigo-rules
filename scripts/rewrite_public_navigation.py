@@ -16,6 +16,10 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from search_index_codec import decode_search_dataset
+
 if __package__:
     from .fee_version_labels import label_fee_version
     from .handbook_reader_enhancements import READER_ENHANCEMENTS, SOURCE_VALIDATORS
@@ -347,15 +351,15 @@ def rewrite_search_scripts(root: Path) -> dict[Path, str]:
     """Keep dynamically generated search results on published pages or official sources."""
     search = root / 'databases/search'
     app, qa = search / 'app.mjs', search / 'qa-app.mjs'
-    for path in (app, qa, search / 'global.json'):
+    for path in (app, qa, search / 'core.json'):
         if path.is_symlink() or not path.is_file():
             raise RuntimeError(f'Missing or unsafe search resource: {path}')
     record_links = {}
-    datasets = [search / 'global.json', *sorted(search.glob('service-*.json'))]
+    datasets = [search / 'core.json', *sorted(search.glob('service-*.json'))]
     for dataset in datasets:
         if dataset.is_symlink():
             raise RuntimeError('Unsafe search dataset')
-        data = json.loads(dataset.read_text(encoding='utf-8'))
+        data = decode_search_dataset(json.loads(dataset.read_text(encoding='utf-8')))
         for group, route, category in [('notice', '/notices', 'notices'),
                                         ('delegated', '/fees/criteria', 'criteria')]:
             for row in data.get(group, []):

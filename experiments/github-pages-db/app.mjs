@@ -25,6 +25,18 @@ async function json(file) {
   return cache.get(file);
 }
 
+async function loadGlobalSearch(selectedCategory) {
+  if (selectedCategory === "qa") {
+    const qaData = await json("qa.json");
+    return { qa: qaData.qa };
+  }
+  if (selectedCategory) {
+    return await json("core.json");
+  }
+  const [coreData, qaData] = await Promise.all([json("core.json"), json("qa.json")]);
+  return { ...coreData, qa: qaData.qa };
+}
+
 function element(tag, text) {
   const node = document.createElement(tag);
   node.textContent = text;
@@ -80,7 +92,7 @@ async function display() {
   status.textContent = "検索しています。";
   let data;
   try {
-    data = await json(selected ? selected.file : "global.json");
+    data = selected ? await json(selected.file) : await loadGlobalSearch(selectedCategory);
   } catch (error) {
     if (searchNumber !== latestSearch) return;
     throw error;

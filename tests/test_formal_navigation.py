@@ -335,7 +335,7 @@ class FeeNavigationTest(unittest.TestCase):
         folder.mkdir()
         (folder / (hashlib.sha256(identifier.encode()).hexdigest() + '.html')).write_text('record')
         (folder / (hashlib.sha256(criterion.encode()).hexdigest() + '.html')).write_text('record')
-        (search / 'global.json').write_text(json.dumps({
+        (search / 'core.json').write_text(json.dumps({
             'notice': [{'href': '/notices?service=dayservice#' + identifier}],
             'delegated': [{'href': '/fees/criteria?service=dayservice#' + criterion}]}))
         (search / 'app.mjs').write_text(
