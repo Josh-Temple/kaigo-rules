@@ -45,9 +45,10 @@
     "top_level_titles_directly_observed": 4,
     "top_level_titles_not_captured": 0,
     "numeric_child_items": 17,
-    "total_index_entries": 21,
+    "total_index_entries": 60,
     "item_body_complete": false,
-    "structural_scope": "SECTION_BOUNDARY_TOP_LEVEL_ORDINALS_AND_SELECTED_DIRECT_NUMERIC_CHILDREN"
+    "structural_scope": "SECTION_BOUNDARY_TOP_LEVEL_ORDINALS_AND_SELECTED_DIRECT_NUMERIC_CHILDREN",
+    "indexed_child_items": 39
   },
   "top_level_items": [
     {
@@ -234,5 +235,319 @@
     "relation_verification": "NOT_ESTABLISHED",
     "automatic_verification_promotion_allowed": false,
     "note": "service-specific section locatorと構造索引のingestionのみ。本文全文、委任基準、算定留意事項を複製せず、item-body/currentness/applicability-relation/human/publication/routeは独立工程のまま。"
-  }
+  },
+  "child_items": [
+    {
+      "id": "rem.dementia-dayservice.struct.1",
+      "parent_marker": "イ",
+      "marker": "(1)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "認知症対応型通所介護費(i)",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > イ > (1)"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.2",
+      "parent_marker": "イ",
+      "marker": "(2)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "認知症対応型通所介護費(ii)",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > イ > (2)"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.3",
+      "parent_marker": "ロ",
+      "marker": "(1)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "所要時間3時間以上4時間未満の場合",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > (1)"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.4",
+      "parent_marker": "ロ",
+      "marker": "(2)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "所要時間4時間以上5時間未満の場合",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > (2)"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.5",
+      "parent_marker": "ロ",
+      "marker": "(3)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "所要時間5時間以上6時間未満の場合",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > (3)"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.6",
+      "parent_marker": "ロ",
+      "marker": "(4)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "所要時間6時間以上7時間未満の場合",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > (4)"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.7",
+      "parent_marker": "ロ",
+      "marker": "(5)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "所要時間7時間以上8時間未満の場合",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > (5)"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.8",
+      "parent_marker": "ロ",
+      "marker": "(6)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "所要時間8時間以上9時間未満の場合",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > (6)"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.9",
+      "parent_marker": "ロ",
+      "marker": "注1",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "基本報酬の算定要件",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > 注1"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.10",
+      "parent_marker": "ロ",
+      "marker": "注2",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "高齢者虐待防止措置未実施減算",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > 注2"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.11",
+      "parent_marker": "ロ",
+      "marker": "注3",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "業務継続計画未策定減算",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > 注3"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.12",
+      "parent_marker": "ロ",
+      "marker": "注4",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "3時間未満の短時間利用の算定",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > 注4"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.13",
+      "parent_marker": "ロ",
+      "marker": "注5",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "感染症・災害による利用者数減少時の特例",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > 注5"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.14",
+      "parent_marker": "ロ",
+      "marker": "注6",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "延長加算",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > 注6"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.15",
+      "parent_marker": "ロ",
+      "marker": "注7",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "認知症対応型通所介護費の算定要件（注7）",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > 注7"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.16",
+      "parent_marker": "ロ",
+      "marker": "注8",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "他の加算との併算定調整",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > 注8"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.17",
+      "parent_marker": "ロ",
+      "marker": "注9",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "他の加算との併算定調整",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > 注9"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.18",
+      "parent_marker": "ロ",
+      "marker": "注10",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "個別機能訓練加算",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > 注10"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.19",
+      "parent_marker": "ロ",
+      "marker": "注11",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "他の加算との併算定調整",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > 注11"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.20",
+      "parent_marker": "ロ",
+      "marker": "注12",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "若年性認知症利用者受入加算",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > 注12"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.21",
+      "parent_marker": "ロ",
+      "marker": "注13",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "栄養アセスメント加算",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > 注13"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.22",
+      "parent_marker": "ロ",
+      "marker": "注14",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "栄養改善加算",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > 注14"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.23",
+      "parent_marker": "ロ",
+      "marker": "注15",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "口腔・栄養スクリーニング加算",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > 注15"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.24",
+      "parent_marker": "ロ",
+      "marker": "注16",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "口腔機能向上加算",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > 注16"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.25",
+      "parent_marker": "ロ",
+      "marker": "注17",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "科学的介護推進体制加算",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > 注17"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.26",
+      "parent_marker": "ロ",
+      "marker": "注18",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "他サービス利用中の算定除外",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > 注18"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.27",
+      "parent_marker": "ロ",
+      "marker": "注19",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "事業所と同一建物に居住する者への減算",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > 注19"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.28",
+      "parent_marker": "ロ",
+      "marker": "注20",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "送迎を行わない場合の減算",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ロ > 注20"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.29",
+      "parent_marker": "ハ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "他の加算との併算定調整",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ハ > 注"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.30",
+      "parent_marker": "ハ",
+      "marker": "(1)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "サービス提供体制強化加算(Ⅰ)",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ハ > (1)"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.31",
+      "parent_marker": "ハ",
+      "marker": "(2)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "サービス提供体制強化加算(Ⅱ)",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ハ > (2)"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.32",
+      "parent_marker": "ハ",
+      "marker": "(3)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "サービス提供体制強化加算(Ⅲ)",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ハ > (3)"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.33",
+      "parent_marker": "ニ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "介護職員等処遇改善加算の算定要件",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ニ > 注"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.34",
+      "parent_marker": "ニ",
+      "marker": "(1)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "介護職員等処遇改善加算(Ⅰ)イ",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ニ > (1)"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.35",
+      "parent_marker": "ニ",
+      "marker": "(2)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "介護職員等処遇改善加算(Ⅰ)ロ",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ニ > (2)"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.36",
+      "parent_marker": "ニ",
+      "marker": "(3)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "介護職員等処遇改善加算(Ⅱ)イ",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ニ > (3)"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.37",
+      "parent_marker": "ニ",
+      "marker": "(4)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "介護職員等処遇改善加算(Ⅱ)ロ",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ニ > (4)"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.38",
+      "parent_marker": "ニ",
+      "marker": "(5)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "介護職員等処遇改善加算(Ⅲ)",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ニ > (5)"
+    },
+    {
+      "id": "rem.dementia-dayservice.struct.39",
+      "parent_marker": "ニ",
+      "marker": "(6)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "介護職員等処遇改善加算(Ⅳ)",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 3　認知症対応型通所介護費 > ニ > (6)"
+    }
+  ]
 }

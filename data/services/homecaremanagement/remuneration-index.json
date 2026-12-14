@@ -29,7 +29,8 @@
     "section_lines_observed": 72,
     "top_level_items": 5,
     "numeric_child_items": 41,
-    "total_index_entries": 46
+    "total_index_entries": 83,
+    "indexed_child_items": 37
   },
   "top_level_items": [
     {
@@ -533,5 +534,303 @@
     "publication": "BLOCKED",
     "route_exposure": "BLOCKED",
     "automatic_verification_promotion_allowed": false
-  }
+  },
+  "child_items": [
+    {
+      "id": "remuneration.homecaremanagement.child.001",
+      "parent_marker": "イ",
+      "marker": "(1)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "居宅療養管理指導費(Ⅰ)",
+      "source_locator": "5 居宅療養管理指導費 / イ / (1)"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.002",
+      "parent_marker": "イ",
+      "marker": "(2)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "居宅療養管理指導費(Ⅱ)",
+      "source_locator": "5 居宅療養管理指導費 / イ / (2)"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.003",
+      "parent_marker": "イ",
+      "marker": "注1",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "単一建物居住者への算定区分",
+      "source_locator": "5 居宅療養管理指導費 / イ / 注1"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.004",
+      "parent_marker": "イ",
+      "marker": "注2",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "医師が行う場合の算定要件（注2）",
+      "source_locator": "5 居宅療養管理指導費 / イ / 注2"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.005",
+      "parent_marker": "イ",
+      "marker": "注3",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "特別地域居宅療養管理指導加算",
+      "source_locator": "5 居宅療養管理指導費 / イ / 注3"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.006",
+      "parent_marker": "イ",
+      "marker": "注4",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "中山間地域等における小規模事業所加算",
+      "source_locator": "5 居宅療養管理指導費 / イ / 注4"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.007",
+      "parent_marker": "イ",
+      "marker": "注5",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "医師が行う場合の算定要件（注5）",
+      "source_locator": "5 居宅療養管理指導費 / イ / 注5"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.008",
+      "parent_marker": "ロ",
+      "marker": "(1)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "単一建物居住者1人に対して行う場合",
+      "source_locator": "5 居宅療養管理指導費 / ロ / (1)"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.009",
+      "parent_marker": "ロ",
+      "marker": "(2)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "単一建物居住者2人以上9人以下に対して行う場合",
+      "source_locator": "5 居宅療養管理指導費 / ロ / (2)"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.010",
+      "parent_marker": "ロ",
+      "marker": "(3)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "(1)及び(2)以外の場合",
+      "source_locator": "5 居宅療養管理指導費 / ロ / (3)"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.011",
+      "parent_marker": "ロ",
+      "marker": "注1",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "単一建物居住者への算定区分",
+      "source_locator": "5 居宅療養管理指導費 / ロ / 注1"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.012",
+      "parent_marker": "ロ",
+      "marker": "注2",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "特別地域居宅療養管理指導加算",
+      "source_locator": "5 居宅療養管理指導費 / ロ / 注2"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.013",
+      "parent_marker": "ロ",
+      "marker": "注3",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "中山間地域等における小規模事業所加算",
+      "source_locator": "5 居宅療養管理指導費 / ロ / 注3"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.014",
+      "parent_marker": "ロ",
+      "marker": "注4",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "歯科医師が行う場合の算定要件（注4）",
+      "source_locator": "5 居宅療養管理指導費 / ロ / 注4"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.015",
+      "parent_marker": "ハ",
+      "marker": "(1)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "病院又は診療所の薬剤師が行う場合",
+      "source_locator": "5 居宅療養管理指導費 / ハ / (1)"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.016",
+      "parent_marker": "ハ",
+      "marker": "(2)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "薬局の薬剤師が行う場合",
+      "source_locator": "5 居宅療養管理指導費 / ハ / (2)"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.017",
+      "parent_marker": "ハ",
+      "marker": "注1",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "単一建物居住者への算定区分",
+      "source_locator": "5 居宅療養管理指導費 / ハ / 注1"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.018",
+      "parent_marker": "ハ",
+      "marker": "注2",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "薬剤師が行う場合の算定要件（注2）",
+      "source_locator": "5 居宅療養管理指導費 / ハ / 注2"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.019",
+      "parent_marker": "ハ",
+      "marker": "注3",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "薬剤師が行う場合の算定要件（注3）",
+      "source_locator": "5 居宅療養管理指導費 / ハ / 注3"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.020",
+      "parent_marker": "ハ",
+      "marker": "注4",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "特別地域加算",
+      "source_locator": "5 居宅療養管理指導費 / ハ / 注4"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.021",
+      "parent_marker": "ハ",
+      "marker": "注5",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "中山間地域等における小規模事業所加算",
+      "source_locator": "5 居宅療養管理指導費 / ハ / 注5"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.022",
+      "parent_marker": "ハ",
+      "marker": "注6",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "薬剤師が行う場合の算定要件（注6）",
+      "source_locator": "5 居宅療養管理指導費 / ハ / 注6"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.023",
+      "parent_marker": "ハ",
+      "marker": "注7",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "医療用麻薬持続注射療法加算",
+      "source_locator": "5 居宅療養管理指導費 / ハ / 注7"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.024",
+      "parent_marker": "ハ",
+      "marker": "注8",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "在宅中心静脈栄養法加算",
+      "source_locator": "5 居宅療養管理指導費 / ハ / 注8"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.025",
+      "parent_marker": "ニ",
+      "marker": "(1)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "居宅療養管理指導費(Ⅰ)",
+      "source_locator": "5 居宅療養管理指導費 / ニ / (1)"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.026",
+      "parent_marker": "ニ",
+      "marker": "(2)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "居宅療養管理指導費(Ⅱ)",
+      "source_locator": "5 居宅療養管理指導費 / ニ / (2)"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.027",
+      "parent_marker": "ニ",
+      "marker": "注1",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "単一建物居住者への算定区分",
+      "source_locator": "5 居宅療養管理指導費 / ニ / 注1"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.028",
+      "parent_marker": "ニ",
+      "marker": "注2",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "特別地域居宅療養管理指導加算",
+      "source_locator": "5 居宅療養管理指導費 / ニ / 注2"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.029",
+      "parent_marker": "ニ",
+      "marker": "注3",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "中山間地域等における小規模事業所加算",
+      "source_locator": "5 居宅療養管理指導費 / ニ / 注3"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.030",
+      "parent_marker": "ニ",
+      "marker": "注4",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "管理栄養士が行う場合の算定要件（注4）",
+      "source_locator": "5 居宅療養管理指導費 / ニ / 注4"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.031",
+      "parent_marker": "ホ",
+      "marker": "(1)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "単一建物居住者1人に対して行う場合",
+      "source_locator": "5 居宅療養管理指導費 / ホ / (1)"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.032",
+      "parent_marker": "ホ",
+      "marker": "(2)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "単一建物居住者2人以上9人以下に対して行う場合",
+      "source_locator": "5 居宅療養管理指導費 / ホ / (2)"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.033",
+      "parent_marker": "ホ",
+      "marker": "(3)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "(1)及び(2)以外の場合",
+      "source_locator": "5 居宅療養管理指導費 / ホ / (3)"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.034",
+      "parent_marker": "ホ",
+      "marker": "注1",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "単一建物居住者への算定区分",
+      "source_locator": "5 居宅療養管理指導費 / ホ / 注1"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.035",
+      "parent_marker": "ホ",
+      "marker": "注2",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "特別地域居宅療養管理指導加算",
+      "source_locator": "5 居宅療養管理指導費 / ホ / 注2"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.036",
+      "parent_marker": "ホ",
+      "marker": "注3",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "中山間地域等における小規模事業所加算",
+      "source_locator": "5 居宅療養管理指導費 / ホ / 注3"
+    },
+    {
+      "id": "remuneration.homecaremanagement.child.037",
+      "parent_marker": "ホ",
+      "marker": "注4",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "歯科衛生士等が行う場合の算定要件（注4）",
+      "source_locator": "5 居宅療養管理指導費 / ホ / 注4"
+    }
+  ]
 }

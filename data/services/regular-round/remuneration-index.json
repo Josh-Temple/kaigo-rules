@@ -45,9 +45,10 @@
     "top_level_titles_directly_observed": 7,
     "top_level_titles_not_captured": 4,
     "numeric_child_items": 19,
-    "total_index_entries": 30,
+    "total_index_entries": 72,
     "item_body_complete": false,
-    "structural_scope": "SECTION_BOUNDARY_TOP_LEVEL_ORDINALS_AND_SELECTED_DIRECT_NUMERIC_CHILDREN"
+    "structural_scope": "SECTION_BOUNDARY_TOP_LEVEL_ORDINALS_AND_SELECTED_DIRECT_NUMERIC_CHILDREN",
+    "indexed_child_items": 42
   },
   "top_level_items": [
     {
@@ -81,8 +82,8 @@
       "id": "rem.regular-round.top.4",
       "marker": "ニ",
       "kind": "TOP_LEVEL_ITEM",
-      "title": "看取り介護加算",
-      "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
+      "title": "初期加算",
+      "title_state": "DIRECTLY_OBSERVED",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ニ"
     },
@@ -90,8 +91,8 @@
       "id": "rem.regular-round.top.5",
       "marker": "ホ",
       "kind": "TOP_LEVEL_ITEM",
-      "title": "退居時情報提供加算",
-      "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
+      "title": "退院時共同指導加算",
+      "title_state": "DIRECTLY_OBSERVED",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ホ"
     },
@@ -99,8 +100,8 @@
       "id": "rem.regular-round.top.6",
       "marker": "ヘ",
       "kind": "TOP_LEVEL_ITEM",
-      "title": "認知症専門ケア加算",
-      "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
+      "title": "総合マネジメント体制強化加算",
+      "title_state": "DIRECTLY_OBSERVED",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ヘ"
     },
@@ -108,8 +109,8 @@
       "id": "rem.regular-round.top.7",
       "marker": "ト",
       "kind": "TOP_LEVEL_ITEM",
-      "title": "科学的介護推進体制加算",
-      "title_state": "NOT_CAPTURED_IN_THIS_INGESTION_PASS",
+      "title": "生活機能向上連携加算",
+      "title_state": "DIRECTLY_OBSERVED",
       "existence_basis": "SECTION_RANGE_OR_DIRECT_HEADING",
       "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ト"
     },
@@ -313,5 +314,343 @@
     "relation_verification": "NOT_ESTABLISHED",
     "automatic_verification_promotion_allowed": false,
     "note": "service-specific section locatorと構造索引のingestionのみ。本文全文、委任基準、算定留意事項を複製せず、item-body/currentness/applicability-relation/human/publication/routeは独立工程のまま。"
-  }
+  },
+  "child_items": [
+    {
+      "id": "rem.regular-round.struct.1",
+      "parent_marker": "イ",
+      "marker": "(1)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "訪問看護サービスを行わない場合",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > イ > (1)"
+    },
+    {
+      "id": "rem.regular-round.struct.2",
+      "parent_marker": "イ",
+      "marker": "(2)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "訪問看護サービスを行う場合",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > イ > (2)"
+    },
+    {
+      "id": "rem.regular-round.struct.3",
+      "parent_marker": "ロ",
+      "marker": "(1)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "要介護1",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ロ > (1)"
+    },
+    {
+      "id": "rem.regular-round.struct.4",
+      "parent_marker": "ロ",
+      "marker": "(2)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "要介護2",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ロ > (2)"
+    },
+    {
+      "id": "rem.regular-round.struct.5",
+      "parent_marker": "ロ",
+      "marker": "(3)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "要介護3",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ロ > (3)"
+    },
+    {
+      "id": "rem.regular-round.struct.6",
+      "parent_marker": "ロ",
+      "marker": "(4)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "要介護4",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ロ > (4)"
+    },
+    {
+      "id": "rem.regular-round.struct.7",
+      "parent_marker": "ロ",
+      "marker": "(5)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "要介護5",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ロ > (5)"
+    },
+    {
+      "id": "rem.regular-round.struct.8",
+      "parent_marker": "ハ",
+      "marker": "(1)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "基本夜間訪問サービス費(1月につき)",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ハ > (1)"
+    },
+    {
+      "id": "rem.regular-round.struct.9",
+      "parent_marker": "ハ",
+      "marker": "(2)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "定期巡回サービス費(1回につき)",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ハ > (2)"
+    },
+    {
+      "id": "rem.regular-round.struct.10",
+      "parent_marker": "ハ",
+      "marker": "(3)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "随時訪問サービス費(Ⅰ)(1回につき)",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ハ > (3)"
+    },
+    {
+      "id": "rem.regular-round.struct.11",
+      "parent_marker": "ハ",
+      "marker": "(4)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "随時訪問サービス費(Ⅱ)(1回につき)",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ハ > (4)"
+    },
+    {
+      "id": "rem.regular-round.struct.12",
+      "parent_marker": "ハ",
+      "marker": "注1",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "訪問看護事業所との連携・一体型区分",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ハ > 注1"
+    },
+    {
+      "id": "rem.regular-round.struct.13",
+      "parent_marker": "ハ",
+      "marker": "注2",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "基本報酬の算定要件",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ハ > 注2"
+    },
+    {
+      "id": "rem.regular-round.struct.14",
+      "parent_marker": "ハ",
+      "marker": "注3",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "訪問看護事業所との連携・一体型区分",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ハ > 注3"
+    },
+    {
+      "id": "rem.regular-round.struct.15",
+      "parent_marker": "ハ",
+      "marker": "注4",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "定期巡回・随時対応型訪問介護看護費の算定要件（注4）",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ハ > 注4"
+    },
+    {
+      "id": "rem.regular-round.struct.16",
+      "parent_marker": "ハ",
+      "marker": "注5",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "高齢者虐待防止措置未実施減算",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ハ > 注5"
+    },
+    {
+      "id": "rem.regular-round.struct.17",
+      "parent_marker": "ハ",
+      "marker": "注6",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "業務継続計画未策定減算",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ハ > 注6"
+    },
+    {
+      "id": "rem.regular-round.struct.18",
+      "parent_marker": "ハ",
+      "marker": "注7",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "定期巡回・随時対応型訪問介護看護費の算定要件（注7）",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ハ > 注7"
+    },
+    {
+      "id": "rem.regular-round.struct.19",
+      "parent_marker": "ハ",
+      "marker": "(5)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "要介護5",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ハ > (5)"
+    },
+    {
+      "id": "rem.regular-round.struct.20",
+      "parent_marker": "ニ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "初期加算",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ニ > 注"
+    },
+    {
+      "id": "rem.regular-round.struct.21",
+      "parent_marker": "ホ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "退院時共同指導加算",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ホ > 注"
+    },
+    {
+      "id": "rem.regular-round.struct.22",
+      "parent_marker": "ヘ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "他の加算との併算定調整",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ヘ > 注"
+    },
+    {
+      "id": "rem.regular-round.struct.23",
+      "parent_marker": "ヘ",
+      "marker": "(1)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "総合マネジメント体制強化加算(Ⅰ)",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ヘ > (1)"
+    },
+    {
+      "id": "rem.regular-round.struct.24",
+      "parent_marker": "ヘ",
+      "marker": "(2)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "総合マネジメント体制強化加算(Ⅱ)",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ヘ > (2)"
+    },
+    {
+      "id": "rem.regular-round.struct.25",
+      "parent_marker": "ト",
+      "marker": "(1)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "生活機能向上連携加算(Ⅰ)",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ト > (1)"
+    },
+    {
+      "id": "rem.regular-round.struct.26",
+      "parent_marker": "ト",
+      "marker": "(2)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "生活機能向上連携加算(Ⅱ)",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ト > (2)"
+    },
+    {
+      "id": "rem.regular-round.struct.27",
+      "parent_marker": "ト",
+      "marker": "注1",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "生活機能向上連携加算の算定要件（注1）",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ト > 注1"
+    },
+    {
+      "id": "rem.regular-round.struct.28",
+      "parent_marker": "ト",
+      "marker": "注2",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "生活機能向上連携加算の算定要件（注2）",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ト > 注2"
+    },
+    {
+      "id": "rem.regular-round.struct.29",
+      "parent_marker": "チ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "他の加算との併算定調整",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > チ > 注"
+    },
+    {
+      "id": "rem.regular-round.struct.30",
+      "parent_marker": "チ",
+      "marker": "(1)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "イ又はロを算定している場合",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > チ > (1)"
+    },
+    {
+      "id": "rem.regular-round.struct.31",
+      "parent_marker": "チ",
+      "marker": "(2)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "ハを算定している場合",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > チ > (2)"
+    },
+    {
+      "id": "rem.regular-round.struct.32",
+      "parent_marker": "リ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "口腔連携強化加算",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > リ > 注"
+    },
+    {
+      "id": "rem.regular-round.struct.33",
+      "parent_marker": "ヌ",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "他の加算との併算定調整",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ヌ > 注"
+    },
+    {
+      "id": "rem.regular-round.struct.34",
+      "parent_marker": "ヌ",
+      "marker": "(1)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "イ又はロを算定している場合",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ヌ > (1)"
+    },
+    {
+      "id": "rem.regular-round.struct.35",
+      "parent_marker": "ヌ",
+      "marker": "(2)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "ハを算定している場合",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ヌ > (2)"
+    },
+    {
+      "id": "rem.regular-round.struct.36",
+      "parent_marker": "ル",
+      "marker": "注",
+      "kind": "NOTE_STRUCTURE_MARKER",
+      "title": "介護職員等処遇改善加算の算定要件",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ル > 注"
+    },
+    {
+      "id": "rem.regular-round.struct.37",
+      "parent_marker": "ル",
+      "marker": "(1)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "介護職員等処遇改善加算(Ⅰ)イ",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ル > (1)"
+    },
+    {
+      "id": "rem.regular-round.struct.38",
+      "parent_marker": "ル",
+      "marker": "(2)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "介護職員等処遇改善加算(Ⅰ)ロ",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ル > (2)"
+    },
+    {
+      "id": "rem.regular-round.struct.39",
+      "parent_marker": "ル",
+      "marker": "(3)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "介護職員等処遇改善加算(Ⅱ)イ",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ル > (3)"
+    },
+    {
+      "id": "rem.regular-round.struct.40",
+      "parent_marker": "ル",
+      "marker": "(4)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "介護職員等処遇改善加算(Ⅱ)ロ",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ル > (4)"
+    },
+    {
+      "id": "rem.regular-round.struct.41",
+      "parent_marker": "ル",
+      "marker": "(5)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "介護職員等処遇改善加算(Ⅲ)",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ル > (5)"
+    },
+    {
+      "id": "rem.regular-round.struct.42",
+      "parent_marker": "ル",
+      "marker": "(6)",
+      "kind": "NUMERIC_STRUCTURE_MARKER",
+      "title": "介護職員等処遇改善加算(Ⅳ)",
+      "source_locator": "別表 指定地域密着型サービス介護給付費単位数表 > 1　定期巡回・随時対応型訪問介護看護費 > ル > (6)"
+    }
+  ]
 }

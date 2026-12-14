@@ -47,43 +47,50 @@
       "id": "preventive-welfare-equipment-rental-remuneration-top-02",
       "marker": "注1",
       "kind": "TOP_LEVEL_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 9 介護予防福祉用具貸与費 / 注1"
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 9 介護予防福祉用具貸与費 / 注1",
+      "title": "高齢者虐待防止措置未実施減算"
     },
     {
       "id": "preventive-welfare-equipment-rental-remuneration-top-03",
       "marker": "注2",
       "kind": "TOP_LEVEL_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 9 介護予防福祉用具貸与費 / 注2"
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 9 介護予防福祉用具貸与費 / 注2",
+      "title": "業務継続計画未策定減算"
     },
     {
       "id": "preventive-welfare-equipment-rental-remuneration-top-04",
       "marker": "注3",
       "kind": "TOP_LEVEL_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 9 介護予防福祉用具貸与費 / 注3"
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 9 介護予防福祉用具貸与費 / 注3",
+      "title": "特別地域における搬出入費用の加算"
     },
     {
       "id": "preventive-welfare-equipment-rental-remuneration-top-05",
       "marker": "注4",
       "kind": "TOP_LEVEL_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 9 介護予防福祉用具貸与費 / 注4"
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 9 介護予防福祉用具貸与費 / 注4",
+      "title": "中山間地域等における小規模事業所の搬出入費用の加算"
     },
     {
       "id": "preventive-welfare-equipment-rental-remuneration-top-06",
       "marker": "注5",
       "kind": "TOP_LEVEL_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 9 介護予防福祉用具貸与費 / 注5"
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 9 介護予防福祉用具貸与費 / 注5",
+      "title": "中山間地域等における小規模事業所の搬出入費用の加算"
     },
     {
       "id": "preventive-welfare-equipment-rental-remuneration-top-07",
       "marker": "注6",
       "kind": "TOP_LEVEL_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 9 介護予防福祉用具貸与費 / 注6"
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 9 介護予防福祉用具貸与費 / 注6",
+      "title": "軽度者に対する福祉用具貸与の算定除外"
     },
     {
       "id": "preventive-welfare-equipment-rental-remuneration-top-08",
       "marker": "注7",
       "kind": "TOP_LEVEL_STRUCTURE_MARKER",
-      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 9 介護予防福祉用具貸与費 / 注7"
+      "source_locator": "別表 指定介護予防サービス介護給付費単位数表 / 9 介護予防福祉用具貸与費 / 注7",
+      "title": "他サービス利用中の算定除外"
     }
   ],
   "child_items": [],
