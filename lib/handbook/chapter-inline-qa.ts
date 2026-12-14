@@ -49,6 +49,7 @@ export type ChapterInlineQaItem = {
 export type ChapterInlineQaOptions = {
   limit?: number;
   includeShared?: boolean;
+  excludeIds?: readonly string[];
 };
 
 export type ChapterInlineQaResult = {
@@ -565,9 +566,10 @@ export function chapterInlineQaItems(
     : null;
   const limit = Math.max(0, options?.limit ?? DEFAULT_INLINE_LIMIT);
   const includeShared = options?.includeShared ?? true;
+  const excludedIds = new Set(options?.excludeIds ?? []);
   const qaSearchHref = buildQaSearchHref(relation, chapterId);
 
-  if (!relation || !chapterId || serviceId === "dayservice") {
+  if (!relation || !chapterId) {
     return {
       serviceId,
       chapterId,
@@ -587,7 +589,7 @@ export function chapterInlineQaItems(
   const directSeen = new Set<string>();
   for (const code of relation.direct_individual_service_codes) {
     for (const item of corpusByServiceCode.get(code) || []) {
-      if (!directSeen.has(item.id) && matchesChapter(item, chapterId)) {
+      if (!excludedIds.has(item.id) && !directSeen.has(item.id) && matchesChapter(item, chapterId)) {
         directSeen.add(item.id);
         directMatched.push(item);
       }
@@ -598,7 +600,7 @@ export function chapterInlineQaItems(
   const sharedSeen = new Set<string>();
   for (const group of relation.shared_group_relations) {
     for (const item of corpusByServiceCode.get(group.service_code) || []) {
-      if (!directSeen.has(item.id) && !sharedSeen.has(item.id) && matchesChapter(item, chapterId)) {
+      if (!excludedIds.has(item.id) && !directSeen.has(item.id) && !sharedSeen.has(item.id) && matchesChapter(item, chapterId)) {
         sharedSeen.add(item.id);
         sharedMatched.push(item);
       }

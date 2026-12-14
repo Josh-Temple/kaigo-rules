@@ -72,6 +72,18 @@ export default function GuidePage() {
             <span>00　介護職員等処遇改善加算の詳細解説（区分・要件・届出・Q&amp;A）</span>
             <small>詳細を見る →</small>
           </Link>
+          <Link className="entry-row" href="/guide/safety-compliance">
+            <span>00-B　BCP・高齢者虐待防止・身体拘束廃止・感染症対策の横断解説</span>
+            <small>詳細を見る →</small>
+          </Link>
+          <Link className="entry-row" href="/guide/life-productivity">
+            <span>00-C　LIFE（科学的介護推進体制加算）・生産性向上推進体制加算の横断解説</span>
+            <small>詳細を見る →</small>
+          </Link>
+          <Link className="entry-row" href="/guide/dementia-oral-nutrition">
+            <span>00-D　認知症関連加算・研修／口腔・栄養関連加算の横断解説</span>
+            <small>詳細を見る →</small>
+          </Link>
           {practicalGuideJourneys.map((journey, index) => (
             <Link
               className="entry-row"

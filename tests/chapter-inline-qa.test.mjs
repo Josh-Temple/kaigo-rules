@@ -3,12 +3,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { chapterInlineQaItems } from "../lib/handbook/chapter-inline-qa.ts";
 import { buildServiceNationalQaView } from "../lib/handbook/service-qa-reader.ts";
+import { dayserviceChapterGroups } from "../lib/handbook/dayservice-national-reader.ts";
 
 const relationsData = JSON.parse(
   readFileSync("data/qa-service-relations.generated.json", "utf8"),
 );
 const allServiceIds = relationsData.services.map((entry) => entry.service_id);
-const nonDayserviceIds = allServiceIds.filter((id) => id !== "dayservice");
 const noDirectServiceIds = relationsData.services
   .filter((entry) => entry.direct_individual_service_codes.length === 0)
   .map((entry) => entry.service_id);
@@ -32,14 +32,33 @@ const MAPPED_CHAPTERS = [
   "notifications",
 ];
 
-test("dayservice is strictly isolated from generic chapter inline Q&A", () => {
+test("dayservice returns chapter inline Q&A across all 12 mapped chapters and supports curated excludeIds", () => {
+  let totalShown = 0;
   for (const chapterId of MAPPED_CHAPTERS) {
-    const result = chapterInlineQaItems("dayservice", chapterId);
-    assert.equal(
-      result.items.length,
-      0,
-      `dayservice/${chapterId} must remain isolated on DayserviceHandbookChapter`,
+    const curatedIds = (dayserviceChapterGroups[chapterId] || []).flatMap((group) =>
+      group.topics.flatMap((topic) => topic.qa || []),
     );
+    const curatedSet = new Set(curatedIds);
+    const result = chapterInlineQaItems("dayservice", chapterId, { excludeIds: curatedIds });
+    assert.ok(result.items.length >= 1, `dayservice/${chapterId} should return at least 1 inline Q&A`);
+    assert.ok(result.qaSearchHref.startsWith("/qa?service=16"), `unexpected qaSearchHref: ${result.qaSearchHref}`);
+    for (const item of result.items) {
+      assert.equal(
+        curatedSet.has(item.id),
+        false,
+        `curated dayservice Q&A ${item.id} must be excluded from dayservice/${chapterId}`,
+      );
+      assert.doesNotMatch(
+        `${item.title} ${item.question} ${item.answer}`,
+        /横浜市/,
+        `dayservice/${chapterId} inline Q&A must not contain municipal handbook references`,
+      );
+    }
+    totalShown += result.items.length;
+  }
+  assert.equal(totalShown, 63, "expected 63 deduped inline Q&A cards across dayservice's 12 mapped chapters");
+  for (const unmapped of ["applicability", "national_qa", "sources_and_history"]) {
+    assert.equal(chapterInlineQaItems("dayservice", unmapped).items.length, 0);
   }
 });
 
@@ -109,7 +128,7 @@ test("service/chapter combinations with zero matching Q&As handle empty graceful
 });
 
 test("inline Q&A items are deduplicated by id and respect limit caps", () => {
-  for (const serviceId of nonDayserviceIds) {
+  for (const serviceId of allServiceIds) {
     for (const chapterId of MAPPED_CHAPTERS) {
       const result = chapterInlineQaItems(serviceId, chapterId, { limit: 3 });
       assert.ok(
