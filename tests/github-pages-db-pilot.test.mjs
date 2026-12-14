@@ -183,6 +183,9 @@ test("compressed global data is lossless and falls back when unsupported or inva
   assert.deepEqual(await loadJson("./global.json", { fetcher }), payload);
   assert.deepEqual(calls, ["./global.json.gz"]);
   calls = [];
+  assert.deepEqual(await loadJson("./qa.json", { fetcher }), payload);
+  assert.deepEqual(calls, ["./qa.json.gz"]);
+  calls = [];
   assert.deepEqual(await loadJson("./global.json", { fetcher, decompress: null }), payload);
   assert.deepEqual(calls, ["./global.json"]);
   calls = [];
