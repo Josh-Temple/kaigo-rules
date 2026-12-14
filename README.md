@@ -2,7 +2,7 @@
 
 ## はじめて見る方へ
 
-**[Kaigo Rules 本番サイト（GitHub Pages）](https://josh-temple.github.io/kaigo-rules/)** → サービス別手引や制度DBから資料を選ぶ → 原典・確認状態を確かめる、という順で利用できます。
+**[介護のきまり事典 本番サイト（GitHub Pages）](https://josh-temple.github.io/kaigo-rules/)** → サービス別手引や制度DBから資料を選ぶ → 原典・確認状態を確かめる、という順で利用できます。
 
 GitHub Pagesが現在の主たる公開先です。未確認の制度情報も含むため、各項目の確認状態を参照し、実務判断では国の原典と指定権者の情報を確認してください。検索エンジンへの登録は独立した出典審査が整うまで `noindex` を維持しています。
 

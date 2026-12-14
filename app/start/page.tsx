@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { pageMetadata } from "../../lib/site-metadata";
 
-export const metadata = pageMetadata("はじめての方へ", "Kaigo Rulesの目的と、手引・検索・原典の使い方を紹介します。", "/start");
+export const metadata = pageMetadata("はじめての方へ", "介護のきまり事典の目的と、手引・検索・原典の使い方を紹介します。", "/start");
 
 export default function StartPage() {
   return (
     <article className="answer-page wide-page">
       <p className="eyebrow">はじめての方へ</p>
-      <h1>Kaigo Rulesについて</h1>
+      <h1>介護のきまり事典について</h1>
       <p className="lead">
-        Kaigo Rulesは、介護事業所で働く方が、サービスごとの基準や報酬を調べ、
+        介護のきまり事典は、介護事業所で働く方が、サービスごとの基準や報酬を調べ、
         その条件と根拠になる国の資料をたどるための手引です。
         人員配置、設備、日々の運営など、確認したいことから必要な資料を探せます。
       </p>

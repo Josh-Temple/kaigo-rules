@@ -32,7 +32,7 @@ def prepare(root: Path) -> dict:
         original = page.read_text(encoding="utf-8")
         text = original.replace(PRIVATE_LABEL, PUBLIC_LABEL)
         text = text.replace(OLD_NOTICE, NEW_NOTICE).replace(OLD_INTERACTIVE, NEW_INTERACTIVE)
-        text = text.replace(" — 静的移行検証", " — Kaigo Rules")
+        text = text.replace(" — 静的移行検証", " — 介護のきまり事典")
         if PRIVATE_LABEL in original:
             banners += 1
         text, count = ROBOTS.subn("", text)

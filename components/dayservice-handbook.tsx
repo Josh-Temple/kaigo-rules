@@ -163,7 +163,7 @@ function ReadingTopic({ topic, full, navigationId, requirementIds }: { topic: Re
     {topic.qaSearchQuery ? <p className="dayservice-qa-search-link">
       <Link href={`/qa?reader=1&service=16&q=${encodeURIComponent(topic.qaSearchQuery)}`}>「{topic.qaSearchQuery}」に関する国Q&Aをさらに探す</Link>
       <span>検索結果には過去の取扱いも含まれます。発出日と後続改正を確認してください。</span>
-      <span className="dayservice-qa-print-url">印刷版から探す場合：Kaigo Rulesサイト内の「国Q&Aを探す」で「{topic.qaSearchQuery}」を検索</span>
+      <span className="dayservice-qa-print-url">印刷版から探す場合：介護のきまり事典サイト内の「国Q&Aを探す」で「{topic.qaSearchQuery}」を検索</span>
     </p> : null}
     {topic.local ? <aside className="dayservice-local"><p><strong>所在地の指定権者に確認すること</strong></p><p>{topic.local}</p></aside> : null}
     {topic.note ? <p>{topic.note}</p> : null}
