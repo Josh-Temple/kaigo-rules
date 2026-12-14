@@ -230,10 +230,16 @@ export function HandbookChapterContent({ service, chapter, full = false }: {
             <a href="#handbook-sources-additions">関連する条文・資料（{records.length}件）↓</a>
             {!["homecaremanagement", "preventive-homecaremanagement", "welfare-equipment-rental", "preventive-welfare-equipment-rental", "specific-welfare-equipment-sale", "specific-preventive-welfare-equipment-sale"].includes(service.service_id)
               ? <Link href="/guide/shogu-kaizen">介護職員等処遇改善加算の詳細解説を見る →</Link> : null}
+            {!["homecaremanagement", "preventive-homecaremanagement", "welfare-equipment-rental", "preventive-welfare-equipment-rental", "specific-welfare-equipment-sale", "specific-preventive-welfare-equipment-sale", "care-management", "preventive-support"].includes(service.service_id)
+              ? <><Link href="/guide/life-productivity">LIFE・生産性向上推進体制加算の横断解説 →</Link><Link href="/guide/dementia-oral-nutrition">認知症・口腔・栄養関連加算の横断解説 →</Link></> : null}
           </div>
         </nav>
       ) : chapter.section_id !== "national_qa" && records.length > 0
-        ? <p className="handbook-quick-link"><a href={`#handbook-sources-${chapter.section_id}`}>この章の関連資料へ移動 ↓</a></p>
+        ? <p className="handbook-quick-link">
+            <a href={`#handbook-sources-${chapter.section_id}`}>この章の関連資料へ移動 ↓</a>
+            {full && ["business_continuity", "incident_and_infection", "safeguarding", "deductions"].includes(chapter.section_id)
+              ? <>　／　<Link href="/guide/safety-compliance">BCP・虐待防止・身体拘束・感染症の横断解説 →</Link></> : null}
+          </p>
         : null}
       {chapter.section_id === "staffing" && ["homevisit", "dayrehab", "dayservice"].includes(service.service_id)
         ? <><StaffingReadingGuide serviceId={service.service_id} /><StaffingRoles service={service} chapter={chapter} full={full} />{full ? <ServiceNationalStaffing serviceId={service.service_id} chapterId={chapter.section_id} /> : null}</> : null}
