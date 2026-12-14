@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { pageMetadata } from "../../../lib/site-metadata";
 import nationalCorpus from "../../../data/shared/remuneration-delegated/national-corpus.json";
-import qaCorpus from "../../../data/qa-corpus.json";
+import { mergedQaCorpus as qaCorpus } from "../../../lib/qa-corpus";
 import manifest from "../../../data/services/manifest.json";
 
 export const metadata = pageMetadata(
@@ -136,9 +136,10 @@ export default function SafetyComplianceGuidePage() {
           <li><a href="#safety-overview">1. 制度の枠組みと対象サービス（BCP・虐待・身体拘束・感染症）</a></li>
           <li><a href="#safety-matrix">2. 4テーマの義務措置・減算トリガー・遡及適用の比較</a></li>
           <li><a href="#safety-points">3. 運営指導で確認される実務ポイント</a></li>
-          <li><a href="#safety-checklist">4. 整備・実施状況の実務チェックリスト</a></li>
-          <li><a href="#safety-statutes">5. 公式基準条文（厚生労働省告示第95号）</a></li>
-          <li><a href="#safety-qa">6. 関連する厚生労働省Q&amp;A</a></li>
+          <li><a href="#safety-official-pdfs">4. 厚生労働省 公式ガイドライン・マニュアルPDF</a></li>
+          <li><a href="#safety-checklist">5. 整備・実施状況の実務チェックリスト</a></li>
+          <li><a href="#safety-statutes">6. 公式基準条文（厚生労働省告示第95号）</a></li>
+          <li><a href="#safety-qa">7. 関連する厚生労働省Q&amp;A</a></li>
         </ul>
       </nav>
 
@@ -264,8 +265,62 @@ export default function SafetyComplianceGuidePage() {
         </ul>
       </section>
 
+      <section className="section" id="safety-official-pdfs">
+        <h2>4. 厚生労働省 公式ガイドライン・マニュアルPDF</h2>
+        <p className="meta">
+          BCP（感染症・自然災害）のひな形や研修動画、高齢者虐待防止マニュアル、身体拘束廃止・防止の手引き、感染対策の手引き（第3版）は厚生労働省の公式資料で確認できます。
+        </p>
+        <ul className="source-list">
+          <li>
+            <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/kaigo_koureisha/douga_00002.html" target="_blank" rel="noreferrer">
+              厚生労働省「介護施設・事業所における業務継続計画（BCP）作成支援に関する研修資料・動画」（ガイドライン・ひな形一覧）
+            </a>
+          </li>
+          <li>
+            <a href="https://www.mhlw.go.jp/content/001073001.pdf" target="_blank" rel="noreferrer">
+              介護施設・事業所における新型コロナウイルス感染症発生時の業務継続ガイドライン（厚労省PDF）
+            </a>
+          </li>
+          <li>
+            <a href="https://www.mhlw.go.jp/content/000749543.pdf" target="_blank" rel="noreferrer">
+              介護施設・事業所における自然災害発生時の業務継続ガイドライン（厚労省PDF）
+            </a>
+          </li>
+          <li>
+            <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/kaigo_koureisha/boushi/index.html" target="_blank" rel="noreferrer">
+              厚生労働省「高齢者虐待防止」公式ポータル
+            </a>
+          </li>
+          <li>
+            <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000200478_00004.html" target="_blank" rel="noreferrer">
+              市町村・都道府県における高齢者虐待への対応と養護者支援について（令和8年3月改訂・国マニュアル）
+            </a>
+          </li>
+          <li>
+            <a href="https://www.mhlw.go.jp/content/12300000/001690626.pdf" target="_blank" rel="noreferrer">
+              介護施設・事業所等で働く方々への 高齢者虐待防止のためのポイント集（令和8年3月・厚労省PDF）
+            </a>
+          </li>
+          <li>
+            <a href="https://www.mhlw.go.jp/content/12304250/001643323.pdf" target="_blank" rel="noreferrer">
+              介護施設・事業所等で働く方々への 身体拘束廃止・防止の手引き（令和7年3月改訂・厚労省PDF）
+            </a>
+          </li>
+          <li>
+            <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/kaigo_koureisha/taisakumatome_13635.html" target="_blank" rel="noreferrer">
+              厚生労働省「介護事業所等向けの新型コロナウイルス感染症対策等まとめページ」
+            </a>
+          </li>
+          <li>
+            <a href="https://www.mhlw.go.jp/content/12300000/001155694.pdf" target="_blank" rel="noreferrer">
+              介護現場における感染対策の手引き（第3版）（厚労省PDF）
+            </a>
+          </li>
+        </ul>
+      </section>
+
       <section className="section" id="safety-checklist">
-        <h2>4. 整備・実施状況の実務チェックリスト</h2>
+        <h2>5. 整備・実施状況の実務チェックリスト</h2>
         <p className="meta">
           チェック状態はこの端末のブラウザに保存されます。実際の確認書類・提出様式は指定権者の案内を優先してください。
         </p>
@@ -304,7 +359,7 @@ export default function SafetyComplianceGuidePage() {
       </section>
 
       <section className="section" id="safety-statutes">
-        <h2>5. 公式基準条文（厚生労働省告示第95号）</h2>
+        <h2>6. 公式基準条文（厚生労働省告示第95号）</h2>
         <p className="meta">
           出典：厚生労働大臣が定める基準（平成27年厚生労働省告示第95号・現行統合表示）
         </p>
@@ -335,7 +390,7 @@ export default function SafetyComplianceGuidePage() {
       </section>
 
       <section className="section" id="safety-qa">
-        <h2>6. 関連する厚生労働省Q&amp;A</h2>
+        <h2>7. 関連する厚生労働省Q&amp;A</h2>
         <p className="meta">
           BCP・高齢者虐待防止・身体拘束廃止・感染症対策に関する主な厚生労働省公式Q&amp;Aです。各カードからQ&amp;A詳細ページへ移動できます。
         </p>

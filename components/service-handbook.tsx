@@ -232,6 +232,10 @@ export function HandbookChapterContent({ service, chapter, full = false }: {
               ? <Link href="/guide/shogu-kaizen">介護職員等処遇改善加算の詳細解説を見る →</Link> : null}
             {!["homecaremanagement", "preventive-homecaremanagement", "welfare-equipment-rental", "preventive-welfare-equipment-rental", "specific-welfare-equipment-sale", "specific-preventive-welfare-equipment-sale", "care-management", "preventive-support"].includes(service.service_id)
               ? <><Link href="/guide/life-productivity">LIFE・生産性向上推進体制加算の横断解説 →</Link><Link href="/guide/dementia-oral-nutrition">認知症・口腔・栄養関連加算の横断解説 →</Link></> : null}
+            {["elderly-welfare-facility", "community-elderly-facility", "elderly-health-facility", "care-medical-institution", "specific-facility", "community-specific-facility", "dementia-group-home", "homenursing", "regular-round", "nursing-small-scale-multifunctional", "small-scale-multifunctional", "shortstay-life", "homebath"].includes(service.service_id)
+              ? <Link href="/guide/end-of-life-medical">看取り介護・ターミナルケア・協力医療機関の横断解説 →</Link> : null}
+            {["care-management", "preventive-support"].includes(service.service_id)
+              ? <Link href="/guide/care-management">居宅介護支援・ケアマネジメントの横断解説 →</Link> : null}
           </div>
         </nav>
       ) : chapter.section_id !== "national_qa" && records.length > 0
@@ -239,6 +243,10 @@ export function HandbookChapterContent({ service, chapter, full = false }: {
             <a href={`#handbook-sources-${chapter.section_id}`}>この章の関連資料へ移動 ↓</a>
             {full && ["business_continuity", "incident_and_infection", "safeguarding", "deductions"].includes(chapter.section_id)
               ? <>　／　<Link href="/guide/safety-compliance">BCP・虐待防止・身体拘束・感染症の横断解説 →</Link></> : null}
+            {full && ["operations", "incident_and_infection"].includes(chapter.section_id) && ["elderly-welfare-facility", "community-elderly-facility", "elderly-health-facility", "care-medical-institution", "specific-facility", "community-specific-facility", "dementia-group-home", "homenursing", "regular-round", "nursing-small-scale-multifunctional", "small-scale-multifunctional", "shortstay-life"].includes(service.service_id)
+              ? <>　／　<Link href="/guide/end-of-life-medical">看取り・協力医療機関の横断解説 →</Link></> : null}
+            {full && ["operations", "records"].includes(chapter.section_id) && ["care-management", "preventive-support"].includes(service.service_id)
+              ? <>　／　<Link href="/guide/care-management">居宅介護支援・ケアマネジメントの横断解説 →</Link></> : null}
           </p>
         : null}
       {chapter.section_id === "staffing" && ["homevisit", "dayrehab", "dayservice"].includes(service.service_id)

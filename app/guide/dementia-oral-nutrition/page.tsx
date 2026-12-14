@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { pageMetadata } from "../../../lib/site-metadata";
 import nationalCorpus from "../../../data/shared/remuneration-delegated/national-corpus.json";
-import qaCorpus from "../../../data/qa-corpus.json";
+import { mergedQaCorpus as qaCorpus } from "../../../lib/qa-corpus";
 import manifest from "../../../data/services/manifest.json";
 
 export const metadata = pageMetadata(
@@ -168,9 +168,10 @@ export default function DementiaOralNutritionGuidePage() {
           <li><a href="#don-overview">1. 制度の枠組みと対象サービス</a></li>
           <li><a href="#don-matrix">2. 主な加算・研修要件の比較</a></li>
           <li><a href="#don-points">3. 研修・併算定・一体的取組の実務ポイント</a></li>
-          <li><a href="#don-checklist">4. 研修管理・評価・計画作成の実務チェックリスト</a></li>
-          <li><a href="#don-statutes">5. 公式基準条文（厚生労働省告示第95号）</a></li>
-          <li><a href="#don-qa">6. 関連する厚生労働省Q&amp;A</a></li>
+          <li><a href="#don-official-pdfs">4. 厚生労働省 公式通知PDF・研修ポータル</a></li>
+          <li><a href="#don-checklist">5. 研修管理・評価・計画作成の実務チェックリスト</a></li>
+          <li><a href="#don-statutes">6. 公式基準条文（厚生労働省告示第95号）</a></li>
+          <li><a href="#don-qa">7. 関連する厚生労働省Q&amp;A</a></li>
         </ul>
       </nav>
 
@@ -318,8 +319,47 @@ export default function DementiaOralNutritionGuidePage() {
         </ul>
       </section>
 
+      <section className="section" id="don-official-pdfs">
+        <h2>4. 厚生労働省 公式通知PDF・研修ポータル</h2>
+        <p className="meta">
+          リハビリテーション・個別機能訓練・栄養・口腔の一体的取組の様式例、認知症チームケア推進加算の留意事項・研修、および認知症介護基礎研修の公式案内です。
+        </p>
+        <ul className="source-list">
+          <li>
+            <a href="https://www.mhlw.go.jp/content/001227728.pdf" target="_blank" rel="noreferrer">
+              介護保険最新情報 Vol.1217「リハビリテーション・個別機能訓練、栄養、口腔の実施及び一体的取組について」（令和6年3月15日・厚労省PDF）
+            </a>
+          </li>
+          <li>
+            <a href="https://www.mhlw.go.jp/content/12300000/001229250.pdf" target="_blank" rel="noreferrer">
+              老高発0318第1号等（令和6年3月18日）「認知症チームケア推進加算に関する実施上の留意事項等について」（厚労省PDF）
+            </a>
+          </li>
+          <li>
+            <a href="https://www.mhlw.go.jp/content/001266628.pdf" target="_blank" rel="noreferrer">
+              介護保険最新情報 Vol.1279「認知症チームケア推進研修の実施について（周知）」（令和6年6月21日・厚労省PDF）
+            </a>
+          </li>
+          <li>
+            <a href="https://www.dcnet.gr.jp/teamcare/" target="_blank" rel="noreferrer">
+              認知症チームケア推進研修（認知症介護情報ネットワーク公式ページ）
+            </a>
+          </li>
+          <li>
+            <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/kaigo_koureisha/ninchi/index.html" target="_blank" rel="noreferrer">
+              厚生労働省「認知症施策」公式ポータル
+            </a>
+          </li>
+          <li>
+            <a href="https://kiso-elearning.jp/" target="_blank" rel="noreferrer">
+              認知症介護基礎研修 eラーニングのご案内（認知症介護研究・研修仙台センター公式）
+            </a>
+          </li>
+        </ul>
+      </section>
+
       <section className="section" id="don-checklist">
-        <h2>4. 研修管理・評価・計画作成の実務チェックリスト</h2>
+        <h2>5. 研修管理・評価・計画作成の実務チェックリスト</h2>
         <p className="meta">
           チェック状態はこの端末のブラウザに保存されます。実際の要件・届出様式は指定権者の案内を優先してください。
         </p>
@@ -358,7 +398,7 @@ export default function DementiaOralNutritionGuidePage() {
       </section>
 
       <section className="section" id="don-statutes">
-        <h2>5. 公式基準条文（厚生労働省告示第95号）</h2>
+        <h2>6. 公式基準条文（厚生労働省告示第95号）</h2>
         <p className="meta">
           出典：厚生労働大臣が定める基準（平成27年厚生労働省告示第95号・現行統合表示）
         </p>
@@ -395,7 +435,7 @@ export default function DementiaOralNutritionGuidePage() {
       </section>
 
       <section className="section" id="don-qa">
-        <h2>6. 関連する厚生労働省Q&amp;A</h2>
+        <h2>7. 関連する厚生労働省Q&amp;A</h2>
         <p className="meta">
           認知症関連加算・研修および口腔・栄養関連加算の運用に関する主な厚生労働省公式Q&amp;Aです。各カードからQ&amp;A詳細ページへ移動できます。
         </p>

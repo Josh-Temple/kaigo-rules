@@ -25,6 +25,8 @@ PAGES = {
     "guide/safety-compliance": "BCP・高齢者虐待防止・身体拘束廃止・感染症対策の横断解説",
     "guide/life-productivity": "LIFE関連加算（ADL維持等加算・科学的介護推進体制加算等）・生産性向上推進体制加算の横断解説",
     "guide/dementia-oral-nutrition": "認知症関連加算・研修／口腔・栄養関連加算の横断解説",
+    "guide/end-of-life-medical": "看取り介護・ターミナルケア・協力医療機関の横断解説",
+    "guide/care-management": "居宅介護支援・ケアマネジメント（特定事業所加算・入退院連携・モニタリング）の横断解説",
     # These additional paths are already prerendered by the validated Next.js build.
     # Preserve original source/currentness warnings, not raw source databases.
     "sources": "公式資料と出典",

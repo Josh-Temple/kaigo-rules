@@ -247,6 +247,14 @@ def integrate(handbook_dir: Path, search_dir: Path, *, with_information: bool = 
         encoding="utf-8",
     )
     information_links = (
+        '<nav class="home-actions" aria-label="テーマ別横断ガイド"><h2 class="home-section-heading">テーマ別の横断解説ガイド</h2><ul>'
+        '<li><a href="./guide/shogu-kaizen/index.html">介護職員等処遇改善加算</a><p>区分・要件・届出・公式PDF・Q&amp;A</p></li>'
+        '<li><a href="./guide/safety-compliance/index.html">BCP・虐待防止・身体拘束・感染症</a><p>義務化項目・減算要件・公式マニュアルPDF</p></li>'
+        '<li><a href="./guide/life-productivity/index.html">LIFE関連加算（ADL維持等加算等）・生産性向上</a><p>BI評価・提出頻度・国保中央会移管・公式PDF</p></li>'
+        '<li><a href="./guide/dementia-oral-nutrition/index.html">認知症関連加算・研修／口腔・栄養</a><p>基礎研修・チームケア・一体的取組・公式PDF</p></li>'
+        '<li><a href="./guide/end-of-life-medical/index.html">看取り介護・ターミナルケア・協力医療機関</a><p>令和6年義務化・連携会議見直し・配置医師対応</p></li>'
+        '<li><a href="./guide/care-management/index.html">居宅介護支援・ケアマネジメント</a><p>特定事業所加算・入退院連携・モニタリング</p></li>'
+        '</ul></nav>'
         '<nav class="home-footer-links" aria-label="関連資料・ガイド"><h2 class="home-section-heading">関連資料・ガイド</h2><ul>'
         '<li><a href="./databases/index.html">制度DBの入口</a></li>'
         '<li><a href="./overview/index.html">制度の全体像</a></li>'

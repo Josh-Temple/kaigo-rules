@@ -249,6 +249,22 @@ input[type=checkbox]{width:1.2rem;height:1.2rem;margin-inline-end:.3rem;flex:0 0
 .additions-toc-jumps a{display:inline-flex;align-items:center;min-height:44px;padding:4px 0;color:#174c92;font-size:.92rem;font-weight:600;overflow-wrap:anywhere}
 .dayservice-excerpt,.handbook-source{scroll-margin-top:24px}
 @media screen and (max-width:760px){.additions-toc{padding:12px 14px}.additions-toc ul{grid-template-columns:1fr;gap:2px}}
+.answer-page{max-width:760px;margin:0 auto}.answer-page.wide-page,.wide-page{max-width:900px}
+.handbook-checkpoints{padding-left:1.35rem;margin:10px 0 18px}
+.handbook-checkpoints li{margin:8px 0;line-height:1.7;overflow-wrap:anywhere}
+.handbook-checkpoints:has(input[type=checkbox]){list-style:none;padding:12px 14px;border:1px solid #d5dfd8;border-radius:8px;background:#fbfdfc}
+.handbook-checkpoints:has(input[type=checkbox]) li{margin:0;border-bottom:1px solid #d5dfd8}
+.handbook-checkpoints:has(input[type=checkbox]) li:last-child{border-bottom:0}
+.handbook-checkpoints label{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:9px 2px;cursor:pointer}
+.handbook-checkpoints input[type=checkbox]{margin:.25rem 0 0;accent-color:#16263a}
+.source-list{list-style:none;padding:0;margin:12px 0 18px;border-top:1px solid #d5dfd8}
+.source-list li{padding:10px 0;border-bottom:1px solid #d5dfd8;line-height:1.65;overflow-wrap:anywhere}
+.source-list a{display:inline-block;padding:2px 0;color:#174c92;font-weight:600}
+.steps{padding-left:1.5rem;margin:12px 0 18px}
+.steps li{margin:10px 0;padding-left:4px;line-height:1.75;overflow-wrap:anywhere}
+.steps li::marker{font-weight:700;color:#40554a}
+.handbook-source>p{white-space:pre-wrap;margin:.6rem 0}
+@media screen and (max-width:760px){.handbook-checkpoints:has(input[type=checkbox]){padding:8px 12px}.source-list li{padding:9px 0}}
 .pilot-banner{max-width:1050px;margin:0 auto;border-color:#6b756b}
 @media print{.dayservice-treatment-period-tables>div,.dayservice-treatment-eligibility li{break-inside:avoid}.dayservice-treatment-period-tables table{display:table;overflow:visible}h2,h3,caption{break-after:avoid}body,main{background:#fff}nav,.pilot-banner,button,.site-nav{display:none}details{display:block}.dayservice-counselor-comparison{grid-template-columns:repeat(2,minmax(0,1fr))}[class*="handbook-checklist-module"][class*="printMark"]{display:inline}.dayservice-qa-print-url{display:inline;font-size:.82rem}}
 """.strip()

@@ -105,9 +105,10 @@ export default function ShoguKaizenGuidePage() {
           <li><a href="#shogu-overview">1. 制度の枠組みと対象サービス（33対象 / 6対象外）</a></li>
           <li><a href="#shogu-tiers">2. 区分体系の比較（従来型 I〜IV・令和8年新設型）</a></li>
           <li><a href="#shogu-requirements">3. 算定に向けた主な要件（キャリアパス・職場環境等）</a></li>
-          <li><a href="#shogu-checklist">4. 届出・計画書・実績報告の実務チェックリスト</a></li>
-          <li><a href="#shogu-statutes">5. 公式基準条文（厚生労働省告示第95号）</a></li>
-          <li><a href="#shogu-qa">6. 関連する厚生労働省Q&amp;A</a></li>
+          <li><a href="#shogu-official-pdfs">4. 厚生労働省 公式ポータル・通知PDF・様式</a></li>
+          <li><a href="#shogu-checklist">5. 届出・計画書・実績報告の実務チェックリスト</a></li>
+          <li><a href="#shogu-statutes">6. 公式基準条文（厚生労働省告示第95号）</a></li>
+          <li><a href="#shogu-qa">7. 関連する厚生労働省Q&amp;A</a></li>
         </ul>
       </nav>
 
@@ -238,8 +239,42 @@ export default function ShoguKaizenGuidePage() {
         </ul>
       </section>
 
+      <section className="section" id="shogu-official-pdfs">
+        <h2>4. 厚生労働省 公式ポータル・通知PDF・様式</h2>
+        <p className="meta">
+          処遇改善計画書・実績報告書の最新様式や記入例、令和8年度分の基本的考え方・事務処理手順は厚生労働省の公式ページおよび通知PDFで確認できます。
+        </p>
+        <ul className="source-list">
+          <li>
+            <a href="https://www.mhlw.go.jp/shogu-kaizen/" target="_blank" rel="noreferrer">
+              厚生労働省「介護職員の処遇改善」公式ポータル（制度概要・最新案内）
+            </a>
+          </li>
+          <li>
+            <a href="https://www.mhlw.go.jp/shogu-kaizen/apply.html" target="_blank" rel="noreferrer">
+              厚生労働省「介護職員の処遇改善：加算の申請方法・申請様式」（計画書・実績報告書様式・記入例）
+            </a>
+          </li>
+          <li>
+            <a href="https://www.mhlw.go.jp/shogu-kaizen/download/6_tsuuchi_kihontekikangaekata_jimushoritejun.pdf" target="_blank" rel="noreferrer">
+              老発0313第6号（令和8年3月13日）「介護職員等処遇改善加算に関する基本的考え方並びに事務処理手順及び様式例の提示について（令和8年度分）」（厚労省PDF）
+            </a>
+          </li>
+          <li>
+            <a href="https://www.mhlw.go.jp/content/001674610.pdf" target="_blank" rel="noreferrer">
+              介護保険最新情報 Vol.1479（令和8年3月13日・令和8年度介護職員等処遇改善加算通知一式・厚労省PDF）
+            </a>
+          </li>
+          <li>
+            <a href="https://www.mhlw.go.jp/shogu-kaizen/inquiry.html" target="_blank" rel="noreferrer">
+              厚生労働省「介護職員の処遇改善：お問合せ・FAQ」
+            </a>
+          </li>
+        </ul>
+      </section>
+
       <section className="section" id="shogu-checklist">
-        <h2>4. 届出・計画書・実績報告の実務チェックリスト</h2>
+        <h2>5. 届出・計画書・実績報告の実務チェックリスト</h2>
         <p className="meta">
           チェック状態はこの端末のブラウザに保存されます。実際の提出期日・様式は指定権者の案内を優先してください。
         </p>
@@ -273,7 +308,7 @@ export default function ShoguKaizenGuidePage() {
       </section>
 
       <section className="section" id="shogu-statutes">
-        <h2>5. 公式基準条文（厚生労働省告示第95号）</h2>
+        <h2>6. 公式基準条文（厚生労働省告示第95号）</h2>
         <p className="meta">
           出典：厚生労働大臣が定める基準（平成27年厚生労働省告示第95号・現行統合表示）
         </p>
@@ -292,7 +327,7 @@ export default function ShoguKaizenGuidePage() {
       </section>
 
       <section className="section" id="shogu-qa">
-        <h2>6. 関連する厚生労働省Q&amp;A</h2>
+        <h2>7. 関連する厚生労働省Q&amp;A</h2>
         <p className="meta">
           処遇改善加算の運用に関する主な厚生労働省公式Q&amp;Aです。各カードからQ&amp;A詳細ページへ移動できます。
         </p>
