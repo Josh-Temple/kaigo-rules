@@ -171,8 +171,11 @@ def finalize_site(build_log: Path, source_sha: str, github_output: Path | None =
         raise RuntimeError("Unsafe output path")
     if summary.get("handbook_services") != 39 or summary.get("handbook_chapters") != 585:
         raise RuntimeError("Missing service handbook chapters")
-    if summary.get("qa_details", {}).get("detail_pages") != 7392:
-        raise RuntimeError("Missing QA details")
+    supp_path = ROOT / "data/qa-corpus-supplemental.json"
+    supp_count = len(json.loads(supp_path.read_text(encoding="utf-8"))) if supp_path.exists() else 0
+    expected_qa_detail_pages = 7392 + 2 * supp_count
+    if summary.get("qa_details", {}).get("detail_pages") != expected_qa_detail_pages:
+        raise RuntimeError(f"Missing QA details: got {summary.get('qa_details', {}).get('detail_pages')}, expected {expected_qa_detail_pages}")
     if summary.get("legal_details", {}).get("detail_pages") != 1552:
         raise RuntimeError("Missing legal source details")
 
