@@ -1,7 +1,7 @@
 // Prefer the losslessly compressed global index; keep an uncompressed fallback
 // for browsers without DecompressionStream or hosts with unusual gzip handling.
 export async function loadJson(file, { fetcher = (...args) => globalThis.fetch(...args), decompress = globalThis.DecompressionStream } = {}) {
-  if (file.endsWith("/global.json") && typeof decompress === "function") {
+  if ((file.endsWith("/global.json") || file.endsWith("/qa.json")) && typeof decompress === "function") {
     try {
       const compressed = await fetcher(file + ".gz");
       if (!compressed.ok || !compressed.body) throw new Error("compressed data unavailable");
