@@ -51,7 +51,7 @@ class LegalDetailPilotTest(unittest.TestCase):
                 out.mkdir()
                 (out / "index.html").write_text("<html><head></head><body></body></html>", encoding="utf-8")
                 (out / "services.json").write_text(json.dumps([{"id": "dayservice", "file": "service-dayservice.json"}]), encoding="utf-8")
-                (out / "global.json").write_text(json.dumps({
+                (out / "core.json").write_text(json.dumps({
                     "law": [{"href": "/law/8", "title": "介護保険法"}],
                     "ordinance": [{"href": "/rules/156:173", "title": "基準"}],
                 }), encoding="utf-8")

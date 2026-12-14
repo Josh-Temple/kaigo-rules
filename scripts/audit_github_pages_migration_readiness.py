@@ -14,11 +14,15 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from search_index_codec import decode_search_dataset
+
 PAGES_BUDGET_BYTES = 1_000_000_000
 PRODUCTION_HOST = "kaigo-rules.vercel.app"
 REQUIRED = (
     "index.html", "services/dayservice/index.html", "databases/search/index.html",
-    "databases/search/qa.html", "databases/search/global.json",
+    "databases/search/qa.html", "databases/search/core.json", "databases/search/qa.json",
 )
 BLOCKED_PARTS = {".git", ".github", ".next", "node_modules", "private", "handbook-preview", "data"}
 
@@ -112,13 +116,15 @@ def inspect(root: Path) -> dict:
                 refs["local_resolved"] += 1
 
     groups = Counter()
-    global_index = json.loads((root / "databases/search/global.json").read_text(encoding="utf-8"))
-    if not isinstance(global_index, dict):
-        raise RuntimeError("Invalid global search manifest")
-    for category, rows in global_index.items():
-        if not isinstance(rows, list):
-            raise RuntimeError("Invalid global search group")
-        groups[category] = len(rows)
+    for shard_name in ("databases/search/core.json", "databases/search/qa.json"):
+        raw_index = json.loads((root / shard_name).read_text(encoding="utf-8"))
+        if not isinstance(raw_index, dict):
+            raise RuntimeError("Invalid global search manifest")
+        shard_index = decode_search_dataset(raw_index)
+        for category, rows in shard_index.items():
+            if not isinstance(rows, list):
+                raise RuntimeError("Invalid global search group")
+            groups[category] = len(rows)
 
     javascript = [p for p in files if p.suffix in {".js", ".mjs"}]
     js_fallback_files = sum(PRODUCTION_HOST in p.read_text(encoding="utf-8") for p in javascript)

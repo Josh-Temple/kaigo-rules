@@ -164,12 +164,12 @@ class HandbookSanitizerTest(unittest.TestCase):
             )
             (search / "qa-options.json").write_text("[]", encoding="utf-8")
             (search / "qa.html").write_text('<main><h1>Q&A</h1></main>', encoding="utf-8")
-            groups = {group: [] for group in integrated_pilot.GROUPS}
-            for name in ["global.json", "service-dayservice.json"]:
-                (search / name).write_text(json.dumps(groups), encoding="utf-8")
-            (search / "global.json.gz").write_bytes(gzip.compress((search / "global.json").read_bytes(), mtime=0))
-            (search / "qa.json").write_text(json.dumps({"qa": json.loads((search / "global.json").read_text(encoding="utf-8"))["qa"]}), encoding="utf-8")
+            core_groups = {group: [] for group in integrated_pilot.CORE_GROUPS}
+            (search / "core.json").write_text(json.dumps(core_groups), encoding="utf-8")
+            (search / "core.json.gz").write_bytes(gzip.compress((search / "core.json").read_bytes(), mtime=0))
+            (search / "qa.json").write_text(json.dumps({"qa": []}), encoding="utf-8")
             (search / "qa.json.gz").write_bytes(gzip.compress((search / "qa.json").read_bytes(), mtime=0))
+            (search / "service-dayservice.json").write_text(json.dumps({group: [] for group in integrated_pilot.GROUPS}), encoding="utf-8")
             (search / "secret.txt").write_text("not public", encoding="utf-8")
             with self.assertRaises(RuntimeError):
                 integrated_pilot.integrate(out, search)
@@ -180,15 +180,14 @@ class HandbookSanitizerTest(unittest.TestCase):
                 integrated_pilot.integrate(out, search)
             self.assertFalse((out / "databases").exists())
             (search / "index.html").write_text('<main><h1>検索</h1></main>', encoding="utf-8")
-            (search / "global.json.gz").write_bytes(gzip.compress(b'{}', mtime=0))
+            (search / "core.json.gz").write_bytes(gzip.compress(b'{}', mtime=0))
             with self.assertRaisesRegex(RuntimeError, "does not match"):
                 integrated_pilot.integrate(out, search)
-            (search / "global.json.gz").write_bytes(gzip.compress((search / "global.json").read_bytes(), mtime=0))
-            (search / "qa.json").write_text(json.dumps({"qa": json.loads((search / "global.json").read_text(encoding="utf-8"))["qa"]}), encoding="utf-8")
-            (search / "qa.json.gz").write_bytes(gzip.compress((search / "qa.json").read_bytes(), mtime=0))
+            (search / "core.json.gz").write_bytes(gzip.compress((search / "core.json").read_bytes(), mtime=0))
             result = integrated_pilot.integrate(out, search)
             self.assertEqual(result["search_services"], 1)
-            self.assertTrue((out / "databases/search/global.json").is_file())
+            self.assertTrue((out / "databases/search/core.json").is_file())
+            self.assertTrue((out / "databases/search/qa.json").is_file())
             self.assertGreater(check_local_links(self, out), 0)
 
     def test_integration_accepts_only_complete_detail_manifests(self):
@@ -210,12 +209,11 @@ class HandbookSanitizerTest(unittest.TestCase):
             )
             (search / "qa-options.json").write_text("[]", encoding="utf-8")
             row = lambda identifier, href: {"id": identifier, "title": identifier, "href": href, "fields": []}
-            groups = {group: [] for group in integrated_pilot.GROUPS}
-            groups["qa"] = [row("qa.one", "/qa/qa.one")]
-            groups["law"] = [row("law.8", "/law/8")]
-            (search / "global.json").write_text(json.dumps(groups), encoding="utf-8")
-            (search / "global.json.gz").write_bytes(gzip.compress((search / "global.json").read_bytes(), mtime=0))
-            (search / "qa.json").write_text(json.dumps({"qa": json.loads((search / "global.json").read_text(encoding="utf-8"))["qa"]}), encoding="utf-8")
+            core_groups = {group: [] for group in integrated_pilot.CORE_GROUPS}
+            core_groups["law"] = [row("law.8", "/law/8")]
+            (search / "core.json").write_text(json.dumps(core_groups), encoding="utf-8")
+            (search / "core.json.gz").write_bytes(gzip.compress((search / "core.json").read_bytes(), mtime=0))
+            (search / "qa.json").write_text(json.dumps({"qa": [row("qa.one", "/qa/qa.one")]}), encoding="utf-8")
             (search / "qa.json.gz").write_bytes(gzip.compress((search / "qa.json").read_bytes(), mtime=0))
             groups = {group: [] for group in integrated_pilot.GROUPS}
             groups["ordinance"] = [row("rule.93", "/rules/93?service=dayservice")]

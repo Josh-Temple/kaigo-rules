@@ -16,6 +16,7 @@ from urllib.request import build_opener
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_github_pages_handbook_pilot as pilot
 import build_github_pages_qa_details_pilot as qa
+from search_index_codec import decode_search_dataset
 
 ROOT = Path(__file__).resolve().parents[1]
 NUMBER = r"[0-9]+(?:-[0-9]+)*(?::[0-9]+(?:-[0-9]+)*)?"
@@ -64,7 +65,7 @@ def route_link(href, current, known):
 
 
 def collect_routes(out):
-    groups = json.loads((out / "global.json").read_text(encoding="utf-8"))
+    groups = decode_search_dataset(json.loads((out / "core.json").read_text(encoding="utf-8")))
     services = json.loads((out / "services.json").read_text(encoding="utf-8"))
     candidates = list(groups["law"]) + list(groups["ordinance"])
     for service in services:
