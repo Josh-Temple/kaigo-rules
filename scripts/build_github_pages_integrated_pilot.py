@@ -340,6 +340,9 @@ def build_with_details() -> dict:
         )
         search_dir = Path(json.loads(run.stdout)["dir"])
         corpus = json.loads((ROOT / "data/qa-corpus.json").read_text(encoding="utf-8"))
+        supp_path = ROOT / "data/qa-corpus-supplemental.json"
+        if supp_path.exists():
+            corpus = corpus + json.loads(supp_path.read_text(encoding="utf-8"))
         direct = json.loads((ROOT / "data/qa-direct-evidence.json").read_text(encoding="utf-8"))
         # QA's original related-handbook links must point to the actual
         # generated service index rather than accidentally resolving to the

@@ -4,7 +4,7 @@ export const metadata = pageMetadata("国Q&A DB", "厚生労働省の介護サ�
 
 import VerificationSummary from "../../components/verification-summary";
 import Link from "next/link";
-import qaCorpusData from "../../data/qa-corpus.json";
+import { mergedQaCorpus as qaCorpusData } from "../../lib/qa-corpus";
 import qaMetaData from "../../data/qa-corpus-meta.json";
 import sourcesData from "../../data/sources.json";
 import { serviceHandbooks } from "../../lib/working-handbook";

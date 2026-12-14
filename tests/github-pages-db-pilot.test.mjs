@@ -13,6 +13,7 @@ import care from "../data/care-insurance-act-nodes.json" with { type: "json" };
 import ordinance from "../data/ordinance37-nodes.json" with { type: "json" };
 import qa from "../data/qa-corpus.json" with { type: "json" };
 import qaMeta from "../data/qa-corpus-meta.json" with { type: "json" };
+import qaSupplemental from "../data/qa-corpus-supplemental.json" with { type: "json" };
 import { publicNoticeRecords } from "../lib/notice-database.ts";
 import { listServices } from "../lib/service-catalog.ts";
 import { publicUnitPriceRows, unitPriceHref } from "../lib/unit-price-discovery.ts";
@@ -91,7 +92,7 @@ function fixture(serviceId) {
       { value: join([n.service_label, n.section]), weight: 5 },
       { value: (n.number_path || []).join(" "), weight: 2 },
     ]);
-    const questions = serviceId ? [] : by(qa, (r) => [
+    const questions = serviceId ? [] : by([...qa, ...qaSupplemental], (r) => [
       { value: r.question || "", weight: 10 }, { value: r.answer || "", weight: 8 },
       { value: r.topic || "", weight: 6 },
       { value: join([r.scope, r.service_label, r.current_service_scope]), weight: 5 },

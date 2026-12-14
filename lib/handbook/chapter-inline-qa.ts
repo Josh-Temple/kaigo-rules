@@ -1,4 +1,4 @@
-import qaCorpusData from "../../data/qa-corpus.json" with { type: "json" };
+import { mergedQaCorpus as qaCorpusData, type MergedQaItem } from "../qa-corpus.ts";
 import qaMetaData from "../../data/qa-corpus-meta.json" with { type: "json" };
 import qaRelationsData from "../../data/qa-service-relations.generated.json" with { type: "json" };
 import {
@@ -461,7 +461,7 @@ function toInlineQaItem(
     currentServiceScope: collapseWhitespace(item.current_service_scope || ""),
     sourceId: item.source_id || "mhlw-qa",
     ingestionStatus: item.ingestion_status || CORPUS_META_SUMMARY.reviewStatus,
-    workbookUrl: CORPUS_META_SUMMARY.sourceWorkbook,
+    workbookUrl: (item as MergedQaItem).official_pdf_url || CORPUS_META_SUMMARY.sourceWorkbook,
     sourcePageUrl: CORPUS_META_SUMMARY.sourcePage,
   };
 }
