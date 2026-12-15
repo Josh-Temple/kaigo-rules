@@ -8,23 +8,37 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<main>
+<a class="skip-link" href="#main-content">本文へスキップ</a>
+<main id="main-content">
   <details class="notice">
     <summary><strong>国Q&A検索の移行検証用・公開不可</strong></summary>
     <p>発出当時の回答を含みます。現在の取扱いは未確認のものがあるため、判断前に最新の国の資料を確認してください。</p>
   </details>
-  <p><a href="./index.html">制度DB横断検索へ</a></p>
+  <p class="subnav-link"><a href="./index.html">制度DB横断検索へ</a></p>
   <h1>国Q&Aを探す</h1>
-  <form id="qa-search">
-    <label for="qa-query">キーワード</label>
-    <input id="qa-query" name="q" placeholder="例：看護職員、送迎、署名" autocomplete="off">
-    <label for="qa-service">対象範囲</label>
-    <select id="qa-service" name="service"><option value="">すべて</option></select>
-    <label for="qa-standard">基準種別</label>
-    <select id="qa-standard" name="standard"><option value="">すべて</option></select>
-    <button type="submit">検索する</button>
+  <form id="qa-search" class="search-form">
+    <div class="search-field search-field-query">
+      <label for="qa-query">キーワード</label>
+      <input id="qa-query" name="q" placeholder="例：サ責、身体拘束、送迎、署名" autocomplete="off">
+    </div>
+    <div class="search-field">
+      <label for="qa-service">対象範囲</label>
+      <select id="qa-service" name="service"><option value="">すべて</option></select>
+    </div>
+    <div class="search-field">
+      <label for="qa-standard">基準種別</label>
+      <select id="qa-standard" name="standard"><option value="">すべて</option></select>
+    </div>
+    <button type="submit" class="search-submit">検索する</button>
   </form>
-  <p id="qa-status" role="status" aria-live="polite">検索データを準備しています。</p>
+  <div class="search-utility qa-utility">
+    <div class="utility-actions">
+      <button id="qa-copy-url" type="button" class="utility-btn">検索URLをコピー</button>
+      <button id="qa-reset" type="button" class="utility-btn">条件リセット</button>
+      <span id="qa-copy-status" class="copy-status" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  <p id="qa-status" class="search-status" role="status" aria-live="polite">検索データを準備しています。</p>
   <div id="qa-results"></div>
   <nav aria-label="Q&Aのページ移動" class="qa-pagination">
     <button id="qa-prev" type="button">前へ</button>

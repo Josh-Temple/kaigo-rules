@@ -21,6 +21,48 @@ import build_github_pages_handbook_pilot as pilot
 ROOT = Path(__file__).resolve().parents[1]
 ID = re.compile(r"^[a-z0-9-]+$")
 
+SERVICE_ALIASES: dict[str, str] = {
+    "homevisit": "ホームヘルプ ヘルパー サ責 サービス提供責任者 訪問介護員",
+    "homebath": "訪問入浴",
+    "preventive-homebath": "予防訪問入浴",
+    "homenursing": "訪看 訪問看護ステーション 看護師",
+    "preventive-homenursing": "予防訪看",
+    "homerehab": "訪リハ 訪問リハ",
+    "preventive-homerehab": "予防訪リハ",
+    "homecaremanagement": "居宅療養 医師 歯科医師 薬剤師 管理栄養士",
+    "preventive-homecaremanagement": "予防居宅療養",
+    "regular-round": "定期巡回 随時対応 24時間",
+    "night-homevisit": "夜間訪問 夜間対応",
+    "dayservice": "デイサービス 通所 デイ 生活相談員 機能訓練指導員",
+    "dayrehab": "デイケア 通所リハ",
+    "preventive-dayrehab": "予防デイケア 予防通所リハ",
+    "community-dayservice": "地密デイ 地域密着型デイサービス 小規模型デイ",
+    "dementia-dayservice": "認デイ 認知症デイサービス",
+    "preventive-dementia-dayservice": "予防認デイ 予防認知症デイサービス",
+    "shortstay-life": "ショートステイ 短期入所生活",
+    "preventive-shortstay-life": "予防ショートステイ",
+    "shortstay-medical": "医療ショート 短期入所療養",
+    "preventive-shortstay-medical": "予防医療ショート",
+    "specific-facility": "特定施設 有料老人ホーム サ高住 ケアハウス",
+    "preventive-specific-facility": "予防特定施設",
+    "dementia-group-home": "グループホーム グルホ GH 認知症グループホーム",
+    "preventive-dementia-group-home": "予防グループホーム 予防グルホ",
+    "community-specific-facility": "地密特定施設 地域密着型特定施設",
+    "community-elderly-facility": "地密特養 地域密着型特養 地域密着型特別養護老人ホーム",
+    "elderly-welfare-facility": "特養 特別養護老人ホーム",
+    "elderly-health-facility": "老健 老人保健施設",
+    "care-medical-institution": "介護医療院",
+    "small-scale-multifunctional": "小多機 小規模多機能",
+    "preventive-small-scale-multifunctional": "予防小多機 予防小規模多機能",
+    "nursing-small-scale-multifunctional": "看多機 複合型サービス 看護小規模多機能",
+    "welfare-equipment-rental": "福祉用具貸与 福祉用具レンタル 福祉用具専門相談員",
+    "preventive-welfare-equipment-rental": "予防福祉用具貸与 予防福祉用具レンタル",
+    "specific-welfare-equipment-sale": "特定福祉用具販売 福祉用具購入",
+    "specific-preventive-welfare-equipment-sale": "予防特定福祉用具販売",
+    "care-management": "ケアマネ ケアマネジャー 居宅 介護支援専門員 ケアプラン",
+    "preventive-support": "予防ケアマネ 地域包括支援センター 包括 介護予防支援",
+}
+
 
 def build(root: Path = ROOT) -> dict:
     root = root.resolve()
@@ -146,8 +188,9 @@ def build(root: Path = ROOT) -> dict:
                 for i, sid in enumerate(unit['service_ids']):
                     link = f'<a href="./services/{sid}/index.html">{pilot.escape(labels[sid])}</a>'
                     prefix = '<span class="preventive-label">介護予防：</span>' if i else ''
+                    alias_attr = f' data-aliases="{pilot.escape(SERVICE_ALIASES[sid])}"' if sid in SERVICE_ALIASES else ''
                     items_html.append(
-                        f'<div class="service-option" data-service-id="{pilot.escape(sid)}">'
+                        f'<div class="service-option" data-service-id="{pilot.escape(sid)}"{alias_attr}>'
                         f'<span class="service-option-main">{prefix}{link}</span></div>'
                     )
                 units.append('<li>' + ''.join(items_html) + '</li>')
@@ -156,20 +199,36 @@ def build(root: Path = ROOT) -> dict:
                 f'<h3>{pilot.escape(group["label"])}</h3>'
                 f'<p>{pilot.escape(group["description"])}</p><ul>{"".join(units)}</ul></section>'
             )
-        index = ('<article class="handbook-page"><h1>サービス別手引</h1>'
-                 '<p class="home-intro">全国の自治体・介護事業者向けに、国の基準省令・告示・国Q&amp;Aを全39サービス別に整理しています（全39サービス・全15章すべてで介護保険法・基準省令・告示・国Q&amp;Aの原典リーダーを閲覧可能）。</p>'
-                 '<section id="my-services" class="my-services" aria-label="マイサービス" hidden>'
-                 '<div class="my-services-head"><h2 class="my-services-title">マイサービス</h2>'
-                 '<span class="my-services-note">この端末に保存</span></div>'
-                 '<ul class="my-services-list"></ul></section>'
-                 '<h2 class="home-section-heading">サービスを探す</h2><div class="service-filter"><label for="service-name">サービス名で絞り込む</label>'
-                 '<input id="service-name" type="search" placeholder="例：デイサービス、特養、看多機">'
-                 '<button type="button" hidden>絞り込みを解除</button><p id="service-filter-status" role="status"></p>'
-                 '<noscript><p class="meta">※サービス名の絞り込みはJavaScript有効時に利用できます。</p></noscript></div>'
-                 '<p>名前が分からない場合は、種類から探せます。</p>'
-                 '<nav class="service-groups" aria-label="サービスの種類"><ul>' + group_nav + '</ul></nav>'
-                 + ''.join(sections) + '<!-- search-links --></article>')
-        (out / "index.html").write_text(pilot.html_page("サービス別手引", index, "./styles.css"), encoding="utf-8")
+        index = (
+            '<article class="handbook-page">'
+            '<header class="home-hero">'
+            '<h1>介護のきまり事典</h1>'
+            '<p class="home-intro">介護法人の本部・事務・請求担当者、事業所管理者、現場職員向けに、全39サービスの人員・運営基準、介護報酬、国の公式資料を整理した専門リファレンスです。</p>'
+            '<!-- home-search -->'
+            '</header>'
+            '<!-- work-purpose-hub -->'
+            '<section id="my-services" class="my-services" aria-label="マイサービス" hidden>'
+            '<div class="my-services-head"><h2 class="my-services-title">マイサービス</h2>'
+            '<span class="my-services-note">この端末に保存</span></div>'
+            '<ul class="my-services-list"></ul></section>'
+            '<h2 class="home-section-heading">サービス別（39サービス）</h2>'
+            '<div class="service-filter"><label for="service-name">サービス名で絞り込む</label>'
+            '<input id="service-name" type="search" placeholder="例：デイサービス、サ責、ケアマネ、特養、老健、グルホ、小多機、看多機">'
+            '<button type="button" hidden>絞り込みを解除</button><p id="service-filter-status" role="status"></p>'
+            '<noscript><p class="meta">※サービス名の絞り込みはJavaScript有効時に利用できます。</p></noscript></div>'
+            '<p>名前が分からない場合は、種類から探せます。</p>'
+            '<nav class="service-groups" aria-label="サービスの種類"><ul>' + group_nav + '</ul></nav>'
+            + ''.join(sections) + '<!-- search-links --></article>'
+        )
+        (out / "index.html").write_text(
+            pilot.html_page(
+                "サービス別手引",
+                index,
+                "./styles.css",
+                description="介護法人の本部・事務・請求担当者、事業所管理者、現場職員向けに、全39サービスの人員・運営基準、介護報酬、国の公式資料を整理した専門リファレンス。",
+            ),
+            encoding="utf-8",
+        )
         files = [p for p in out.rglob("*") if p.is_file()]
         return {"directory": str(out), "services": len(services), "chapters": len(pages),
                 "files": len(files), "bytes": sum(p.stat().st_size for p in files),

@@ -7,11 +7,12 @@ It MUST NOT be published until content/scope and visual parity are accepted.
 """
 from __future__ import annotations
 
+import gzip
+import hashlib
 import html
 import json
 import re
 import shutil
-import hashlib
 import sys
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -36,7 +37,6 @@ def filename(record_id: str) -> str:
 def official_url(url):
     if not isinstance(url, str) or not url:
         return None
-    from urllib.parse import urlsplit
     parts = urlsplit(url)
     if parts.scheme != "https" or not parts.netloc or parts.username or parts.password or any(
         ord(char) < 32 for char in url
@@ -114,9 +114,16 @@ def build(out: Path, corpus: Path = ROOT / "data/legal-browser.generated.json") 
         title = html.escape(row["title"], quote=True)
         doc_name = html.escape(document_map[row["document_id"]], quote=True)
         service_title = ""
+        nav_back = '<p><a href="../index.html">条文順一覧に戻る</a></p>'
         if len(row["service_ids"]) == 1:
             service_id = row["service_ids"][0]
             service_title = html.escape(service_map.get(service_id, service_id), quote=True)
+            if service_id in service_map:
+                service_id_escaped = html.escape(service_id, quote=True)
+                nav_back = (
+                    f'<p><a href="../../services/{service_id_escaped}/index.html">'
+                    f'{service_title}の手引を見る</a> / <a href="../index.html">条文順一覧に戻る</a></p>'
+                )
         locator = html.escape(row["locator"], quote=True)
         short_label = not label or bool(re.fullmatch(r"[ivx]+|\(\d+\)", label))
         parts = (doc_name, service_title, label, title, locator if short_label else "")
@@ -143,6 +150,7 @@ def build(out: Path, corpus: Path = ROOT / "data/legal-browser.generated.json") 
             '<title>' + page_title + ' — 静的移行検証</title>'
             '<link rel="stylesheet" href="../../databases/search/style.css">'
             '</head><body><main><article class="handbook-page">'
+            + nav_back +
             '<h1>' + label + '</h1><h2>' + title + '</h2>'
             '<p>' + doc_name + '</p><p>制度の改正・適用範囲・自治体ごとの扱いは、必ず原典と指定権者に確認してください。</p>'
             + original_body +
@@ -155,8 +163,11 @@ def build(out: Path, corpus: Path = ROOT / "data/legal-browser.generated.json") 
                         for k, v in document_map.items()],
               "records": browse_rows, "services": services}
     legislation_root = out / "legislation"
-    (legislation_root / "records.json").write_text(
-        json.dumps(browse, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    records_bytes = json.dumps(browse, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    (legislation_root / "records.json").write_bytes(records_bytes)
+    (legislation_root / "records.json.gz").write_bytes(
+        gzip.compress(records_bytes, compresslevel=9, mtime=0)
+    )
     script = ROOT / "experiments" / "github-pages-legislation-app.mjs"
     if not script.is_file() or script.is_symlink():
         raise RuntimeError("Missing private static legislation application")
@@ -166,7 +177,7 @@ def build(out: Path, corpus: Path = ROOT / "data/legal-browser.generated.json") 
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>法令等を条文順で読む — 静的移行検証</title>
 <link rel="stylesheet" href="../databases/search/style.css">
-</head><body><main><p><a href="../index.html">サービス別手引へ戻る</a></p>
+</head><body><a class="skip-link" href="#main-content">本文へスキップ</a><main><span id="main-content" tabindex="-1"></span><p><a href="../index.html">サービス別手引へ戻る</a></p>
 <h1>法令等を条文順で読む</h1><p>介護保険法・基準省令・通知・報酬基準をサービス別に絞り込めます。</p>
 <p>収載資料には人手確認前の部分があります。準用・読替え・例外・施行日や自治体ごとの取扱いは公式原典で確認してください。</p>
 <form id="legal-form"><label>サービス<select id="service"><option value="">すべてのサービス</option></select></label>

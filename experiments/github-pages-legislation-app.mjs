@@ -113,10 +113,24 @@ function loadQuery() {
   const requested = Number(params.get("page"));
   page = Number.isInteger(requested) && requested > 0 ? requested : 1;
 }
-try {
-  const response = await fetch("./records.json", {cache: "no-store"});
+async function loadRecordsJson() {
+  if (typeof globalThis.DecompressionStream === "function") {
+    try {
+      const compressed = await fetch("./records.json.gz");
+      if (!compressed.ok || !compressed.body) throw new Error("compressed data unavailable");
+      return await new Response(
+        compressed.body.pipeThrough(new globalThis.DecompressionStream("gzip"))
+      ).json();
+    } catch {
+      // Fallback to uncompressed records.json when gzip streaming is unavailable.
+    }
+  }
+  const response = await fetch("./records.json");
   if (!response.ok) throw new Error("法令データを取得できませんでした。");
-  const data = await response.json();
+  return await response.json();
+}
+try {
+  const data = await loadRecordsJson();
   if (!Array.isArray(data.docs) || !Array.isArray(data.records) || !Array.isArray(data.services))
     throw new Error("法令データの形式を確認できませんでした。");
   docs = data.docs; records = data.records; services = data.services;
