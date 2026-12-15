@@ -8,49 +8,51 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<main>
+<a class="skip-link" href="#main-content">本文へスキップ</a>
+<main id="main-content">
   <details class="notice">
     <summary><strong>検索の移行検証用・公開不可</strong></summary>
     <p>検索対象には現行性や人手確認が未完了の資料があります。リンク先は現行サイトです。制度の適用は原典で確認してください。</p>
   </details>
   <h1>介護制度DBを横断検索</h1>
-  <p>介護保険法、基準省令、通知、国Q&amp;Aなどを検索します。</p>
-  <form id="search">
-    <label for="query">キーワード</label>
-    <input id="query" name="q" placeholder="例：看護職員、業務継続計画" autocomplete="off">
-    <label for="service">サービス</label>
-    <select id="service" name="service"><option value="">全体</option></select>
-    <label for="category">資料種別</label>
-    <select id="category" name="category">
-      <option value="">すべて</option>
-      <option value="law">介護保険法</option>
-      <option value="ordinance">基準省令</option>
-      <option value="unitPrice">一単位単価・地域区分</option>
-      <option value="delegated">報酬算定基準（別告示）</option>
-      <option value="notice">基準解釈通知</option>
-      <option value="qa">国Q&amp;A</option>
-    </select>
-    <button type="submit">検索する</button>
+  <p class="search-lead">介護保険法・基準省令・通知・国Q&amp;Aと関連ガイドを横断検索します（空白区切りでAND検索）。</p>
+  <form id="search" class="search-form">
+    <div class="search-field search-field-query">
+      <label for="query">キーワード</label>
+      <input id="query" name="q" placeholder="例：サ責、身体拘束、処遇改善、BCP" autocomplete="off">
+    </div>
+    <div class="search-field">
+      <label for="service">サービス</label>
+      <select id="service" name="service"><option value="">全体</option></select>
+    </div>
+    <div class="search-field">
+      <label for="category">資料種別</label>
+      <select id="category" name="category">
+        <option value="">すべて</option>
+        <option value="law">介護保険法</option>
+        <option value="ordinance">基準省令</option>
+        <option value="unitPrice">一単位単価・地域区分</option>
+        <option value="delegated">報酬算定基準（別告示）</option>
+        <option value="notice">基準解釈通知</option>
+        <option value="qa">国Q&amp;A</option>
+      </select>
+    </div>
+    <button type="submit" class="search-submit">検索する</button>
   </form>
-  <section id="search-filters" class="chip-groups" aria-label="かんたん絞り込み">
-    <div class="chip-row" role="group" aria-label="資料種別で絞り込む">
-      <span class="chip-row-label">資料種別</span>
-      <div id="category-chips" class="chip-list"></div>
-    </div>
-    <div class="chip-row" role="group" aria-label="サービスで絞り込む">
-      <span class="chip-row-label">サービス</span>
-      <div id="service-chips" class="chip-list"></div>
+  <section id="search-filters" class="search-utility" aria-label="資料種別タブと検索操作">
+    <div id="category-chips" class="scope-tabs" role="group" aria-label="資料種別で絞り込む"></div>
+    <div class="utility-actions">
+      <button id="copy-search-url" type="button" class="utility-btn">検索URLをコピー</button>
+      <button id="reset-search" type="button" class="utility-btn">条件リセット</button>
+      <span id="copy-url-status" class="copy-status" role="status" aria-live="polite"></span>
     </div>
   </section>
-  <section id="search-history" class="chip-groups" aria-label="最近の検索" hidden>
-    <div class="chip-row">
-      <span class="chip-row-label">最近の検索</span>
-      <div id="history-chips" class="chip-list"></div>
-      <button id="history-clear" type="button" class="chip-clear">履歴をクリア</button>
-    </div>
+  <section id="search-history" class="history-bar" aria-label="最近の検索" hidden>
+    <span class="chip-row-label">最近の検索</span>
+    <div id="history-chips" class="chip-list"></div>
+    <button id="history-clear" type="button" class="chip-clear">履歴クリア</button>
   </section>
-  <p>複数の語を空白で区切ると、すべての語を含む資料を探します。</p>
-  <p id="status" role="status" aria-live="polite">検索データを準備しています。</p>
+  <p id="status" class="search-status" role="status" aria-live="polite">検索データを準備しています。</p>
   <div id="results"></div>
 </main>
 <script type="module" src="./app.mjs"></script>

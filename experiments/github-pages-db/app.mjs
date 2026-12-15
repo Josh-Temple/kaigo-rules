@@ -13,25 +13,52 @@ const category = document.querySelector("#category");
 const status = document.querySelector("#status");
 const results = document.querySelector("#results");
 const categoryChips = document.querySelector("#category-chips");
-const serviceChips = document.querySelector("#service-chips");
+const copyUrlBtn = document.querySelector("#copy-search-url");
+const resetBtn = document.querySelector("#reset-search");
+const copyUrlStatus = document.querySelector("#copy-url-status");
 const historySection = document.querySelector("#search-history");
 const historyChips = document.querySelector("#history-chips");
 const historyClear = document.querySelector("#history-clear");
 const HISTORY_KEY = "kaigo_rules_search_history_v1";
 const MAX_HISTORY = 5;
-const QUICK_SERVICE_IDS = ["dayservice", "homevisit", "dayrehab", "shortstay", "care-management"];
 const HIGHLIGHT_SYNONYMS = [
-  ["bcp", "業務継続計画"],
+  ["サ責", "サービス提供責任者"],
+  ["身体拘束", "身体的拘束", "身体拘束廃止"],
+  ["処遇改善", "処遇改善加算", "介護職員等処遇改善加算"],
+  ["bcp", "業務継続計画", "業務継続"],
   ["デイサービス", "通所介護"],
   ["デイケア", "通所リハビリテーション", "通所リハ"],
+  ["特養", "介護老人福祉施設", "特別養護老人ホーム"],
+  ["老健", "介護老人保健施設"],
+  ["ケアマネ", "介護支援専門員", "ケアマネジャー"],
+  ["グルホ", "認知症対応型共同生活介護", "グループホーム"],
+  ["小多機", "小規模多機能型居宅介護"],
+  ["看多機", "看護小規模多機能型居宅介護"],
+  ["運営指導", "実地指導"],
+  ["常勤換算", "常勤換算方法"],
   ["看護師", "看護職員", "准看護師"],
   ["相談員", "生活相談員"],
   ["計画書", "計画"],
+  ["看取り", "ターミナルケア"],
+  ["虐待", "虐待防止", "高齢者虐待"],
+  ["訪問介護", "ホームヘルプ", "ヘルパー"],
+];
+const FALLBACK_GUIDES = [
+  { title: "介護職員等処遇改善加算", href: "../../guide/shogu-kaizen/index.html" },
+  { title: "BCP・虐待防止・身体拘束・感染症", href: "../../guide/safety-compliance/index.html" },
+  { title: "LIFE関連加算・生産性向上", href: "../../guide/life-productivity/index.html" },
+  { title: "認知症関連加算・研修／口腔・栄養", href: "../../guide/dementia-oral-nutrition/index.html" },
+  { title: "看取り介護・ターミナルケア・協力医療機関", href: "../../guide/end-of-life-medical/index.html" },
+  { title: "居宅介護支援・ケアマネジメント", href: "../../guide/care-management/index.html" },
+  { title: "全39サービス人員配置・改正時期比較", href: "../../compare/index.html" },
+  { title: "サービス別手引一覧（トップ）", href: "../../index.html" },
 ];
 const localLegalDetails = document.querySelector('meta[name="kaigo-legal-local-details"]')?.content === "true";
 const localQaDetails = document.querySelector('meta[name="kaigo-qa-local-details"]')?.content === "true";
 const cache = new Map();
 let services = [];
+let guideIndex = { guides: [], handbooks: [] };
+let guideLoadPromise = null;
 let latestSearch = 0;
 
 async function json(file) {
@@ -39,6 +66,25 @@ async function json(file) {
     cache.set(file, await loadJson("./" + file));
   }
   return cache.get(file);
+}
+
+async function loadGuides() {
+  if (typeof fetch !== "function") return guideIndex;
+  if (!guideLoadPromise) {
+    guideLoadPromise = fetch("./guides.json")
+      .then((res) => (res && res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data === "object") {
+          guideIndex = {
+            guides: Array.isArray(data.guides) ? data.guides : [],
+            handbooks: Array.isArray(data.handbooks) ? data.handbooks : [],
+          };
+        }
+        return guideIndex;
+      })
+      .catch(() => guideIndex);
+  }
+  return guideLoadPromise;
 }
 
 async function loadGlobalSearch(selectedCategory) {
@@ -59,18 +105,119 @@ function element(tag, text) {
   return node;
 }
 
+function normalizeQuery(value) {
+  return String(value || "").normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+function expandedQueryGroups(rawQuery) {
+  const baseTerms = normalizeQuery(rawQuery).split(" ").filter(Boolean);
+  return baseTerms.map((term) => {
+    const group = HIGHLIGHT_SYNONYMS.find((items) => items.some((x) => normalizeQuery(x) === term));
+    return group ? [...new Set(group.map(normalizeQuery))] : [term];
+  });
+}
+
 function highlightTerms(rawQuery) {
-  const norm = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
-  const baseTerms = norm(rawQuery).split(" ").filter(Boolean);
-  const expanded = new Set();
-  for (const term of baseTerms) {
-    expanded.add(term);
-    const group = HIGHLIGHT_SYNONYMS.find((items) => items.some((x) => norm(x) === term));
-    if (group) {
-      for (const alt of group) expanded.add(norm(alt));
+  const expanded = new Set(expandedQueryGroups(rawQuery).flat());
+  return [...expanded].filter(Boolean).sort((a, b) => b.length - a.length);
+}
+
+function scoreGuideFields(fields, groups) {
+  if (!groups.length) return 0;
+  let total = 0;
+  for (const alts of groups) {
+    let best = 0;
+    for (const [text, weight] of fields) {
+      const hay = normalizeQuery(text);
+      if (!hay) continue;
+      for (const alt of alts) {
+        if (!alt || !hay.includes(alt)) continue;
+        best = Math.max(best, hay === alt ? weight * 3 : hay.startsWith(alt) ? weight * 2 : weight);
+      }
+    }
+    if (!best) return 0;
+    total += best;
+  }
+  return total;
+}
+
+function searchGuides(rawQuery, selectedServiceId) {
+  const groups = expandedQueryGroups(rawQuery);
+  if (!groups.length) return [];
+  const scored = [];
+  for (const g of guideIndex.guides) {
+    const score = scoreGuideFields([
+      [g.title, 10],
+      [g.summary, 6],
+      [g.keywords, 5],
+      [g.tag, 4],
+    ], groups);
+    if (score > 0) {
+      scored.push({
+        score: score + 3,
+        badge: g.tag || "横断ガイド",
+        title: g.title,
+        summary: g.summary || "",
+        href: g.href,
+      });
     }
   }
-  return [...expanded].filter(Boolean).sort((a, b) => b.length - a.length);
+  for (const hb of guideIndex.handbooks) {
+    if (selectedServiceId && hb.sid !== selectedServiceId) continue;
+    for (const [slug, chTitle] of hb.chapters || []) {
+      const combined = hb.label + " " + chTitle;
+      const score = scoreGuideFields([
+        [combined, 8],
+        [hb.label, 6],
+        [chTitle, 7],
+      ], groups);
+      if (score > 0) {
+        scored.push({
+          score: score + (selectedServiceId && hb.sid === selectedServiceId ? 6 : 0),
+          badge: "サービス別手引",
+          title: hb.label + "｜" + chTitle,
+          summary: hb.label + "の整理ページ（当サイトの解説・確認ポイント）",
+          href: "../../handbook/" + hb.sid + "/" + slug + ".html",
+        });
+      }
+    }
+  }
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, 5);
+}
+
+function renderGuideSection(matches) {
+  const section = document.createElement("section");
+  section.className = "guide-results";
+  if (typeof section.setAttribute === "function") {
+    section.setAttribute("aria-label", "関連する横断ガイド・サービス別手引");
+  }
+  section.append(element("h2", "関連する横断ガイド・サービス別手引（当サイトの整理）"));
+  const note = element("p", "※以下は当サイトが公式資料をもとに整理した解説・手引です。制度の最終適用は下の公式資料DBおよび原典でご確認ください。");
+  note.className = "guide-results-note";
+  section.append(note);
+  const list = document.createElement("ul");
+  list.className = "guide-result-list";
+  for (const item of matches) {
+    const li = document.createElement("li");
+    li.className = "guide-result-item";
+    const head = document.createElement("div");
+    head.className = "guide-result-head";
+    const badge = element("span", item.badge);
+    badge.className = "guide-badge";
+    const a = element("a", item.title);
+    a.href = item.href;
+    head.append(badge, a);
+    li.append(head);
+    if (item.summary) {
+      const desc = element("p", item.summary);
+      desc.className = "guide-result-desc";
+      li.append(desc);
+    }
+    list.append(li);
+  }
+  section.append(list);
+  return section;
 }
 
 function renderHighlightedParagraph(text, rawQuery) {
@@ -178,13 +325,6 @@ function updateActiveChips() {
       btn.className = active ? "search-chip is-active" : "search-chip";
     }
   }
-  if (serviceChips && typeof serviceChips.querySelectorAll === "function") {
-    for (const btn of serviceChips.querySelectorAll("button[data-service]")) {
-      const active = btn.dataset.service === service.value;
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.className = active ? "search-chip is-active" : "search-chip";
-    }
-  }
 }
 
 function renderCategoryChips() {
@@ -205,26 +345,6 @@ function renderCategoryChips() {
   updateActiveChips();
 }
 
-function renderServiceChips() {
-  if (!serviceChips) return;
-  serviceChips.replaceChildren();
-  const quick = services.filter((s) => QUICK_SERVICE_IDS.includes(s.id));
-  const picked = quick.length ? quick : services.slice(0, 5);
-  const entries = [{ id: "", label: "全サービス" }, ...picked];
-  for (const item of entries) {
-    const btn = element("button", item.label);
-    btn.type = "button";
-    btn.className = "search-chip";
-    btn.dataset.service = item.id;
-    btn.addEventListener("click", () => {
-      service.value = item.id;
-      syncUrlAndSearch();
-    });
-    serviceChips.append(btn);
-  }
-  updateActiveChips();
-}
-
 function renderHistoryChips() {
   if (!historySection || !historyChips) return;
   const items = readHistory();
@@ -239,6 +359,60 @@ function renderHistoryChips() {
       syncUrlAndSearch();
     });
     historyChips.append(btn);
+  }
+}
+
+function renderZeroResultBox(hasFilters) {
+  const box = document.createElement("section");
+  box.className = "zero-result-box";
+  box.append(element("h2", "公式資料DBでは一致する資料が見つかりませんでした"));
+  if (hasFilters) {
+    const actions = document.createElement("div");
+    actions.className = "zero-result-actions";
+    const clearBtn = element("button", "絞り込み条件を解除して再検索");
+    clearBtn.type = "button";
+    clearBtn.className = "utility-btn";
+    clearBtn.addEventListener("click", () => {
+      service.value = "";
+      category.value = "";
+      syncUrlAndSearch();
+    });
+    actions.append(clearBtn);
+    box.append(actions);
+  }
+  const tips = document.createElement("ul");
+  tips.append(element("li", "語を短く区切る（例：「処遇改善加算の算定要件」→「処遇改善 要件」）"));
+  tips.append(element("li", "略称・言い換え語を試す（例：サ責、BCP、特養、ケアマネ、身体拘束、運営指導）"));
+  tips.append(element("li", "対象サービスを「全体」、資料種別を「すべて」に広げて再検索する"));
+  box.append(tips);
+  box.append(element("p", "横断ガイド・サービス別手引から探す："));
+  const linksWrap = document.createElement("div");
+  linksWrap.className = "zero-result-links";
+  for (const item of FALLBACK_GUIDES) {
+    const a = element("a", item.title);
+    a.href = item.href;
+    linksWrap.append(a);
+  }
+  box.append(linksWrap);
+  return box;
+}
+
+function copyCurrentUrl() {
+  const url = typeof location !== "undefined" && location.href ? location.href : "";
+  if (!url) return;
+  const notify = (msg) => {
+    if (!copyUrlStatus) return;
+    copyUrlStatus.textContent = msg;
+    if (typeof setTimeout === "function") {
+      setTimeout(() => {
+        if (copyUrlStatus.textContent === msg) copyUrlStatus.textContent = "";
+      }, 2500);
+    }
+  };
+  if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+    navigator.clipboard.writeText(url).then(() => notify("URLをコピーしました")).catch(() => notify("URLのコピーに失敗しました"));
+  } else {
+    notify("ブラウザのアドレスバーからURLをコピーしてください");
   }
 }
 
@@ -291,7 +465,10 @@ async function display() {
   status.textContent = "検索しています。";
   let data;
   try {
-    data = selected ? await json(selected.file) : await loadGlobalSearch(selectedCategory);
+    [data] = await Promise.all([
+      selected ? json(selected.file) : loadGlobalSearch(selectedCategory),
+      loadGuides(),
+    ]);
   } catch (error) {
     if (searchNumber !== latestSearch) return;
     throw error;
@@ -299,10 +476,15 @@ async function display() {
   if (searchNumber !== latestSearch) return;
   const start = performance.now();
   const found = runSearch(data, q, selectedCategory);
+  const guideMatches = searchGuides(q, service.value);
   const duration = performance.now() - start;
   results.replaceChildren();
+  if (guideMatches.length) {
+    results.append(renderGuideSection(guideMatches));
+  }
   const emptyGroups = [];
   let count = 0;
+  const dbSections = [];
   for (const group of GROUPS) {
     if (selectedCategory && selectedCategory !== group) continue;
     const rows = found[group];
@@ -333,7 +515,7 @@ async function display() {
         appendSource(card, first.sourceUrl);
         section.append(card);
       }
-      results.append(section);
+      dbSections.push(section);
       continue;
     }
     section.append(element("h2", labels[group] + "（" + rows.length.toLocaleString("ja-JP") + "件）"));
@@ -359,14 +541,24 @@ async function display() {
     more.addEventListener("click", showMore);
     section.append(more);
     showMore();
-    results.append(section);
+    dbSections.push(section);
   }
+  if (guideMatches.length && dbSections.length) {
+    const dbHeading = element("h2", "公式資料DB（法令・通知・国Q&A）");
+    dbHeading.className = "db-results-heading";
+    results.append(dbHeading);
+  }
+  for (const section of dbSections) results.append(section);
   if (emptyGroups.length) {
     const details = document.createElement("details");
     details.append(element("summary", "一致しなかった資料種別（" + emptyGroups.length + "）"));
     details.append(element("p", emptyGroups.join("、")));
     results.append(details);
-    if (!count && typeof results.prepend === "function") results.prepend(element("p", "語を短くするか、サービス・資料種別を広げて検索してください。"));
+    if (!count && typeof results.prepend === "function") {
+      const zeroBox = renderZeroResultBox(Boolean(service.value || selectedCategory));
+      if (guideMatches.length) results.append(zeroBox);
+      else results.prepend(zeroBox);
+    }
   }
   status.textContent = count.toLocaleString("ja-JP") + "件見つかりました。";
   saveHistory(q);
@@ -384,6 +576,15 @@ form.addEventListener("submit", (event) => {
 if (service && typeof service.addEventListener === "function") service.addEventListener("change", updateActiveChips);
 if (category && typeof category.addEventListener === "function") category.addEventListener("change", updateActiveChips);
 if (historyClear && typeof historyClear.addEventListener === "function") historyClear.addEventListener("click", clearHistory);
+if (copyUrlBtn && typeof copyUrlBtn.addEventListener === "function") copyUrlBtn.addEventListener("click", copyCurrentUrl);
+if (resetBtn && typeof resetBtn.addEventListener === "function") {
+  resetBtn.addEventListener("click", () => {
+    query.value = "";
+    service.value = "";
+    category.value = "";
+    syncUrlAndSearch();
+  });
+}
 
 try {
   services = await json("services.json");
@@ -402,7 +603,6 @@ try {
   const requestedCategory = params.get("category") || "";
   category.value = GROUPS.includes(requestedCategory) ? requestedCategory : "";
   renderCategoryChips();
-  renderServiceChips();
   renderHistoryChips();
   await display();
 } catch (error) { handleError(error); }

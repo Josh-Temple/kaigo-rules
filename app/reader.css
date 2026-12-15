@@ -5,8 +5,9 @@
 .reader-featured-services a:hover strong{text-decoration:underline}
 .reader-featured-services span{font-size:.88rem;color:var(--muted)}
 .handbook-topic-navigation,.service-group-navigation{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px 12px;max-width:none;text-align:left;margin:24px 0}
-.handbook-topic-navigation a,.service-group-navigation a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--surface);border-radius:4px;text-decoration:none}
-.handbook-topic-navigation a[aria-current="page"]{border-color:#366858;background:#e7f0eb;color:#18473b;font-weight:700}
+.handbook-topic-navigation a,.service-group-navigation a{display:inline-flex;align-items:center;min-height:36px;padding:6px 10px;border:0;border-bottom:2px solid transparent;background:transparent;border-radius:0;color:var(--link);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.handbook-topic-navigation a:hover,.service-group-navigation a:hover{background:#eef4f1;color:var(--text)}
+.handbook-topic-navigation a[aria-current="page"]{border-bottom:3px solid #16263a;background:#e7f0eb;color:#16263a;font-weight:700;text-decoration:none}
 .handbook-breadcrumb{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;font-size:.88rem;max-width:none;text-align:left}
 .handbook-breadcrumb a{min-height:32px;padding:4px 0}
 .staffing-reading-guide{border-left:4px solid #366858;background:#edf2ee;padding:16px 20px;margin:22px 0}
@@ -148,7 +149,7 @@
 .dayservice-qa-citation strong{font-size:1rem}
 .dayservice-qa-question>strong,.dayservice-qa-answer>strong{display:block;font-size:.88rem;color:#234c41;margin-bottom:8px}
 .dayservice-qa-question{border-bottom:1px solid #c7d8d1;margin:0 0 18px}
-.dayservice-local{margin:24px 0;padding:12px 18px;border-left:3px solid #597b6e;background:#f6f7f4;font-size:.95rem}
+.dayservice-local{margin:20px 0;padding:12px 16px;border:1px solid #bfd4e6;border-left:4px solid #1e5684;border-radius:0 3px 3px 0;background:#f0f6fb;color:#16263a;font-size:.95rem}
 .dayservice-local p{margin:0 0 8px}.dayservice-local p:last-child{margin-bottom:0}
 .dayservice-legacy-anchor{display:block;scroll-margin-top:24px}
 .dayservice-qa-index{padding-left:1.3em}
@@ -180,11 +181,13 @@
   .handbook-dayservice .handbook-supplement,.handbook-dayservice .handbook-source-list{padding-inline:10px}
 }
 @media print{
-  @page{size:A4;margin:16mm 14mm}
+  @page{size:A4;margin:13mm 13mm 15mm 13mm}
   .handbook-topic-navigation,.handbook-breadcrumb,.service-group-navigation,.handbook-role-navigation,.handbook-inline-links,.handbook-toc{display:none}
-  .handbook-page{font-size:10.5pt;line-height:1.65}
+  .handbook-page{font-size:10pt;line-height:1.45}
   .handbook-chapter,.handbook-role{content-visibility:visible;contain-intrinsic-size:none}
-  .handbook-page h2,.handbook-page h3,.handbook-page h4,.handbook-page h5,.handbook-page h6{break-after:avoid-page}
+  h1,h2,h3,h4,h5,dt,.handbook-role-warning strong,.dayservice-reader-overview strong,.handbook-page h2,.handbook-page h3,.handbook-page h4,.handbook-page h5,.handbook-page h6{break-after:avoid;page-break-after:avoid}
+  .handbook-role-warning,.dayservice-local,.verification-summary,tr,.handbook-calculation-example{break-inside:avoid;page-break-inside:avoid}
+  header,.site-header,.skip-link,.handbook-quick-link,.back-to-top,.chapter-quick-toc,.copy-url-btn,.font-size-toggle,.home-search-form,.print-hide{display:none!important}
   .handbook-role-warning,.staffing-reading-guide{background:transparent;border-color:#333}
   .handbook-role-requirement,.handbook-role-evidence li{break-inside:auto}
   .handbook-dayservice .handbook-prose{max-width:none}
@@ -226,11 +229,11 @@
 /* Inline chapter Q&A cards for non-dayservice chapters */
 .chapter-qa-section{margin:28px 0 32px;padding-top:16px;border-top:2px solid var(--line);scroll-margin-top:24px}
 .chapter-qa-list{display:grid;gap:14px;margin:16px 0}
-.chapter-qa-card{padding:14px 16px;border:1px solid #c7d8d1;border-radius:6px;background:#f4f8f6;scroll-margin-top:24px;overflow-wrap:anywhere;word-break:break-word}
-.chapter-qa-card-shared{background:#faf8f2;border-color:#d8cbb0}
+.chapter-qa-card{padding:12px 14px;border:1px solid #cfdcd4;border-radius:3px;background:#fafcfb;scroll-margin-top:24px;overflow-wrap:anywhere;word-break:break-word}
+.chapter-qa-card-shared{background:#fdfbf6;border-color:#d8cbb0}
 .chapter-qa-head{display:grid;gap:6px;margin-bottom:8px}
 .chapter-qa-badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.chapter-qa-badge{display:inline-block;font-size:.76rem;font-weight:700;padding:2px 8px;border-radius:999px;line-height:1.4}
+.chapter-qa-badge{display:inline-block;font-size:.76rem;font-weight:700;padding:2px 7px;border-radius:2px;line-height:1.4;letter-spacing:.02em}
 .chapter-qa-badge-direct{background:#e2f0e8;color:#1b4d38;border:1px solid #9ec2ae}
 .chapter-qa-badge-shared{background:#fff4db;color:#7a4f06;border:1px solid #d9be82}
 .chapter-qa-badge-status{background:#fff;color:var(--muted);border:1px solid var(--line)}
@@ -273,15 +276,15 @@ html{font-size:calc(100% * var(--reader-font-scale));-webkit-text-size-adjust:10
 html[data-font-size="large"]{--reader-font-scale:1.15}
 .handbook-page,.handbook-dayservice{line-height:var(--reader-line-height)}
 .handbook-dayservice .handbook-prose p,.dayservice-original p{line-height:1.78}
-.handbook-page details.handbook-source,.answer-page details.handbook-source{padding:0;margin:14px 0;border:1px solid var(--line);border-left:4px solid var(--reader-accent);border-radius:8px;background:var(--surface);overflow:hidden;transition:border-color .15s ease,box-shadow .15s ease}
-.handbook-page details.handbook-source[open],.answer-page details.handbook-source[open]{border-color:#9ab7a8;border-left-color:var(--reader-heading);box-shadow:0 2px 8px rgba(22,38,58,.06)}
+.handbook-page details.handbook-source,.answer-page details.handbook-source{padding:0;margin:14px 0;border:1px solid var(--line);border-left:4px solid var(--reader-accent);border-radius:3px;background:var(--surface);overflow:hidden;transition:border-color .15s ease}
+.handbook-page details.handbook-source[open],.answer-page details.handbook-source[open]{border-color:#2b6754;border-left-color:var(--reader-heading)}
 .handbook-page details.handbook-source>summary,.answer-page details.handbook-source>summary{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-height:48px;padding:12px 46px 12px 14px;cursor:pointer;list-style:none;font-weight:650;line-height:1.5;color:var(--reader-heading);background:#f4f8f6;overflow-wrap:anywhere}
 .handbook-page details.handbook-source>summary::-webkit-details-marker,.answer-page details.handbook-source>summary::-webkit-details-marker{display:none}
 .handbook-page details.handbook-source>summary::marker,.answer-page details.handbook-source>summary::marker{content:""}
-.handbook-page details.handbook-source>summary::after,.answer-page details.handbook-source>summary::after{content:"＋";position:absolute;right:12px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:999px;background:#e1ede7;color:var(--reader-accent);font-size:.95rem;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+.handbook-page details.handbook-source>summary::after,.answer-page details.handbook-source>summary::after{content:"＋";position:absolute;right:12px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:3px;background:#e1ede7;color:var(--reader-accent);font-size:.95rem;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
 .handbook-page details.handbook-source[open]>summary,.answer-page details.handbook-source[open]>summary{background:#e8f1ec;border-bottom:1px solid var(--line)}
 .handbook-page details.handbook-source[open]>summary::after,.answer-page details.handbook-source[open]>summary::after{content:"−";background:var(--reader-heading);color:#fff}
-.handbook-page details.handbook-source>summary .handbook-source-label,.answer-page details.handbook-source>summary .handbook-source-label{margin:0;flex-shrink:0;display:inline-block;font-size:.82rem;font-weight:700;color:#2e4a3d;background:#e6f0ea;padding:2px 8px;border-radius:4px}
+.handbook-page details.handbook-source>summary .handbook-source-label,.answer-page details.handbook-source>summary .handbook-source-label{margin:0;flex-shrink:0;display:inline-block;font-size:.8rem;font-weight:700;color:#2e4a3d;background:#e6f0ea;border:1px solid #c3d1c9;padding:2px 7px;border-radius:2px}
 .handbook-page details.handbook-source>.handbook-source-content,.answer-page details.handbook-source>.handbook-source-content{padding:12px 14px 14px}
 .handbook-page details.handbook-source>p,.answer-page details.handbook-source>p{white-space:pre-wrap;margin:0;padding:12px 14px;line-height:var(--reader-line-height)}
 .handbook-page details.handbook-source>p+p,.answer-page details.handbook-source>p+p{padding-top:0}
@@ -290,6 +293,6 @@ html[data-font-size="large"]{--reader-font-scale:1.15}
 .answer-page table:not(.dayservice-fee-table) th,.answer-page table:not(.dayservice-fee-table) td,.handbook-page table:not(.dayservice-fee-table) th,.handbook-page table:not(.dayservice-fee-table) td{border:1px solid #c6d1cc;padding:8px 10px;text-align:left;vertical-align:top;min-width:6.5em}
 .answer-page table:not(.dayservice-fee-table) thead th,.handbook-page table:not(.dayservice-fee-table) thead th{background:#eaf2ed;color:var(--reader-heading);font-weight:700}
 .answer-page table:not(.dayservice-fee-table) tbody tr:nth-child(even) td{background:#f8fbf9}
-.dayservice-table-scroll,.dayservice-time-example-scroll{-webkit-overflow-scrolling:touch;border-radius:8px}
+.dayservice-table-scroll,.dayservice-time-example-scroll{-webkit-overflow-scrolling:touch;border-radius:3px}
 @media(max-width:600px){.handbook-page details.handbook-source>summary,.answer-page details.handbook-source>summary{padding:11px 42px 11px 12px;font-size:.95rem}.handbook-page details.handbook-source>summary::after,.answer-page details.handbook-source>summary::after{right:10px;width:24px;height:24px}.handbook-page details.handbook-source>.handbook-source-content,.handbook-page details.handbook-source>p,.answer-page details.handbook-source>p{padding:10px 12px}.answer-page table:not(.dayservice-fee-table),.handbook-page table:not(.dayservice-fee-table){font-size:.86rem}.answer-page table:not(.dayservice-fee-table) th,.answer-page table:not(.dayservice-fee-table) td,.handbook-page table:not(.dayservice-fee-table) th,.handbook-page table:not(.dayservice-fee-table) td{padding:7px 8px;min-width:6em}.dayservice-fee-table{min-width:30rem;font-size:.84rem}}
 @media print{html[data-font-size]{font-size:100%}.handbook-page details.handbook-source,.answer-page details.handbook-source{border-left-color:#333;box-shadow:none}.handbook-page details.handbook-source>summary::after,.answer-page details.handbook-source>summary::after{display:none}.answer-page table:not(.dayservice-fee-table),.handbook-page table:not(.dayservice-fee-table){display:table;overflow:visible}}
