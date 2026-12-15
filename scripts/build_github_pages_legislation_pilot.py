@@ -149,7 +149,7 @@ def build(out: Path, corpus: Path = ROOT / "data/legal-browser.generated.json") 
             '<meta name="robots" content="noindex,nofollow,noarchive">'
             '<title>' + page_title + ' — 静的移行検証</title>'
             '<link rel="stylesheet" href="../../databases/search/style.css">'
-            '</head><body><main><article class="handbook-page">'
+            '</head><body><a class="skip-link" href="#main-content">本文へスキップ</a><main><span id="main-content" tabindex="-1"></span><article class="handbook-page">'
             + nav_back +
             '<h1>' + label + '</h1><h2>' + title + '</h2>'
             '<p>' + doc_name + '</p><p>制度の改正・適用範囲・自治体ごとの扱いは、必ず原典と指定権者に確認してください。</p>'

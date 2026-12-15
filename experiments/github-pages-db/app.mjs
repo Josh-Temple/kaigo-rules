@@ -1,5 +1,10 @@
 import { runSearch, resultHref, GROUPS } from "./search.mjs";
-import { databaseSearchExcerpt } from "./rank-core.mjs";
+import {
+  databaseSearchExcerpt,
+  databaseHighlightTerms,
+  dedupeDatabaseSearchResults,
+  rankGuideEntries,
+} from "./rank-core.mjs";
 import { loadJson } from "./load-json.mjs";
 
 const labels = {
@@ -21,28 +26,6 @@ const historyChips = document.querySelector("#history-chips");
 const historyClear = document.querySelector("#history-clear");
 const HISTORY_KEY = "kaigo_rules_search_history_v1";
 const MAX_HISTORY = 5;
-const HIGHLIGHT_SYNONYMS = [
-  ["サ責", "サービス提供責任者"],
-  ["身体拘束", "身体的拘束", "身体拘束廃止"],
-  ["処遇改善", "処遇改善加算", "介護職員等処遇改善加算"],
-  ["bcp", "業務継続計画", "業務継続"],
-  ["デイサービス", "通所介護"],
-  ["デイケア", "通所リハビリテーション", "通所リハ"],
-  ["特養", "介護老人福祉施設", "特別養護老人ホーム"],
-  ["老健", "介護老人保健施設"],
-  ["ケアマネ", "介護支援専門員", "ケアマネジャー"],
-  ["グルホ", "認知症対応型共同生活介護", "グループホーム"],
-  ["小多機", "小規模多機能型居宅介護"],
-  ["看多機", "看護小規模多機能型居宅介護"],
-  ["運営指導", "実地指導"],
-  ["常勤換算", "常勤換算方法"],
-  ["看護師", "看護職員", "准看護師"],
-  ["相談員", "生活相談員"],
-  ["計画書", "計画"],
-  ["看取り", "ターミナルケア"],
-  ["虐待", "虐待防止", "高齢者虐待"],
-  ["訪問介護", "ホームヘルプ", "ヘルパー"],
-];
 const FALLBACK_GUIDES = [
   { title: "介護職員等処遇改善加算", href: "../../guide/shogu-kaizen/index.html" },
   { title: "BCP・虐待防止・身体拘束・感染症", href: "../../guide/safety-compliance/index.html" },
@@ -57,7 +40,7 @@ const localLegalDetails = document.querySelector('meta[name="kaigo-legal-local-d
 const localQaDetails = document.querySelector('meta[name="kaigo-qa-local-details"]')?.content === "true";
 const cache = new Map();
 let services = [];
-let guideIndex = { guides: [], handbooks: [] };
+let guideIndex = { guides: [], roles: [], handbooks: [] };
 let guideLoadPromise = null;
 let latestSearch = 0;
 
@@ -77,6 +60,7 @@ async function loadGuides() {
         if (data && typeof data === "object") {
           guideIndex = {
             guides: Array.isArray(data.guides) ? data.guides : [],
+            roles: Array.isArray(data.roles) ? data.roles : [],
             handbooks: Array.isArray(data.handbooks) ? data.handbooks : [],
           };
         }
@@ -105,85 +89,8 @@ function element(tag, text) {
   return node;
 }
 
-function normalizeQuery(value) {
-  return String(value || "").normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
-}
-
-function expandedQueryGroups(rawQuery) {
-  const baseTerms = normalizeQuery(rawQuery).split(" ").filter(Boolean);
-  return baseTerms.map((term) => {
-    const group = HIGHLIGHT_SYNONYMS.find((items) => items.some((x) => normalizeQuery(x) === term));
-    return group ? [...new Set(group.map(normalizeQuery))] : [term];
-  });
-}
-
-function highlightTerms(rawQuery) {
-  const expanded = new Set(expandedQueryGroups(rawQuery).flat());
-  return [...expanded].filter(Boolean).sort((a, b) => b.length - a.length);
-}
-
-function scoreGuideFields(fields, groups) {
-  if (!groups.length) return 0;
-  let total = 0;
-  for (const alts of groups) {
-    let best = 0;
-    for (const [text, weight] of fields) {
-      const hay = normalizeQuery(text);
-      if (!hay) continue;
-      for (const alt of alts) {
-        if (!alt || !hay.includes(alt)) continue;
-        best = Math.max(best, hay === alt ? weight * 3 : hay.startsWith(alt) ? weight * 2 : weight);
-      }
-    }
-    if (!best) return 0;
-    total += best;
-  }
-  return total;
-}
-
 function searchGuides(rawQuery, selectedServiceId) {
-  const groups = expandedQueryGroups(rawQuery);
-  if (!groups.length) return [];
-  const scored = [];
-  for (const g of guideIndex.guides) {
-    const score = scoreGuideFields([
-      [g.title, 10],
-      [g.summary, 6],
-      [g.keywords, 5],
-      [g.tag, 4],
-    ], groups);
-    if (score > 0) {
-      scored.push({
-        score: score + 3,
-        badge: g.tag || "横断ガイド",
-        title: g.title,
-        summary: g.summary || "",
-        href: g.href,
-      });
-    }
-  }
-  for (const hb of guideIndex.handbooks) {
-    if (selectedServiceId && hb.sid !== selectedServiceId) continue;
-    for (const [slug, chTitle] of hb.chapters || []) {
-      const combined = hb.label + " " + chTitle;
-      const score = scoreGuideFields([
-        [combined, 8],
-        [hb.label, 6],
-        [chTitle, 7],
-      ], groups);
-      if (score > 0) {
-        scored.push({
-          score: score + (selectedServiceId && hb.sid === selectedServiceId ? 6 : 0),
-          badge: "サービス別手引",
-          title: hb.label + "｜" + chTitle,
-          summary: hb.label + "の整理ページ（当サイトの解説・確認ポイント）",
-          href: "../../handbook/" + hb.sid + "/" + slug + ".html",
-        });
-      }
-    }
-  }
-  scored.sort((a, b) => b.score - a.score);
-  return scored.slice(0, 5);
+  return rankGuideEntries(guideIndex, rawQuery, selectedServiceId || "");
 }
 
 function renderGuideSection(matches) {
@@ -223,7 +130,7 @@ function renderGuideSection(matches) {
 function renderHighlightedParagraph(text, rawQuery) {
   const p = document.createElement("p");
   const str = String(text || "");
-  const terms = highlightTerms(rawQuery);
+  const terms = databaseHighlightTerms(rawQuery);
   if (!str || !terms.length) {
     p.textContent = str;
     return p;
@@ -476,6 +383,9 @@ async function display() {
   if (searchNumber !== latestSearch) return;
   const start = performance.now();
   const found = runSearch(data, q, selectedCategory);
+  if (Array.isArray(found.qa) && found.qa.length > 1) {
+    found.qa = dedupeDatabaseSearchResults(found.qa);
+  }
   const guideMatches = searchGuides(q, service.value);
   const duration = performance.now() - start;
   results.replaceChildren();

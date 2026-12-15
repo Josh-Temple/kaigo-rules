@@ -1,0 +1,427 @@
+{
+  "version": "1.0.0",
+  "created_at": "2026-12-15",
+  "description": "60-query search precision evaluation dataset for kaigo-rules (18 mandatory + 42 additional queries across natural language, aliases, compounds, variants/typos, and out-of-scope 0-result checks).",
+  "queries": [
+    {
+      "id": "m01",
+      "category": "mandatory",
+      "query": "サ責",
+      "description": "Service provision responsible person (サービス提供責任者) abbreviation",
+      "relevant_patterns": ["サービス提供責任者", "service-provision-responsible", "homevisit/staffing"]
+    },
+    {
+      "id": "m02",
+      "category": "mandatory",
+      "query": "デイサービス 看護師",
+      "description": "Day service nurse staffing",
+      "relevant_patterns": ["通所介護.*看護", "看護.*通所介護", "dayservice/staffing", "dayservice.*看護", "看護職員"]
+    },
+    {
+      "id": "m03",
+      "category": "mandatory",
+      "query": "デイ 看護師 兼務",
+      "description": "Day service nurse concurrent role (short alias デイ)",
+      "relevant_patterns": ["通所介護.*看護", "看護.*兼務", "dayservice/staffing", "看護職員.*機能訓練"]
+    },
+    {
+      "id": "m04",
+      "category": "mandatory",
+      "query": "生活相談員 資格",
+      "description": "Life counselor qualification requirements",
+      "relevant_patterns": ["生活相談員.*資格", "資格.*生活相談員", "生活相談員", "life-counselor", "dayservice/staffing"]
+    },
+    {
+      "id": "m05",
+      "category": "mandatory",
+      "query": "常勤換算",
+      "description": "Full-time equivalent (FTE) calculation method",
+      "relevant_patterns": ["常勤換算", "compare/index.html", "/staffing"]
+    },
+    {
+      "id": "m06",
+      "category": "mandatory",
+      "query": "管理者 兼務",
+      "description": "Manager concurrent duties rules",
+      "relevant_patterns": ["管理者.*兼務", "兼務.*管理者", "管理者の責務", "compare/index.html", "/staffing"]
+    },
+    {
+      "id": "m07",
+      "category": "mandatory",
+      "query": "人員不足",
+      "description": "Staffing shortage (colloquial for 人員基準欠如)",
+      "relevant_patterns": ["人員基準欠如", "人員欠如", "定員超過", "/deductions", "減算"]
+    },
+    {
+      "id": "m08",
+      "category": "mandatory",
+      "query": "人員欠如減算",
+      "description": "Staffing shortage deduction",
+      "relevant_patterns": ["人員基準欠如", "人員欠如", "/deductions", "減算"]
+    },
+    {
+      "id": "m09",
+      "category": "mandatory",
+      "query": "身体拘束",
+      "description": "Physical restraint prohibition & compliance",
+      "relevant_patterns": ["身体拘束", "身体的拘束", "safety-compliance", "/safeguarding"]
+    },
+    {
+      "id": "m10",
+      "category": "mandatory",
+      "query": "身体拘束が認められる場合",
+      "description": "Natural Japanese question on exceptions where physical restraint is permitted",
+      "relevant_patterns": ["身体拘束", "身体的拘束", "緊急やむを得ない", "safety-compliance", "/safeguarding"]
+    },
+    {
+      "id": "m11",
+      "category": "mandatory",
+      "query": "虐待防止 研修",
+      "description": "Abuse prevention training requirements",
+      "relevant_patterns": ["虐待.*研修", "研修.*虐待", "高齢者虐待", "safety-compliance", "incident-and-infection"]
+    },
+    {
+      "id": "m12",
+      "category": "mandatory",
+      "query": "BCP 訓練",
+      "description": "Business continuity plan drills/training",
+      "relevant_patterns": ["業務継続計画", "bcp", "safety-compliance", "business-continuity"]
+    },
+    {
+      "id": "m13",
+      "category": "mandatory",
+      "query": "事故報告",
+      "description": "Accident reporting procedure",
+      "relevant_patterns": ["事故発生時の対応", "事故.*報告", "事故", "incident-and-infection", "safety-compliance"]
+    },
+    {
+      "id": "m14",
+      "category": "mandatory",
+      "query": "記録 保存期間",
+      "description": "Record retention period (2 years / 5 years)",
+      "relevant_patterns": ["記録の整備", "保存", "2年", "２年", "二年間", "/records"]
+    },
+    {
+      "id": "m15",
+      "category": "mandatory",
+      "query": "処遇改善加算",
+      "description": "Care worker treatment improvement addition",
+      "relevant_patterns": ["処遇改善", "shogu-kaizen", "/additions"]
+    },
+    {
+      "id": "m16",
+      "category": "mandatory",
+      "query": "特養 人員基準",
+      "description": "Special nursing home (特養) staffing standards",
+      "relevant_patterns": ["介護老人福祉施設", "特別養護老人ホーム", "elderly-welfare-facility/staffing", "特養"]
+    },
+    {
+      "id": "m17",
+      "category": "mandatory",
+      "query": "訪問介護 特定事業所加算",
+      "description": "Home-visit care specified office addition",
+      "relevant_patterns": ["訪問介護.*特定事業所加算", "特定事業所加算.*訪問介護", "homevisit/additions", "特定事業所加算"]
+    },
+    {
+      "id": "m18",
+      "category": "mandatory",
+      "query": "運営指導",
+      "description": "Operational guidance / on-site inspection (formerly 実地指導)",
+      "relevant_patterns": ["運営指導", "実地指導", "指導", "records", "notifications"]
+    },
+    {
+      "id": "n01",
+      "category": "natural",
+      "query": "身体拘束の3要件",
+      "description": "Three criteria for physical restraint exception",
+      "relevant_patterns": ["身体拘束", "身体的拘束", "緊急やむを得ない", "safety-compliance"]
+    },
+    {
+      "id": "n02",
+      "category": "natural",
+      "query": "虐待防止委員会の開催頻度",
+      "description": "Frequency of abuse prevention committee meetings",
+      "relevant_patterns": ["虐待", "safety-compliance", "incident-and-infection"]
+    },
+    {
+      "id": "n03",
+      "category": "natural",
+      "query": "感染症の訓練は年何回",
+      "description": "Frequency of infection control drills",
+      "relevant_patterns": ["感染症", "safety-compliance", "incident-and-infection", "business-continuity"]
+    },
+    {
+      "id": "n04",
+      "category": "natural",
+      "query": "記録は何年保存",
+      "description": "How many years to retain care records",
+      "relevant_patterns": ["記録の整備", "記録", "/records", "保存"]
+    },
+    {
+      "id": "n05",
+      "category": "natural",
+      "query": "BCP策定しないと減算",
+      "description": "Deduction for not formulating BCP",
+      "relevant_patterns": ["業務継続計画", "bcp", "safety-compliance", "business-continuity", "/deductions"]
+    },
+    {
+      "id": "n06",
+      "category": "natural",
+      "query": "重要事項説明書の同意",
+      "description": "Consent for important matters explanation document",
+      "relevant_patterns": ["重要事項", "内容及び手続の説明及び同意", "/operations", "/safeguarding"]
+    },
+    {
+      "id": "n07",
+      "category": "natural",
+      "query": "生活相談員の兼務はできるか",
+      "description": "Whether life counselor can hold concurrent roles",
+      "relevant_patterns": ["生活相談員", "dayservice/staffing", "兼務"]
+    },
+    {
+      "id": "n08",
+      "category": "natural",
+      "query": "認知症介護基礎研修の対象者",
+      "description": "Target staff for dementia care basic training",
+      "relevant_patterns": ["認知症介護基礎研修", "dementia-oral-nutrition", "認知症"]
+    },
+    {
+      "id": "n09",
+      "category": "natural",
+      "query": "看取り介護加算の要件",
+      "description": "Requirements for end-of-life care addition",
+      "relevant_patterns": ["看取り", "end-of-life-medical", "ターミナルケア"]
+    },
+    {
+      "id": "n10",
+      "category": "natural",
+      "query": "協力医療機関の義務化",
+      "description": "Mandatory cooperating medical institution (FY2024 revision)",
+      "relevant_patterns": ["協力医療機関", "end-of-life-medical", "医療連携"]
+    },
+    {
+      "id": "n11",
+      "category": "natural",
+      "query": "LIFEの提出頻度",
+      "description": "LIFE data submission frequency",
+      "relevant_patterns": ["life", "科学的介護", "life-productivity"]
+    },
+    {
+      "id": "n12",
+      "category": "natural",
+      "query": "サービス提供責任者の配置人数",
+      "description": "Required headcount of service provision responsible persons",
+      "relevant_patterns": ["サービス提供責任者", "homevisit/staffing", "40"]
+    },
+    {
+      "id": "a01",
+      "category": "alias",
+      "query": "デイケア 人員基準",
+      "description": "Day rehab staffing standards via alias デイケア",
+      "relevant_patterns": ["通所リハビリテーション", "dayrehab/staffing", "デイケア"]
+    },
+    {
+      "id": "a02",
+      "category": "alias",
+      "query": "老健 管理者",
+      "description": "Geriatric health facility manager via alias 老健",
+      "relevant_patterns": ["介護老人保健施設", "elderly-health-facility/staffing", "老健"]
+    },
+    {
+      "id": "a03",
+      "category": "alias",
+      "query": "グルホ 認知症",
+      "description": "Dementia group home via alias グルホ",
+      "relevant_patterns": ["認知症対応型共同生活介護", "dementia-group-home", "グループホーム"]
+    },
+    {
+      "id": "a04",
+      "category": "alias",
+      "query": "小多機 人員基準",
+      "description": "Small-scale multifunctional care staffing via alias 小多機",
+      "relevant_patterns": ["小規模多機能型居宅介護", "small-scale-multifunctional/staffing", "小多機"]
+    },
+    {
+      "id": "a05",
+      "category": "alias",
+      "query": "看多機 看護職員",
+      "description": "Nursing small-scale multifunctional care nurses via alias 看多機",
+      "relevant_patterns": ["看護小規模多機能型居宅介護", "nursing-small-scale-multifunctional", "看多機"]
+    },
+    {
+      "id": "a06",
+      "category": "alias",
+      "query": "ケアマネ 特定事業所加算",
+      "description": "Care manager specified office addition via alias ケアマネ",
+      "relevant_patterns": ["居宅介護支援", "介護支援専門員", "care-management", "特定事業所加算"]
+    },
+    {
+      "id": "a07",
+      "category": "alias",
+      "query": "ヘルパー 資格",
+      "description": "Home-care worker qualification via alias ヘルパー",
+      "relevant_patterns": ["訪問介護員", "訪問介護", "homevisit/staffing", "ヘルパー"]
+    },
+    {
+      "id": "a08",
+      "category": "alias",
+      "query": "実地指導 記録",
+      "description": "Legacy term 実地指導 for operational guidance records",
+      "relevant_patterns": ["運営指導", "実地指導", "記録", "/records"]
+    },
+    {
+      "id": "a09",
+      "category": "alias",
+      "query": "ハンコ 署名",
+      "description": "Colloquial term ハンコ for seal/signature abolition",
+      "relevant_patterns": ["押印", "署名", "電磁的", "ハンコ", "印鑑"]
+    },
+    {
+      "id": "a10",
+      "category": "alias",
+      "query": "ターミナルケア",
+      "description": "Terminal care alias for 看取り",
+      "relevant_patterns": ["看取り", "ターミナルケア", "end-of-life-medical"]
+    },
+    {
+      "id": "c01",
+      "category": "compound",
+      "query": "通所介護人員基準",
+      "description": "Unspaced compound: day service staffing standards",
+      "relevant_patterns": ["通所介護", "dayservice/staffing", "人員基準"]
+    },
+    {
+      "id": "c02",
+      "category": "compound",
+      "query": "訪問介護管理者兼務",
+      "description": "Unspaced compound: home visit manager concurrent duties",
+      "relevant_patterns": ["訪問介護", "homevisit/staffing", "管理者"]
+    },
+    {
+      "id": "c03",
+      "category": "compound",
+      "query": "処遇改善加算要件",
+      "description": "Unspaced compound: treatment improvement addition requirements",
+      "relevant_patterns": ["処遇改善", "shogu-kaizen"]
+    },
+    {
+      "id": "c04",
+      "category": "compound",
+      "query": "身体拘束廃止未実施減算",
+      "description": "Exact compound: physical restraint unimplemented deduction",
+      "relevant_patterns": ["身体拘束", "身体的拘束", "safety-compliance", "/deductions"]
+    },
+    {
+      "id": "c05",
+      "category": "compound",
+      "query": "高齢者虐待防止措置未実施減算",
+      "description": "Exact compound: elder abuse prevention unimplemented deduction",
+      "relevant_patterns": ["虐待", "safety-compliance", "/deductions"]
+    },
+    {
+      "id": "c06",
+      "category": "compound",
+      "query": "業務継続計画未策定減算",
+      "description": "Exact compound: BCP unformulated deduction",
+      "relevant_patterns": ["業務継続計画", "bcp", "safety-compliance", "/deductions"]
+    },
+    {
+      "id": "c07",
+      "category": "compound",
+      "query": "機能訓練指導員 兼務",
+      "description": "Functional training instructor concurrent duties",
+      "relevant_patterns": ["機能訓練指導員", "dayservice/staffing", "兼務"]
+    },
+    {
+      "id": "c08",
+      "category": "compound",
+      "query": "通所介護 看護職員 連携",
+      "description": "Day service nursing staff collaboration (hospital/clinic)",
+      "relevant_patterns": ["看護職員", "通所介護", "dayservice/staffing", "連携"]
+    },
+    {
+      "id": "v01",
+      "category": "variant_typo",
+      "query": "ＢＣＰ　訓練",
+      "description": "Full-width ASCII and full-width space variant",
+      "relevant_patterns": ["業務継続計画", "bcp", "safety-compliance", "business-continuity"]
+    },
+    {
+      "id": "v02",
+      "category": "variant_typo",
+      "query": "処遇改善加算Ⅰ",
+      "description": "Roman numeral variant (Ⅰ vs I vs 1)",
+      "relevant_patterns": ["処遇改善", "shogu-kaizen"]
+    },
+    {
+      "id": "v03",
+      "category": "variant_typo",
+      "query": "身体的拘束",
+      "description": "Legal orthographic variant 身体的拘束 vs 身体拘束",
+      "relevant_patterns": ["身体拘束", "身体的拘束", "safety-compliance"]
+    },
+    {
+      "id": "v04",
+      "category": "variant_typo",
+      "query": "ケアマネージャー",
+      "description": "Long-vowel orthographic variant ケアマネージャー vs ケアマネジャー",
+      "relevant_patterns": ["介護支援専門員", "ケアマネ", "care-management"]
+    },
+    {
+      "id": "v05",
+      "category": "variant_typo",
+      "query": "サービ提供責任者",
+      "description": "Minor 1-char typo (missing ス in サービス提供責任者)",
+      "relevant_patterns": ["サービス提供責任者", "homevisit/staffing"]
+    },
+    {
+      "id": "v06",
+      "category": "variant_typo",
+      "query": "身体拘側",
+      "description": "Minor 1-char kanji typo (束 -> 側 in 身体拘束)",
+      "relevant_patterns": ["身体拘束", "身体的拘束", "safety-compliance"]
+    },
+    {
+      "id": "z01",
+      "category": "out_of_scope",
+      "query": "確定申告 医療費控除",
+      "description": "Out-of-scope tax filing query (expect 0 results)",
+      "expected_zero": true
+    },
+    {
+      "id": "z02",
+      "category": "out_of_scope",
+      "query": "自動車免許 更新",
+      "description": "Out-of-scope driver license query (expect 0 results)",
+      "expected_zero": true
+    },
+    {
+      "id": "z03",
+      "category": "out_of_scope",
+      "query": "新幹線 予約",
+      "description": "Out-of-scope train reservation query (expect 0 results)",
+      "expected_zero": true
+    },
+    {
+      "id": "z04",
+      "category": "out_of_scope",
+      "query": "Python プログラミング",
+      "description": "Out-of-scope programming query (expect 0 results)",
+      "expected_zero": true
+    },
+    {
+      "id": "z05",
+      "category": "out_of_scope",
+      "query": "天気予報 東京",
+      "description": "Out-of-scope weather query (expect 0 results)",
+      "expected_zero": true
+    },
+    {
+      "id": "z06",
+      "category": "out_of_scope",
+      "query": "料理 レシピ カレー",
+      "description": "Out-of-scope cooking recipe query (expect 0 results)",
+      "expected_zero": true
+    }
+  ]
+}

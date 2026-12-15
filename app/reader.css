@@ -20,7 +20,7 @@
 .reader-source-types dt{font-weight:700}.reader-source-types dd{margin:6px 0 0}
 .handbook-page .handbook-role{border-top:2px solid #c7d3ca;padding-top:18px}
 .handbook-role h4{font-size:1.4rem}.handbook-role-requirement p{line-height:1.95}
-.handbook-topic-navigation a:focus-visible,.service-group-navigation a:focus-visible,.staffing-reading-guide summary:focus-visible,.handbook-evidence-details summary:focus-visible{outline:3px solid #244f9b;outline-offset:3px}
+.handbook-topic-navigation a:focus-visible,.service-group-navigation a:focus-visible,.staffing-reading-guide summary:focus-visible,.handbook-evidence-details summary:focus-visible{outline:3px solid #b45309;outline-offset:2px}
 
 /* Dayservice: distinct heading levels, short reading blocks and optional sources. */
 .handbook-dayservice{line-height:1.9}
@@ -41,7 +41,7 @@
 .handbook-dayservice .handbook-calculation-example p:last-child{margin-bottom:0}
 .handbook-dayservice .handbook-supplement,.handbook-dayservice .handbook-source-list{border-block:1px solid var(--line);margin:24px 0;padding:0 16px}
 .handbook-dayservice .handbook-supplement>summary,.handbook-dayservice .handbook-source-list>summary,.handbook-collection-details>summary{cursor:pointer;min-height:48px;padding:12px 0;line-height:1.7;color:var(--link)}
-.handbook-dayservice .handbook-supplement>summary:focus-visible,.handbook-dayservice .handbook-source-list>summary:focus-visible,.handbook-collection-details>summary:focus-visible{outline:3px solid #244f9b;outline-offset:3px}
+.handbook-dayservice .handbook-supplement>summary:focus-visible,.handbook-dayservice .handbook-source-list>summary:focus-visible,.handbook-collection-details>summary:focus-visible{outline:3px solid #b45309;outline-offset:2px}
 .handbook-collection-details{margin:14px 0;font-size:.9rem;color:var(--muted)}
 .handbook-checklist-instructions{font-size:.9rem;line-height:1.85;border-left:3px solid var(--line);padding-left:16px;margin:0 0 32px}
 .handbook-dayservice .handbook-role-evidence{margin-top:12px}
@@ -60,7 +60,7 @@
 .dayservice-source-navigation{display:block;max-width:none;text-align:left;margin:-10px 0 24px}
 .dayservice-source-navigation ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
 .dayservice-source-navigation a{display:inline-flex;align-items:center;min-height:44px;padding-block:4px;line-height:1.6}
-.dayservice-source-navigation a:focus-visible{outline:3px solid #244f9b;outline-offset:3px}
+.dayservice-source-navigation a:focus-visible{outline:3px solid #b45309;outline-offset:2px}
 .dayservice-excerpt{margin:0 0 26px}
 .dayservice-excerpt-label{display:grid;gap:3px;margin:0 0 12px}
 .dayservice-excerpt-label span{font-size:.88rem;color:var(--muted)}
@@ -74,7 +74,7 @@
 .dayservice-original-details>summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--link)}
 .dayservice-original-details[open]>blockquote{margin-top:16px}
 .dayservice-table-scroll{max-width:100%;overflow-x:auto;margin:12px 0 20px;border:1px solid var(--line)}
-.dayservice-table-scroll:focus-visible,.dayservice-original-details>summary:focus-visible{outline:3px solid #244f9b;outline-offset:3px}
+.dayservice-table-scroll:focus-visible,.dayservice-original-details>summary:focus-visible{outline:3px solid #b45309;outline-offset:2px}
 .dayservice-fee-table{border-collapse:collapse;min-width:38rem;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
 .dayservice-fee-table caption{font-weight:700;text-align:left;padding:12px;background:#edf2ee}
 .dayservice-fee-table caption span{display:block;position:sticky;left:12px;width:max-content;max-width:calc(100vw - 80px)}
@@ -124,7 +124,7 @@
 .dayservice-timing-example{margin:24px 0}
 .dayservice-timing-example figcaption{font-weight:700;margin-bottom:8px}
 .dayservice-time-example-scroll{overflow-x:auto}
-.dayservice-time-example-scroll:focus-visible{outline:3px solid #244f9b;outline-offset:3px}
+.dayservice-time-example-scroll:focus-visible{outline:3px solid #b45309;outline-offset:2px}
 .dayservice-timing-example table{border-collapse:collapse;width:100%;min-width:31rem;font-size:.87rem}
 .dayservice-timing-example th,.dayservice-timing-example td{padding:9px;border:1px solid #b9c9bf;text-align:center}
 .dayservice-timing-example th:first-child{position:sticky;left:0;background:var(--bg)}
@@ -160,7 +160,7 @@
 .dayservice-checks>summary{min-height:48px;padding:14px 0;cursor:pointer;color:var(--link)}
 .handbook-print-action{margin:24px 0}
 .handbook-print-action button{min-height:44px;border:1px solid #9baca2;background:var(--surface);color:var(--link);padding:10px 16px;border-radius:4px;cursor:pointer;font:inherit}
-.dayservice-topic-navigation a:focus-visible,.dayservice-checks>summary:focus-visible,.handbook-print-action button:focus-visible{outline:3px solid #244f9b;outline-offset:3px}
+.dayservice-topic-navigation a:focus-visible,.dayservice-checks>summary:focus-visible,.handbook-print-action button:focus-visible{outline:3px solid #b45309;outline-offset:2px}
 @media(max-width:760px){.reader-featured-services{grid-template-columns:1fr;gap:8px}.staffing-reading-guide{padding:12px 14px}.handbook-topic-navigation,.service-group-navigation{gap:6px}.handbook-topic-navigation a,.service-group-navigation a{font-size:.9rem;padding:8px 11px}.handbook-role h4{font-size:1.25rem}}
 @media(max-width:760px){
   .dayservice-topic-navigation{padding:12px 14px}
@@ -245,7 +245,7 @@
 .chapter-qa-label{display:inline-block;font-size:.78rem;color:#234c41;margin-right:6px}
 .chapter-qa-answer-details{border-top:1px solid #d5dfd8;margin-top:8px;padding-top:4px}
 .chapter-qa-answer-details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:650;color:var(--link);font-size:.9rem}
-.chapter-qa-answer-details>summary:focus-visible{outline:3px solid #244f9b;outline-offset:3px}
+.chapter-qa-answer-details>summary:focus-visible{outline:3px solid #b45309;outline-offset:2px}
 .chapter-qa-answer{padding:8px 0 2px;font-size:.94rem;line-height:1.85;white-space:pre-line}
 .chapter-qa-answer p{margin:0 0 8px}
 .chapter-qa-citation{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:.84rem;color:var(--muted);margin-top:10px}
@@ -265,7 +265,7 @@
 .additions-toc ul a{display:inline-flex;align-items:center;min-height:44px;padding-block:4px;line-height:1.55;max-width:100%;overflow-wrap:anywhere}
 .additions-toc-jumps{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;padding-top:12px;border-top:1px solid #d5dfd8}
 .additions-toc-jumps a{display:inline-flex;align-items:center;min-height:44px;padding-block:4px;font-size:.92rem;font-weight:600;overflow-wrap:anywhere}
-.additions-toc a:focus-visible{outline:3px solid #244f9b;outline-offset:3px}
+.additions-toc a:focus-visible{outline:3px solid #b45309;outline-offset:2px}
 .dayservice-excerpt,.handbook-source{scroll-margin-top:24px}
 @media(max-width:760px){.additions-toc{padding:12px 14px}.additions-toc ul{grid-template-columns:1fr;gap:2px}}
 @media print{.additions-toc{display:none}}
@@ -296,3 +296,6 @@ html[data-font-size="large"]{--reader-font-scale:1.15}
 .dayservice-table-scroll,.dayservice-time-example-scroll{-webkit-overflow-scrolling:touch;border-radius:3px}
 @media(max-width:600px){.handbook-page details.handbook-source>summary,.answer-page details.handbook-source>summary{padding:11px 42px 11px 12px;font-size:.95rem}.handbook-page details.handbook-source>summary::after,.answer-page details.handbook-source>summary::after{right:10px;width:24px;height:24px}.handbook-page details.handbook-source>.handbook-source-content,.handbook-page details.handbook-source>p,.answer-page details.handbook-source>p{padding:10px 12px}.answer-page table:not(.dayservice-fee-table),.handbook-page table:not(.dayservice-fee-table){font-size:.86rem}.answer-page table:not(.dayservice-fee-table) th,.answer-page table:not(.dayservice-fee-table) td,.handbook-page table:not(.dayservice-fee-table) th,.handbook-page table:not(.dayservice-fee-table) td{padding:7px 8px;min-width:6em}.dayservice-fee-table{min-width:30rem;font-size:.84rem}}
 @media print{html[data-font-size]{font-size:100%}.handbook-page details.handbook-source,.answer-page details.handbook-source{border-left-color:#333;box-shadow:none}.handbook-page details.handbook-source>summary::after,.answer-page details.handbook-source>summary::after{display:none}.answer-page table:not(.dayservice-fee-table),.handbook-page table:not(.dayservice-fee-table){display:table;overflow:visible}}
+
+/* WCAG 2.2 AA touch target floor on mobile without overflow */
+@media(max-width:768px){.handbook-breadcrumb a,.dayservice-staffing-overview a,.dayservice-official-qa-links a,.chapter-qa-citation a,table a{display:inline-flex;align-items:center;min-height:24px;padding-block:3px;max-width:100%}}
