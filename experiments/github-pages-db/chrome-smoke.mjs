@@ -151,7 +151,7 @@ export async function chromeSmoke(dir, requestedWidth, options = {}) {
       keyboardSteps += 1;
     }
     assert.equal(focused, "query", "Keyboard focus did not reach the search input within 12 Tab presses");
-    const point = await value(client, "(() => { window.__smokeSubmits=0; document.querySelector('#search').addEventListener('submit',()=>window.__smokeSubmits++); const r=document.querySelector('button').getBoundingClientRect(); return {x:r.left+r.width/2,y:r.top+r.height/2}; })()");
+    const point = await value(client, "(() => { window.__smokeSubmits=0; document.querySelector('#search').addEventListener('submit',()=>window.__smokeSubmits++); const r=document.querySelector('#search button[type=\"submit\"]').getBoundingClientRect(); return {x:r.left+r.width/2,y:r.top+r.height/2}; })()");
     await client.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] });
     await client.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
     await pause(300);

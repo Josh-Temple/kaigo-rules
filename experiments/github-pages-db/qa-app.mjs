@@ -1,4 +1,4 @@
-import { searchQaEntries, normalizeQa, expandQaTerm } from "./qa-core.mjs";
+import { searchQaEntries, qaQueryTerms } from "./qa-core.mjs";
 import { qaFromSearchRow } from "./qa-projection.mjs";
 import { loadJson } from "./load-json.mjs";
 
@@ -28,14 +28,8 @@ function element(tag, text) {
 }
 
 function qaHighlightTerms(rawQuery) {
-  const terms = normalizeQa(rawQuery).split(" ").filter(Boolean);
-  const expanded = new Set();
-  for (const term of terms) {
-    for (const alt of expandQaTerm(term)) {
-      if (alt) expanded.add(alt);
-    }
-  }
-  return [...expanded].sort((a, b) => b.length - a.length);
+  const expanded = new Set(qaQueryTerms(rawQuery).flat());
+  return [...expanded].filter(Boolean).sort((a, b) => b.length - a.length);
 }
 
 function applyHighlight(node, text, rawQuery) {

@@ -98,10 +98,10 @@ mark.search-hit { background: #fff0a6; color: inherit; padding: 0 2px; border-ra
   .site-header-inner { padding: 6px 10px; gap: 4px 8px; }
   .site-brand { font-size: 16px; padding: 2px 0; }
   .site-nav { width: 100%; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 4px 8px; padding-bottom: 2px; }
-  .site-nav a { min-height: 32px; padding: 4px 6px; font-size: .84rem; white-space: nowrap; }
+  .site-nav a { min-height: 36px; padding: 4px 6px; font-size: .84rem; white-space: nowrap; }
   .site-nav a.site-nav-search { padding: 4px 8px; }
   .font-size-toggle-label { display: none; }
-  .font-size-btn { min-height: 28px; min-width: 32px; padding: 2px 7px; font-size: 12px; }
+  .font-size-btn { min-height: 36px; min-width: 36px; padding: 4px 8px; font-size: 12px; }
 }
 @media print {
   html[data-font-size] { font-size: 100%; }

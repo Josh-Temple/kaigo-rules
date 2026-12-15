@@ -63,6 +63,30 @@ SERVICE_ALIASES: dict[str, str] = {
     "preventive-support": "予防ケアマネ 地域包括支援センター 包括 介護予防支援",
 }
 
+MY_SERVICES_ARIA_SYNC_SCRIPT = (
+    '<script>(function(){'
+    'var K="kaigo-pinned-services-v1";'
+    'function readPinned(){try{var v=JSON.parse(localStorage.getItem(K)||"[]");'
+    'return Array.isArray(v)?v.filter(function(x){return typeof x==="string";}):[];}catch(e){return [];}}'
+    'function syncAria(){'
+    'var pinned=readPinned();'
+    'document.querySelectorAll(".service-pin-btn").forEach(function(btn){'
+    'var sid=btn.dataset.serviceId||"";'
+    'var on=pinned.indexOf(sid)>=0;'
+    'btn.setAttribute("aria-pressed",on?"true":"false");'
+    'btn.classList.toggle("is-pinned",on);'
+    'btn.textContent=on?"★":"☆";'
+    '});}'
+    'document.addEventListener("DOMContentLoaded",function(){'
+    'setTimeout(syncAria,0);'
+    'document.addEventListener("click",function(ev){'
+    'if(ev.target&&ev.target.closest&&ev.target.closest(".service-pin-btn,.my-service-unpin")){'
+    'setTimeout(syncAria,0);}});'
+    'window.addEventListener("storage",function(ev){if(!ev||ev.key===K)syncAria();});'
+    '});'
+    '})();</script>'
+)
+
 
 def build(root: Path = ROOT) -> dict:
     root = root.resolve()
@@ -218,7 +242,7 @@ def build(root: Path = ROOT) -> dict:
             '<noscript><p class="meta">※サービス名の絞り込みはJavaScript有効時に利用できます。</p></noscript></div>'
             '<p>名前が分からない場合は、種類から探せます。</p>'
             '<nav class="service-groups" aria-label="サービスの種類"><ul>' + group_nav + '</ul></nav>'
-            + ''.join(sections) + '<!-- search-links --></article>'
+            + ''.join(sections) + '<!-- search-links -->' + MY_SERVICES_ARIA_SYNC_SCRIPT + '</article>'
         )
         (out / "index.html").write_text(
             pilot.html_page(
