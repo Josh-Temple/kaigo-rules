@@ -39,6 +39,61 @@ function populateOptions(rows) {
   });
 }
 
+const REVISION_RELATION_LABELS = {
+  deleted: "削除済み（旧版）",
+  superseded: "改定前（旧版）",
+  amended: "一部改正前",
+  older_revision: "別発出資料・旧版",
+  different_answer: "別回答",
+};
+
+function appendGroupDetails(article, item) {
+  const groupedItems = Array.isArray(item.groupedItems) ? item.groupedItems : [];
+  if (groupedItems.length) {
+    const details = document.createElement("details");
+    details.className = "qa-group-details qa-group-services";
+    details.append(el("summary", "他対象サービス（" + groupedItems.length + "件）"));
+    const list = document.createElement("ul");
+    for (const g of groupedItems) {
+      const li = document.createElement("li");
+      const label = g.serviceLabel || g.scope || g.serviceCode || "対象サービス";
+      const link = el("a", label);
+      link.href = "https://kaigo-rules.vercel.app/qa/" + encodeURIComponent(g.id) + "?reader=1";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      li.append(link);
+      const meta = [g.issuedSource, g.number].filter(Boolean).join(" / ");
+      if (meta) li.append(el("span", "（" + meta + "）", "meta"));
+      list.append(li);
+    }
+    details.append(list);
+    article.append(details);
+  }
+
+  const revisions = Array.isArray(item.relatedRevisions) ? item.relatedRevisions : [];
+  if (revisions.length) {
+    const details = document.createElement("details");
+    details.className = "qa-group-details qa-group-revisions";
+    details.append(el("summary", "過去の改定・別回答・別発出資料（" + revisions.length + "件）"));
+    const list = document.createElement("ul");
+    for (const rev of revisions) {
+      const li = document.createElement("li");
+      li.append(el("span", "[" + (REVISION_RELATION_LABELS[rev.relation] || "関連版") + "] ", "meta"));
+      const link = el("a", rev.title || item.question || rev.id);
+      link.href = "https://kaigo-rules.vercel.app/qa/" + encodeURIComponent(rev.id) + "?reader=1";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      li.append(link);
+      const meta = [rev.issuedSource, rev.number, rev.serviceLabel].filter(Boolean).join(" / ");
+      if (meta) li.append(el("p", meta, "meta"));
+      if (rev.answer) li.append(el("p", rev.answer));
+      list.append(li);
+    }
+    details.append(list);
+    article.append(details);
+  }
+}
+
 function render() {
   const matches = searchQaEntries(entries, current);
   status.textContent = matches.total.toLocaleString("ja-JP") + "件見つかりました。";
@@ -65,6 +120,7 @@ function render() {
     article.append(heading);
     article.append(el("p", item.answer));
     article.append(el("p", [item.issued_source, item.number].filter(Boolean).join(" / "), "meta"));
+    appendGroupDetails(article, item);
     article.append(el("p", "収載済み・現行性未確認", "meta"));
     fragment.append(article);
   }

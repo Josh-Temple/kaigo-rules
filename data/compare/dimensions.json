@@ -1,0 +1,137 @@
+{
+  "format_version": 1,
+  "schema": "kaigo-rules.compare.dimensions.v1",
+  "default_pair": {
+    "service_a": "dayservice",
+    "service_b": "community-dayservice"
+  },
+  "dimensions": [
+    {
+      "key": "manager",
+      "label": "管理者",
+      "category": "staffing",
+      "default_layer": "governing_standards_ordinance",
+      "order": 1
+    },
+    {
+      "key": "roles",
+      "label": "配置職種",
+      "category": "staffing",
+      "default_layer": "governing_standards_ordinance",
+      "order": 2
+    },
+    {
+      "key": "headcount",
+      "label": "必要人数",
+      "category": "staffing",
+      "default_layer": "governing_standards_ordinance",
+      "order": 3
+    },
+    {
+      "key": "fulltime",
+      "label": "常勤・非常勤",
+      "category": "staffing",
+      "default_layer": "governing_standards_ordinance",
+      "order": 4
+    },
+    {
+      "key": "exclusivity",
+      "label": "専従・兼務",
+      "category": "staffing",
+      "default_layer": "governing_standards_ordinance",
+      "order": 5
+    },
+    {
+      "key": "qualification",
+      "label": "資格要件",
+      "category": "staffing",
+      "default_layer": "governing_standards_ordinance",
+      "order": 6
+    },
+    {
+      "key": "fte",
+      "label": "常勤換算",
+      "category": "staffing",
+      "default_layer": "governing_standards_ordinance",
+      "order": 7
+    },
+    {
+      "key": "equipment",
+      "label": "設備基準",
+      "category": "equipment",
+      "default_layer": "governing_standards_ordinance",
+      "order": 8
+    },
+    {
+      "key": "training",
+      "label": "委員会・研修",
+      "category": "operations",
+      "default_layer": "governing_standards_ordinance",
+      "order": 9
+    },
+    {
+      "key": "records",
+      "label": "記録の保存",
+      "category": "operations",
+      "default_layer": "governing_standards_ordinance",
+      "order": 10
+    },
+    {
+      "key": "fees",
+      "label": "加算・減算",
+      "category": "remuneration",
+      "default_layer": "remuneration_notification",
+      "order": 11
+    }
+  ],
+  "presets": [
+    {
+      "id": "dayservice-vs-community-dayservice",
+      "service_a": "dayservice",
+      "service_b": "community-dayservice",
+      "label": "通所介護 vs 地域密着型通所介護"
+    },
+    {
+      "id": "dayservice-vs-dayrehab",
+      "service_a": "dayservice",
+      "service_b": "dayrehab",
+      "label": "通所介護 vs 通所リハビリテーション"
+    },
+    {
+      "id": "homevisit-vs-homebath",
+      "service_a": "homevisit",
+      "service_b": "homebath",
+      "label": "訪問介護 vs 訪問入浴介護"
+    },
+    {
+      "id": "homevisit-vs-night-homevisit",
+      "service_a": "homevisit",
+      "service_b": "night-homevisit",
+      "label": "訪問介護 vs 夜間対応型訪問介護"
+    },
+    {
+      "id": "elderly-welfare-vs-elderly-health",
+      "service_a": "elderly-welfare-facility",
+      "service_b": "elderly-health-facility",
+      "label": "特養 vs 老健"
+    },
+    {
+      "id": "homebath-vs-preventive-homebath",
+      "service_a": "homebath",
+      "service_b": "preventive-homebath",
+      "label": "訪問入浴介護 vs 介護予防訪問入浴介護"
+    },
+    {
+      "id": "small-scale-vs-preventive-small-scale",
+      "service_a": "small-scale-multifunctional",
+      "service_b": "preventive-small-scale-multifunctional",
+      "label": "小規模多機能 vs 介護予防小規模多機能"
+    },
+    {
+      "id": "group-home-vs-preventive-group-home",
+      "service_a": "dementia-group-home",
+      "service_b": "preventive-dementia-group-home",
+      "label": "グループホーム vs 介護予防グループホーム"
+    }
+  ]
+}

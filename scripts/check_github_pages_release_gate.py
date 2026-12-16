@@ -11,6 +11,13 @@ import re
 import sys
 from pathlib import Path
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+ROOT = SCRIPT_DIR.parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from validate_compare_matrix import validate_compare_matrix
+
 REQUIRED_REVIEWS = (
     "legal_currentness_review",
     "publication_scope_review",
@@ -23,7 +30,14 @@ REQUIRED_REVIEWS = (
 SHA = re.compile(r"^[a-f0-9]{40}$")
 
 
-def errors_for(report: dict, acceptance: dict, commit: str, allow_private_preview: bool = False) -> list[str]:
+def errors_for(
+    report: dict,
+    acceptance: dict,
+    commit: str,
+    allow_private_preview: bool = False,
+    *,
+    repo_root: Path | None = None,
+) -> list[str]:
     problems = []
     if not SHA.fullmatch(commit):
         return ["Expected exact 40-character source SHA"]
@@ -51,6 +65,9 @@ def errors_for(report: dict, acceptance: dict, commit: str, allow_private_previe
                 problems.append(f"Unresolved publication blocker: {key}={value}")
     if not isinstance(report.get("html_count"), int) or report["html_count"] < 585:
         problems.append("Incomplete static HTML output")
+    compare_errors = validate_compare_matrix(repo_root or ROOT)
+    for err in compare_errors:
+        problems.append("Compare matrix validation failed: " + err)
     return problems
 
 

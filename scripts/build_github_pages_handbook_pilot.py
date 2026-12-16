@@ -27,6 +27,29 @@ DROP_CONTENT = {"script", "style", "svg", "iframe", "noscript", "template", "can
 ALLOWED_ATTRS = {"class", "id", "aria-label", "aria-current", "aria-hidden", "aria-labelledby",
                  "aria-describedby", "aria-controls", "aria-expanded", "role", "scope",
                  "colspan", "rowspan", "title", "tabindex", "open", "for", "headers"}
+FAVICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#16263a"/><path d="M7 8h7c1.1 0 2 .9 2 2v14c0-1.1-.9-2-2-2H7V8zm18 0h-7c-1.1 0-2 .9-2 2v14c0-1.1.9-2 2-2h7V8z" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/></svg>'
+_SOURCE_VERIFIED_AT_CACHE: str | None = None
+
+
+def _load_source_verified_at() -> str:
+    global _SOURCE_VERIFIED_AT_CACHE
+    if _SOURCE_VERIFIED_AT_CACHE is not None:
+        return _SOURCE_VERIFIED_AT_CACHE
+    reg_path = ROOT / "data" / "verification-registry.json"
+    dates: list[str] = []
+    if reg_path.is_file():
+        try:
+            reg = json.loads(reg_path.read_text(encoding="utf-8"))
+            for layer in reg.get("layers", []):
+                curr = layer.get("currentness") or {}
+                for key in ("coverage_end", "verified_at", "checked_at"):
+                    val = curr.get(key)
+                    if isinstance(val, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", val.strip()):
+                        dates.append(val.strip())
+        except Exception:
+            pass
+    _SOURCE_VERIFIED_AT_CACHE = max(dates) if dates else "未確認"
+    return _SOURCE_VERIFIED_AT_CACHE
 PRINT_JS = r'''(function(){
   const PRINT_LABEL = "A4で印刷 / PDF保存";
   const AUDIT_KEY = "kaigo-print-audit-meta-v1";
@@ -112,17 +135,27 @@ PRINT_JS = r'''(function(){
     modeSpan.textContent = "印刷モード：" + (MODE_LABELS[mode] || MODE_LABELS.detail);
     titleRow.append(strong, modeSpan);
 
+    const effMeta = document.querySelector('meta[name="kaigo-effective-period"]');
+    const effEl = article.querySelector('[data-effective-period], .effective-period');
+    const rawEff = ((effMeta ? effMeta.getAttribute("content") : "") || (effEl ? effEl.textContent : "") || "").trim();
+    const effectivePeriod = rawEff || "個別規定の適用開始・終了日は根拠資料欄を参照";
+    const verMeta = document.querySelector('meta[name="kaigo-source-verified-at"]');
+    const rawVer = (verMeta ? (verMeta.getAttribute("content") || "") : "").trim();
+    const sourceVerifiedAt = (rawVer && rawVer !== "未確認") ? rawVer : "確認日未記録（一次資料を要確認）";
+
     const grid = document.createElement("dl");
     grid.className = "print-meta-grid";
     const pairs = [
       ["確認状態", info.statusText],
+      ["制度の適用期間", effectivePeriod],
+      ["一次資料の最終確認日", sourceVerifiedAt],
       ["印刷日時", formatNow()],
+      ["事業所の自己点検日", meta.checkedDate ? meta.checkedDate : "未記入"],
       ["参照URL", pageUrl]
     ];
-    if (meta.facility || meta.checkedDate || meta.checker) {
+    if (meta.facility || meta.checker) {
       const auditParts = [];
       if (meta.facility) auditParts.push("事業所名：" + meta.facility);
-      if (meta.checkedDate) auditParts.push("確認日：" + meta.checkedDate);
       if (meta.checker) auditParts.push("確認者：" + meta.checker);
       pairs.push(["事業所メモ", auditParts.join(" ／ ")]);
     }
@@ -135,12 +168,10 @@ PRINT_JS = r'''(function(){
     }
     header.append(titleRow, grid);
 
-    if (mode === "checklist" || article.querySelector('input[type="checkbox"]')) {
-      const warn = document.createElement("p");
-      warn.className = "print-checklist-disclaimer";
-      warn.textContent = "※ブラウザ内保存は正式な監査記録ではありません。必要に応じて印刷・PDF保存のうえ事業所内で保管してください。";
-      header.append(warn);
-    }
+    const warn = document.createElement("p");
+    warn.className = "print-checklist-disclaimer";
+    warn.textContent = "※本チェックリストは自己点検を補助するものであり、法令適合の証明や公式な監査記録として認証されたものではありません。必要に応じて印刷・PDF保存のうえ事業所内で保管してください。";
+    header.append(warn);
   }
 
   function prepareBeforePrint() {
@@ -149,7 +180,7 @@ PRINT_JS = r'''(function(){
     updatePrintHeader();
     openedForPrint = [];
     if (mode === "full") {
-      document.querySelectorAll("main details:not(.print-audit-meta-details):not(.chapter-toc-details)").forEach(d => {
+      document.querySelectorAll("main details:not(.print-audit-meta-details):not(.chapter-quick-toc)").forEach(d => {
         if (!d.open) {
           d.open = true;
           openedForPrint.push(d);
@@ -246,7 +277,7 @@ PRINT_JS = r'''(function(){
     const auditDetails = document.createElement("details");
     auditDetails.className = "print-audit-meta-details print-hide";
     const auditSummary = document.createElement("summary");
-    auditSummary.textContent = "印刷用メモ（事業所名・確認日・確認者）";
+    auditSummary.textContent = "印刷用メモ（事業所名・自己点検日・確認者）";
     const auditBody = document.createElement("div");
     auditBody.className = "print-audit-body";
     const auditGrid = document.createElement("div");
@@ -254,7 +285,7 @@ PRINT_JS = r'''(function(){
 
     const fields = [
       { key: "facility", label: "事業所名", type: "text", placeholder: "例：〇〇デイサービス" },
-      { key: "checkedDate", label: "確認日", type: "date", placeholder: "" },
+      { key: "checkedDate", label: "自己点検日（事業所記入）", type: "date", placeholder: "" },
       { key: "checker", label: "確認者", type: "text", placeholder: "例：管理者 〇〇" }
     ];
     const inputs = {};
@@ -283,7 +314,7 @@ PRINT_JS = r'''(function(){
 
     const auditNote = document.createElement("p");
     auditNote.className = "print-audit-note";
-    auditNote.textContent = "※入力内容はブラウザ内のみに保存され、サーバーへ送信されません。ブラウザ内保存は正式な監査記録ではありません。必要に応じて印刷・PDF保存のうえ事業所内で保管してください。";
+    auditNote.textContent = "※本チェックリストは自己点検を補助するものであり、法令適合の証明や公式な監査記録として認証されたものではありません。入力内容はブラウザ内のみに保存され、サーバーへ送信されません。必要に応じて印刷・PDF保存のうえ事業所内で保管してください。";
 
     const resetBtn = document.createElement("button");
     resetBtn.type = "button";
@@ -529,7 +560,7 @@ document.addEventListener("DOMContentLoaded", function () {
     wrap.className = "handbook-checklist-controls print-hide";
     const note = document.createElement("p");
     note.className = "handbook-checklist-storage-note";
-    note.textContent = "チェック状態はこの端末のブラウザに保存されます。共有端末では使用後にリセットしてください。";
+    note.textContent = "※本チェックリストは自己点検を補助するものであり、法令適合の証明や公式な監査記録として認証されたものではありません。チェック状態はこの端末のブラウザに保存されます。共有端末では使用後にリセットしてください。";
     const clear = document.createElement("button");
     clear.type = "button";
     clear.className = "checklist-reset-btn";
@@ -577,8 +608,9 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   if (entries.length < 2) return;
 
+  const hasExistingNav = Boolean(article.querySelector(".additions-toc, .dayservice-topic-navigation, .handbook-role-navigation"));
   const details = document.createElement("details");
-  details.className = "chapter-quick-toc";
+  details.className = hasExistingNav ? "chapter-quick-toc chapter-quick-toc-desktop-only" : "chapter-quick-toc";
   const summary = document.createElement("summary");
   summary.textContent = "この章の目次（" + entries.length + "項目）";
   const list = document.createElement("ol");
@@ -810,7 +842,7 @@ a.handbook-quick-link,a.handbook-return-link,a.home-more-link{display:inline-fle
 .handbook-chapter-sequence{justify-content:space-between;padding-top:14px;margin-top:24px;border-top:2px solid #d5dfd8}
 .handbook-print-action{margin:18px 0}
 .handbook-print-action button{background:#16263a;color:#fff;border:0;border-radius:3px;padding:10px 16px;min-height:44px;font-weight:600}
-.handbook-empty{color:#54665b;font-style:italic}
+.handbook-empty{color:#40554a;font-style:italic}
 .handbook-reader-paragraph,.dayservice-applied-text{margin:.75rem 0}
 .lead{font-size:1.03rem;color:#35473e;max-width:44em;margin:.6rem 0 1.2rem}
 .dayservice-reader-overview,.dayservice-reader-questions,.dayservice-read-across,.dayservice-local,.dayservice-checks{margin:14px 0;padding:12px 14px;border:1px solid #d5dfd8;border-radius:3px;background:#f8fbf9}
@@ -881,11 +913,11 @@ nav li{margin:4px 0}.dayservice-source-block{margin:12px 0 22px}details{margin:1
 .service-group{margin-block:1.5rem;scroll-margin-top:1rem}
 .service-group h3{margin:0 0 .25rem}
 .service-option + .service-option{padding-inline-start:1em}
-.preventive-label{font-size:.85rem;color:#54665b;margin-inline-end:.25rem}
+.preventive-label{font-size:.85rem;color:#40554a;margin-inline-end:.25rem}
 .chapter-list ol{padding-inline-start:2rem}.chapter-list li{padding:.25rem 0;border-bottom:1px solid #d5dfd8}
 .entry-links{display:block}.entry-row{display:block;padding:.65rem 0;border-bottom:1px solid #d5dfd8;min-height:36px}
 .entry-row span,.entry-row small{display:block}.entry-row small{color:#40554a;margin-top:3px}
-figure{max-width:100%;margin:18px 0}figcaption{font-weight:650}.meta,.eyebrow{font-size:.88rem;color:#54665b}
+figure{max-width:100%;margin:18px 0}figcaption{font-weight:650}.meta,.eyebrow{font-size:.88rem;color:#40554a}
 .dayservice-staffing-example{min-width:0;max-width:100%}.dayservice-staffing-example figcaption{overflow-wrap:anywhere;word-break:break-all}
 .dayservice-service-timeline{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr) minmax(0,5fr);font-size:.9rem;line-height:1.6;margin-top:14px}
 .dayservice-service-period{display:grid;min-width:0;overflow-wrap:anywhere;align-content:center;gap:4px;text-align:center;padding:10px 4px;background:#c7ded1;border:1px solid #597b6e}
@@ -927,7 +959,7 @@ input[type=checkbox]{width:24px;height:24px;min-width:24px;min-height:24px;margi
 @media screen and (max-width:760px){.handbook-checkpoints:has(input[type=checkbox]){padding:8px 12px}.source-list li{padding:9px 0}}
 .pilot-banner{max-width:1050px;margin:0 auto;border-color:#6b756b}
 /* === Design System, Top Page, Comparison & Detail Page Overhaul === */
-:root{--reader-font-scale:1;--reader-line-height:1.72;--reader-text:#23312b;--reader-heading:#16263a;--reader-muted:#4a5d53;--reader-accent:#2b6754;--reader-accent-soft:#eef6f2;--reader-border:#cfdcd4;--reader-border-strong:#b6c9be;--reader-surface:#fbfdfc;--reader-warn-border:#b45309;--reader-warn-bg:#fffbeb;--reader-warn-text:#3b2504;--reader-local-border:#1e5684;--reader-local-bg:#f0f6fb}
+:root{--reader-font-scale:1;--reader-line-height:1.72;--reader-text:#23312b;--reader-heading:#16263a;--reader-muted:#40554a;--reader-accent:#2b6754;--reader-accent-soft:#eef6f2;--reader-border:#cfdcd4;--reader-border-strong:#b6c9be;--reader-surface:#fbfdfc;--reader-warn-border:#b45309;--reader-warn-bg:#fffbeb;--reader-warn-text:#3b2504;--reader-local-border:#1e5684;--reader-local-bg:#f0f6fb}
 html{font-size:calc(100% * var(--reader-font-scale));-webkit-text-size-adjust:100%}
 html[data-font-size="large"]{--reader-font-scale:1.15}
 body{color:var(--reader-text);line-height:var(--reader-line-height);font-feature-settings:"palt" 0}
@@ -993,7 +1025,7 @@ caption{text-align:left;font-weight:700;padding:6px 0;color:var(--reader-heading
 .service-tab.is-active,.service-tab[aria-pressed="true"]{background:#e7f0eb;border-bottom:3px solid #16263a;color:#16263a;font-weight:700}
 .service-option{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px}
 .service-option-main{flex:1;min-width:0}
-.service-pin-btn{flex:0 0 auto;min-width:38px;min-height:38px;padding:0;border:1px solid #cfdcd4;border-radius:3px;background:#fbfdfc;color:#54665b;font-size:1.05rem;line-height:1}
+.service-pin-btn{flex:0 0 auto;min-width:38px;min-height:38px;padding:0;border:1px solid #cfdcd4;border-radius:3px;background:#fbfdfc;color:#40554a;font-size:1.05rem;line-height:1}
 .service-pin-btn:hover{background:#eef3f0}
 .service-pin-btn.is-pinned{background:#fff7e0;border-color:#c99a2e;color:#926100}
 @media screen and (min-width:720px){.service-group ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}}
@@ -1005,7 +1037,7 @@ caption{text-align:left;font-weight:700;padding:6px 0;color:var(--reader-heading
 .home-search-form>label{display:block;font-weight:700;font-size:.95rem;margin-bottom:6px;color:#16263a}
 .home-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
 .home-search-examples{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0 0;font-size:.9rem;color:#415264}
-.home-search-examples a{display:inline-flex;align-items:center;min-height:28px;padding:2px 9px;border:1px solid #c5d3cd;border-radius:3px;background:#fff;color:#0b5d47;text-decoration:none;font-weight:600}
+.home-search-examples a{display:inline-flex;align-items:center;min-height:28px;min-width:24px;padding:2px 9px;border:1px solid #c5d3cd;border-radius:3px;background:#fff;color:#0b5d47;text-decoration:none;font-weight:600}
 .home-search-examples a:hover{background:#eef5f1;border-color:#0b5d47;text-decoration:underline}
 .home-search-form input{width:100%;min-height:44px;padding:9px 12px;border:1px solid #6e8477;border-radius:3px;background:#fff;color:#16263a;font:inherit}
 .home-search-form button{min-height:44px;padding:0 18px;border:1px solid #16263a;border-radius:3px;background:#16263a;color:#fff;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -1027,6 +1059,7 @@ caption{text-align:left;font-weight:700;padding:6px 0;color:var(--reader-heading
 .compare-table thead th{position:sticky;top:0;z-index:2;background:#eaf2ed;color:#16263a;border:1px solid #b6c9be;padding:8px 10px;font-weight:700;text-align:left}
 .compare-table td{border:1px solid #cfdcd4;padding:8px 10px;vertical-align:top}
 .compare-table tbody tr:nth-child(even) td{background:#f8fbf9}
+.compare-table tr,.compare-table td a{scroll-margin-top:56px}
 .revision-timeline{list-style:none;margin:16px 0 24px;padding:0 0 0 18px;border-left:2px solid #bfd0c6}
 .revision-timeline li{position:relative;padding:0 0 14px 12px;margin-bottom:10px;border-bottom:1px solid #e4ebe6}
 .revision-timeline li:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
@@ -1069,7 +1102,7 @@ caption{text-align:left;font-weight:700;padding:6px 0;color:var(--reader-heading
 .qa-detail-badges{margin:6px 0 10px}
 .has-copy-url{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
 .copy-url-btn{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:3px 10px;border:1px solid #cfdcd4;border-radius:3px;background:#fbfdfc;color:#4a5d53;font-size:.8rem;font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer}
-.copy-url-btn-compact{min-height:30px;min-width:30px;padding:2px 8px;font-size:.78rem;background:transparent;color:#54665b;border-color:#d5dfd8}
+.copy-url-btn-compact{min-height:30px;min-width:30px;padding:2px 8px;font-size:.78rem;background:transparent;color:#40554a;border-color:#d5dfd8}
 .copy-url-btn:hover{background:#eef5f1;color:#16263a;border-color:#9ab0a4}
 .copy-url-btn.is-copied{background:#1b4d38;border-color:#1b4d38;color:#fff}
 .qa-detail-copy-wrap{margin:8px 0 12px}
@@ -1102,10 +1135,21 @@ caption{text-align:left;font-weight:700;padding:6px 0;color:var(--reader-heading
   .site-nav::-webkit-scrollbar{display:none}
   .site-nav a{min-height:34px;padding:4px 2px;font-size:.84rem;white-space:nowrap;flex-shrink:0}
   .site-nav a.site-nav-search{padding:4px 4px}
+  .handbook-print-action{margin:10px 0}
+  .handbook-print-action button{min-height:38px;padding:7px 12px;font-size:.88rem}
+  .handbook-print-toolbar{margin:10px 0;padding:8px 10px}
+  .print-mode-row{gap:6px 10px}
+  .print-mode-label{font-size:.8rem;gap:2px}
+  .print-mode-select{min-height:36px;padding:5px 8px;font-size:.86rem}
+  .print-mode-hint{margin:5px 0 0;font-size:.78rem;line-height:1.4}
+  .print-audit-meta-details{margin:6px 0 0}
+  .print-audit-meta-details>summary{min-height:34px;padding:5px 10px;font-size:.82rem}
 }
+@media screen and (max-width:1219px){.chapter-quick-toc.chapter-quick-toc-desktop-only{display:none}}
 @media print{
   @page{size:A4;margin:13mm 13mm 15mm 13mm}
-  header,.site-header,.skip-link,.handbook-topic-navigation,.dayservice-topic-navigation,.handbook-role-navigation,.handbook-quick-link,.handbook-return-link,.handbook-role-return,.back-to-top,.chapter-quick-toc,.copy-url-btn,.copy-toast,.qa-detail-copy-wrap,.font-size-toggle,.home-search-form,.home-search-examples,.print-hide,.checklist-reset-btn,nav,.pilot-banner,button,.site-nav,.my-services,.service-pin-btn{display:none!important}
+  header,.site-header,.site-footer,.site-footer-caution,.handbook-print-toolbar,.skip-link,.handbook-topic-navigation,.dayservice-topic-navigation,.handbook-role-navigation,.handbook-quick-link,.handbook-return-link,.handbook-role-return,.back-to-top,.chapter-quick-toc,.copy-url-btn,.copy-toast,.qa-detail-copy-wrap,.font-size-toggle,.home-search-form,.home-search-examples,.print-hide,.checklist-reset-btn,nav,.pilot-banner,button,.site-nav,.my-services,.service-pin-btn{display:none!important}
+  thead{display:table-header-group}
   section[aria-label="例外・注意"],section[aria-label="主な条件"],section[aria-label="必要な基準の要点"]{break-inside:avoid;page-break-inside:avoid}
   section[aria-label="例外・注意"]>p:first-child,section[aria-label="主な条件"]>p:first-child{break-after:avoid;page-break-after:avoid}
   body,main{background:#fff;color:#111;font-size:10pt;line-height:1.45}
@@ -1117,7 +1161,7 @@ caption{text-align:left;font-weight:700;padding:6px 0;color:var(--reader-heading
   h4{font-size:10.5pt;margin:7pt 0 3pt}
   p,li{margin-bottom:4pt}
   h1,h2,h3,h4,h5,dt,caption,.handbook-role-warning strong,.dayservice-reader-overview strong{break-after:avoid;page-break-after:avoid}
-  .handbook-role-warning,.dayservice-local,.verification-summary,tr,.handbook-calculation-example,.dayservice-treatment-period-tables>div,.dayservice-treatment-eligibility li{break-inside:avoid;page-break-inside:avoid}
+  .handbook-role-warning,.dayservice-local,.verification-summary,tr,.handbook-role-requirement,.handbook-calculation-example,.dayservice-treatment-period-tables>div,.dayservice-treatment-eligibility li{break-inside:avoid;page-break-inside:avoid}
   .handbook-role-warning,.dayservice-local,.dayservice-reader-overview,.dayservice-reader-questions,.handbook-calculation-example,.staffing-reading-guide,.dayservice-staffing-overview,.chapter-qa-card{padding:6pt 8pt;margin:6pt 0;background:transparent;border-color:#555}
   details{display:block;padding:6pt 8pt;margin:6pt 0}
   .dayservice-counselor-comparison{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1146,7 +1190,8 @@ caption{text-align:left;font-weight:700;padding:6px 0;color:var(--reader-heading
   html[data-print-mode="full"] details.handbook-source,html[data-print-mode="full"] details.dayservice-original-details{display:block!important}
 }
 /* 4-Mode A4 Print Toolbar & Local Audit Metadata (screen-only controls) */
-.cmp-cell-link,table th a{display:inline-flex;align-items:center;min-height:24px}
+.cmp-cell-link,table a,table th a{display:inline-flex;align-items:center;min-height:24px;min-width:24px}
+nav a,.site-nav a,.handbook-topic-navigation a,.dayservice-topic-navigation a,.handbook-role-navigation a,.handbook-breadcrumb a,.chapter-quick-toc-list a{min-height:24px;min-width:24px}
 .print-meta-header{display:none}
 .handbook-print-toolbar{margin:16px 0;padding:12px 14px;border:1px solid #bfd0c6;border-left:4px solid #16263a;border-radius:3px;background:#f7faf8}
 .print-mode-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 14px}
@@ -1165,7 +1210,7 @@ caption{text-align:left;font-weight:700;padding:6px 0;color:var(--reader-heading
 @media screen and (max-width:768px){
   .print-audit-grid{grid-template-columns:1fr}
   .print-mode-row [data-handbook-print]{width:100%}
-  nav a,.site-nav a,.handbook-breadcrumb a,.source-list a,.home-footer-links a,.official-sources-bar a,.home-search-examples a,table a,.chapter-quick-toc-list a{min-height:28px;max-width:100%}
+  nav a,.site-nav a,.handbook-breadcrumb a,.source-list a,.home-footer-links a,.official-sources-bar a,.home-search-examples a,table a,.chapter-quick-toc-list a{min-height:28px;min-width:24px;max-width:100%}
   table a{display:inline-flex;align-items:center;padding-block:3px}
 }
 """.strip()
@@ -1309,12 +1354,15 @@ class ArticleSanitizer(HTMLParser):
             self.chunks.append(html.escape(data, quote=False))
 
 
-def html_page(title: str, body: str, css_path: str, *, description: str = "") -> str:
+def html_page(title: str, body: str, css_path: str, *, description: str = "", source_verified_at: str | None = None) -> str:
     description_tag = f'<meta name="description" content="{escape(description)}">' if description else ""
+    verified_at = source_verified_at if source_verified_at is not None else _load_source_verified_at()
+    verified_tag = f'<meta name="kaigo-source-verified-at" content="{escape(verified_at)}">'
     return (f'<!doctype html><html lang="ja"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<meta name="robots" content="noindex,nofollow,noarchive">'
-            f'{description_tag}<title>{escape(title)} — 静的移行検証</title>'
+            f'{verified_tag}{description_tag}<title>{escape(title)} — 静的移行検証</title>'
+            f'<link rel="icon" type="image/svg+xml" href="{css_path.replace("styles.css", "favicon.svg")}">'
             f'<link rel="stylesheet" href="{css_path}">'
             f'<script defer src="{css_path.replace("styles.css", "print.js")}"></script></head><body>'
             '<a class="skip-link" href="#main-content">本文へスキップ</a>'
@@ -1336,6 +1384,7 @@ def build() -> dict:
         raise RuntimeError("Next.js did not prerender public dayservice handbook routes")
     CHAPTERS.mkdir(parents=True, exist_ok=True)
     (OUT / "styles.css").write_text(STYLES + "\n", encoding="utf-8")
+    (OUT / "favicon.svg").write_text(FAVICON_SVG + "\n", encoding="utf-8")
     (OUT / "print.js").write_text(PRINT_JS, encoding="utf-8")
     output = []
     links = []

@@ -186,10 +186,11 @@
   .handbook-page{font-size:10pt;line-height:1.45}
   .handbook-chapter,.handbook-role{content-visibility:visible;contain-intrinsic-size:none}
   h1,h2,h3,h4,h5,dt,.handbook-role-warning strong,.dayservice-reader-overview strong,.handbook-page h2,.handbook-page h3,.handbook-page h4,.handbook-page h5,.handbook-page h6{break-after:avoid;page-break-after:avoid}
-  .handbook-role-warning,.dayservice-local,.verification-summary,tr,.handbook-calculation-example{break-inside:avoid;page-break-inside:avoid}
-  header,.site-header,.skip-link,.handbook-quick-link,.back-to-top,.chapter-quick-toc,.copy-url-btn,.font-size-toggle,.home-search-form,.print-hide{display:none!important}
+  thead{display:table-header-group}
+  .handbook-role-warning,.dayservice-local,.verification-summary,tr,.handbook-role-requirement,.handbook-calculation-example{break-inside:avoid;page-break-inside:avoid}
+  header,.site-header,.site-footer,.site-footer-caution,.handbook-print-toolbar,.skip-link,.handbook-quick-link,.back-to-top,.chapter-quick-toc,.copy-url-btn,.font-size-toggle,.home-search-form,.print-hide{display:none!important}
   .handbook-role-warning,.staffing-reading-guide{background:transparent;border-color:#333}
-  .handbook-role-requirement,.handbook-role-evidence li{break-inside:auto}
+  .handbook-role-evidence li{break-inside:auto}
   .handbook-dayservice .handbook-prose{max-width:none}
   .handbook-dayservice h2{font-size:16pt}.handbook-dayservice h3{font-size:13pt}
   .handbook-dayservice h4{font-size:12pt}.handbook-dayservice h5,.handbook-dayservice h6{font-size:10.5pt}
@@ -297,5 +298,10 @@ html[data-font-size="large"]{--reader-font-scale:1.15}
 @media(max-width:600px){.handbook-page details.handbook-source>summary,.answer-page details.handbook-source>summary{padding:11px 42px 11px 12px;font-size:.95rem}.handbook-page details.handbook-source>summary::after,.answer-page details.handbook-source>summary::after{right:10px;width:24px;height:24px}.handbook-page details.handbook-source>.handbook-source-content,.handbook-page details.handbook-source>p,.answer-page details.handbook-source>p{padding:10px 12px}.answer-page table:not(.dayservice-fee-table),.handbook-page table:not(.dayservice-fee-table){font-size:.86rem}.answer-page table:not(.dayservice-fee-table) th,.answer-page table:not(.dayservice-fee-table) td,.handbook-page table:not(.dayservice-fee-table) th,.handbook-page table:not(.dayservice-fee-table) td{padding:7px 8px;min-width:6em}.dayservice-fee-table{min-width:30rem;font-size:.84rem}}
 @media print{html[data-font-size]{font-size:100%}.handbook-page details.handbook-source,.answer-page details.handbook-source{border-left-color:#333;box-shadow:none}.handbook-page details.handbook-source>summary::after,.answer-page details.handbook-source>summary::after{display:none}.answer-page table:not(.dayservice-fee-table),.handbook-page table:not(.dayservice-fee-table){display:table;overflow:visible}}
 
-/* WCAG 2.2 AA touch target floor on mobile without overflow */
-@media(max-width:768px){.handbook-breadcrumb a,.dayservice-staffing-overview a,.dayservice-official-qa-links a,.chapter-qa-citation a,table a{display:inline-flex;align-items:center;min-height:24px;padding-block:3px;max-width:100%}}
+/* Phase 3 sync: WCAG 2.2 AA contrast, target size, focus not obscured, mobile compactness */
+.meta,.eyebrow,.handbook-empty{color:#40554a}
+.compare-table tr,.compare-table td a{scroll-margin-top:56px}
+.home-search-examples a,nav a,.handbook-breadcrumb a,.handbook-topic-navigation a,.dayservice-topic-navigation a,.handbook-role-navigation a,table a{min-height:24px;min-width:24px}
+@media screen and (max-width:1219px){.chapter-quick-toc.chapter-quick-toc-desktop-only{display:none}}
+@media(max-width:768px){.handbook-breadcrumb a,.dayservice-staffing-overview a,.dayservice-official-qa-links a,.chapter-qa-citation a,.home-search-examples a,table a{display:inline-flex;align-items:center;min-height:24px;min-width:24px;padding-block:3px;max-width:100%}}
+@media(max-width:600px){.handbook-print-action{margin:10px 0}.handbook-print-action button{min-height:38px;padding:7px 12px;font-size:.88rem}.handbook-print-toolbar{margin:10px 0;padding:8px 10px}.print-mode-row{gap:6px 10px}.print-mode-label{font-size:.8rem;gap:2px}.print-mode-select{min-height:36px;padding:5px 8px;font-size:.86rem}.print-mode-hint{margin:5px 0 0;font-size:.78rem;line-height:1.4}.print-audit-meta-details{margin:6px 0 0}.print-audit-meta-details>summary{min-height:34px;padding:5px 10px;font-size:.82rem}}

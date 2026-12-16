@@ -122,7 +122,7 @@ class HandbookSanitizerTest(unittest.TestCase):
                     {"service_ids": ["alpha", "beta"]}]}]}), encoding="utf-8")
             result = all_pilot.build(root)
             try:
-                self.assertEqual((result["services"], result["chapters"], result["files"]), (2, 4, 9))
+                self.assertEqual((result["services"], result["chapters"], result["files"]), (2, 4, 10))
                 out = Path(result["directory"])
                 index = (out / "index.html").read_text(encoding="utf-8")
                 self.assertIn('href="#service-group-example"', index)

@@ -232,6 +232,297 @@ function scoreQaItem(item, expanded, fullQuery) {
   return score;
 }
 
+function normalizeFullQaText(value) {
+  return normalizeQa(value).replace(/[\s「」『』（）()、。・.,:;!?？！]/gu, "");
+}
+
+function normalizeQaNumber(value) {
+  return normalizeQa(value).replace(/[‐‑–—―−]/gu, "-").replace(/\s+/gu, "");
+}
+
+function isContinuationQaRow(question, answer) {
+  const a = normalizeQa(answer);
+  const q = normalizeQa(question);
+  return (
+    /^[（(]?\s*(上の行の続き|前の行の続き|続き|前項の続き)\s*[）)]?/u.test(a) ||
+    /^[（(]?\s*(上の行の続き|前の行の続き)\s*[）)]?/u.test(q)
+  );
+}
+
+function isDeletedQaRow(row, answer) {
+  if (row.isDeleted === true || row.is_deleted === true) return true;
+  const a = normalizeQa(answer);
+  if (!a) return false;
+  if (/^[（(]?\s*削除(済み?)?\s*[）)]?$/u.test(a)) return true;
+  if (/^(※\s*)?(本(問|q&a|qa)は)?[^\n。]{0,80}により削除/u.test(a)) return true;
+  if (/本(問|q&a|qa)は[^\n。]{0,80}(により削除|削除され|廃止され)/u.test(a)) return true;
+  if (
+    /(により削除(され|済み?|しました)?|削除済み)[。.\s]*$/u.test(a) &&
+    !/問\s*\d+[^\n。]{0,30}により削除されたが/u.test(a)
+  ) {
+    return true;
+  }
+  return false;
+}
+
+function extractIssuedRecency(issuedSource) {
+  const s = normalizeQa(issuedSource);
+  let dateNum = 0;
+  let m = s.match(/令和\s*(元|\d+)\s*年\s*(\d+)\s*月\s*(\d+)\s*日/u);
+  if (m) {
+    const y = m[1] === "元" ? 1 : Number(m[1]);
+    dateNum = (2018 + y) * 10000 + Number(m[2]) * 100 + Number(m[3]);
+  } else if ((m = s.match(/平成\s*(元|\d+)\s*年\s*(\d+)\s*月\s*(\d+)\s*日/u))) {
+    const y = m[1] === "元" ? 1 : Number(m[1]);
+    dateNum = (1988 + y) * 10000 + Number(m[2]) * 100 + Number(m[3]);
+  } else if ((m = s.match(/(20\d{2})\s*[年./-]\s*(\d{1,2})\s*[月./-]\s*(\d{1,2})/u))) {
+    dateNum = Number(m[1]) * 10000 + Number(m[2]) * 100 + Number(m[3]);
+  } else if ((m = s.match(/^(元|\d{1,2})\s*\.\s*(\d{1,2})\s*\.\s*(\d{1,2})/u))) {
+    const y = m[1] === "元" ? 1 : Number(m[1]);
+    const year = m[1] === "元" || y <= 11 ? 2018 + y : 1988 + y;
+    dateNum = year * 10000 + Number(m[2]) * 100 + Number(m[3]);
+  } else if ((m = s.match(/令和\s*(元|\d+)\s*年度/u))) {
+    const y = m[1] === "元" ? 1 : Number(m[1]);
+    dateNum = (2018 + y) * 10000;
+  } else if ((m = s.match(/平成\s*(元|\d+)\s*年度/u))) {
+    const y = m[1] === "元" ? 1 : Number(m[1]);
+    dateNum = (1988 + y) * 10000;
+  } else if ((m = s.match(/(20\d{2})\s*年度/u))) {
+    dateNum = Number(m[1]) * 10000;
+  }
+  const vm = s.match(/(?:vol|voi)[.,\s]*(\d+)/u);
+  return { dateNum, volNum: vm ? Number(vm[1]) : 0 };
+}
+
+function qaServiceLabel(item) {
+  return String(
+    item.service_label || item.serviceLabel || item.scope ||
+    item.current_service_scope || item.currentServiceScope ||
+    item.service_code || item.serviceCode || "",
+  ).trim();
+}
+
+function qaIdList(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw.map((x) => String(x || "").trim()).filter(Boolean);
+}
+
+export function dedupeQaEntries(records) {
+  if (!Array.isArray(records) || records.length <= 1) {
+    return Array.isArray(records) ? [...records] : [];
+  }
+
+  const seenExactIds = new Set();
+  const tierAGroups = [];
+  const tierAIndexByKey = new Map();
+
+  for (let idx = 0; idx < records.length; idx += 1) {
+    const row = records[idx];
+    const rowId = String(row.id || "").trim();
+    if (rowId) {
+      if (seenExactIds.has(rowId)) continue;
+      seenExactIds.add(rowId);
+    }
+    const question = String(row.question ?? row.title ?? "");
+    const answer = String(row.answer ?? "");
+    const issuedSource = String(row.issued_source ?? row.issuedSource ?? "");
+    const number = String(row.number ?? "");
+    const continuation = isContinuationQaRow(question, answer);
+    const qNorm = normalizeFullQaText(question);
+    const aNorm = normalizeFullQaText(answer);
+    const srcNorm = normalizeFullQaText(issuedSource);
+    const numNorm = normalizeQaNumber(number);
+
+    if (!continuation && qNorm && aNorm) {
+      const key = `${srcNorm}\u0000${numNorm}\u0000${qNorm}\u0000${aNorm}`;
+      const existingIdx = tierAIndexByKey.get(key);
+      if (existingIdx !== undefined) {
+        tierAGroups[existingIdx].items.push(row);
+        continue;
+      }
+      tierAIndexByKey.set(key, tierAGroups.length);
+    }
+
+    tierAGroups.push({
+      rep: row,
+      items: [row],
+      firstIndex: idx,
+      continuation,
+      qNorm,
+      aNorm,
+      srcNorm,
+      numNorm,
+      isDeleted: isDeletedQaRow(row, answer),
+      recency: extractIssuedRecency(issuedSource),
+    });
+  }
+
+  const parent = tierAGroups.map((_, i) => i);
+  const find = (x) => {
+    let cur = x;
+    while (parent[cur] !== cur) {
+      parent[cur] = parent[parent[cur]];
+      cur = parent[cur];
+    }
+    return cur;
+  };
+  const union = (x, y) => {
+    const rx = find(x);
+    const ry = find(y);
+    if (rx !== ry) parent[ry] = rx;
+  };
+
+  const groupIndexById = new Map();
+  for (let gi = 0; gi < tierAGroups.length; gi += 1) {
+    for (const item of tierAGroups[gi].items) {
+      const id = String(item.id || "").trim();
+      if (id) groupIndexById.set(id, gi);
+    }
+  }
+
+  const supersededGroupIndices = new Set();
+  const amendedGroupIndices = new Set();
+
+  for (let gi = 0; gi < tierAGroups.length; gi += 1) {
+    const g = tierAGroups[gi];
+    if (g.continuation) continue;
+    for (const item of g.items) {
+      for (const tid of [...qaIdList(item.supersedes_qa_ids), ...qaIdList(item.supersedesQaIds)]) {
+        const targetGi = groupIndexById.get(tid);
+        if (targetGi !== undefined && targetGi !== gi && !tierAGroups[targetGi].continuation) {
+          union(gi, targetGi);
+          supersededGroupIndices.add(targetGi);
+        }
+      }
+      for (const tid of [...qaIdList(item.amends_qa_ids), ...qaIdList(item.amendsQaIds)]) {
+        const targetGi = groupIndexById.get(tid);
+        if (targetGi !== undefined && targetGi !== gi && !tierAGroups[targetGi].continuation) {
+          union(gi, targetGi);
+          amendedGroupIndices.add(targetGi);
+        }
+      }
+    }
+  }
+
+  const groupsByFullQuestion = new Map();
+  for (let gi = 0; gi < tierAGroups.length; gi += 1) {
+    const g = tierAGroups[gi];
+    if (g.continuation || !g.qNorm) continue;
+    const list = groupsByFullQuestion.get(g.qNorm);
+    if (list) list.push(gi);
+    else groupsByFullQuestion.set(g.qNorm, [gi]);
+  }
+
+  for (const indices of groupsByFullQuestion.values()) {
+    if (indices.length <= 1) continue;
+    for (let i = 0; i < indices.length; i += 1) {
+      for (let j = i + 1; j < indices.length; j += 1) {
+        const g1 = tierAGroups[indices[i]];
+        const g2 = tierAGroups[indices[j]];
+        if (g1.srcNorm === g2.srcNorm && g1.numNorm && g2.numNorm && g1.numNorm !== g2.numNorm) {
+          continue;
+        }
+        union(indices[i], indices[j]);
+      }
+    }
+  }
+
+  const components = new Map();
+  for (let gi = 0; gi < tierAGroups.length; gi += 1) {
+    const root = find(gi);
+    const list = components.get(root);
+    if (list) list.push(gi);
+    else components.set(root, [gi]);
+  }
+
+  const compareRepresentative = (aIdx, bIdx) => {
+    const a = tierAGroups[aIdx];
+    const b = tierAGroups[bIdx];
+    if (a.isDeleted !== b.isDeleted) return a.isDeleted ? 1 : -1;
+    const aSup = supersededGroupIndices.has(aIdx);
+    const bSup = supersededGroupIndices.has(bIdx);
+    if (aSup !== bSup) return aSup ? 1 : -1;
+    if (a.recency.dateNum !== b.recency.dateNum) return b.recency.dateNum - a.recency.dateNum;
+    if (a.recency.volNum !== b.recency.volNum) return b.recency.volNum - a.recency.volNum;
+    return a.firstIndex - b.firstIndex;
+  };
+
+  const assembled = [];
+  for (const memberIndices of components.values()) {
+    const sortedMembers = [...memberIndices].sort(compareRepresentative);
+    const repGroupIdx = sortedMembers[0];
+    const repGroup = tierAGroups[repGroupIdx];
+    const minFirstIndex = Math.min(...memberIndices.map((gi) => tierAGroups[gi].firstIndex));
+
+    const otherTierAItems = repGroup.items.slice(1).map((item) => ({
+      id: String(item.id || ""),
+      href: item.id ? "/qa/" + encodeURIComponent(item.id) : "",
+      serviceCode: String(item.service_code ?? item.serviceCode ?? ""),
+      serviceLabel: qaServiceLabel(item),
+      scope: String(item.scope || ""),
+      issuedSource: String(item.issued_source ?? item.issuedSource ?? ""),
+      number: String(item.number || ""),
+    }));
+    const groupedServices = [...new Set(otherTierAItems.map((x) => x.serviceLabel).filter(Boolean))];
+    const mergedServiceLabels = [...new Set(repGroup.items.map(qaServiceLabel).filter(Boolean))];
+
+    const relatedRevisions = sortedMembers.slice(1).map((gi) => {
+      const g = tierAGroups[gi];
+      const itemServices = [...new Set(g.items.map(qaServiceLabel).filter(Boolean))];
+      const revGroupedItems = g.items.slice(1).map((item) => ({
+        id: String(item.id || ""),
+        href: item.id ? "/qa/" + encodeURIComponent(item.id) : "",
+        serviceCode: String(item.service_code ?? item.serviceCode ?? ""),
+        serviceLabel: qaServiceLabel(item),
+        scope: String(item.scope || ""),
+        issuedSource: String(item.issued_source ?? item.issuedSource ?? ""),
+        number: String(item.number || ""),
+      }));
+      let relation;
+      if (g.isDeleted) relation = "deleted";
+      else if (supersededGroupIndices.has(gi)) relation = "superseded";
+      else if (amendedGroupIndices.has(gi)) relation = "amended";
+      else if (g.srcNorm !== repGroup.srcNorm) relation = "older_revision";
+      else relation = "different_answer";
+      return {
+        id: String(g.rep.id || ""),
+        href: g.rep.id ? "/qa/" + encodeURIComponent(g.rep.id) : "",
+        title: String(g.rep.question ?? g.rep.title ?? ""),
+        answer: String(g.rep.answer ?? ""),
+        serviceCode: String(g.rep.service_code ?? g.rep.serviceCode ?? ""),
+        serviceLabel: qaServiceLabel(g.rep),
+        scope: String(g.rep.scope || ""),
+        issuedSource: String(g.rep.issued_source ?? g.rep.issuedSource ?? ""),
+        number: String(g.rep.number || ""),
+        relation,
+        ...(g.isDeleted ? { isDeleted: true } : {}),
+        ...(itemServices.length > 1 ? { groupedServices: itemServices } : {}),
+        ...(revGroupedItems.length > 0 ? { groupedItems: revGroupedItems } : {}),
+      };
+    });
+
+    if (otherTierAItems.length === 0 && relatedRevisions.length === 0) {
+      assembled.push({ order: minFirstIndex, row: repGroup.rep });
+    } else {
+      const enriched = { ...repGroup.rep };
+      if (otherTierAItems.length > 0) {
+        enriched.groupedItems = otherTierAItems;
+        enriched.groupedDuplicates = otherTierAItems;
+        enriched.groupedServices = groupedServices;
+        enriched.mergedServiceLabels = mergedServiceLabels;
+      }
+      if (relatedRevisions.length > 0) {
+        enriched.relatedRevisions = relatedRevisions;
+        enriched.relatedVersions = relatedRevisions;
+      }
+      assembled.push({ order: minFirstIndex, row: enriched });
+    }
+  }
+
+  assembled.sort((a, b) => a.order - b.order);
+  return assembled.map((entry) => entry.row);
+}
+
 export function searchQaEntries(entries, params = {}) {
   const q = String(params.q || "").trim();
   const service = String(params.service || "");
@@ -257,19 +548,8 @@ export function searchQaEntries(entries, params = {}) {
       if (score > 0) scored.push({ item, score, idx });
     }
     scored.sort((a, b) => b.score - a.score || a.idx - b.idx);
-    // Deduplicate identical Q&A entries across service codes when searching
-    const seen = new Set();
-    filtered = [];
-    for (const row of scored) {
-      const key = normalizeQa(row.item.question || "")
-        .replace(/[\s「」『』（）()、。・.,:;!?？！]/gu, "")
-        .slice(0, 50);
-      if (key) {
-        if (seen.has(key)) continue;
-        seen.add(key);
-      }
-      filtered.push(row.item);
-    }
+    // Safe tier-based grouping (no 50-char truncation; preserves services and revisions)
+    filtered = dedupeQaEntries(scored.map((row) => row.item));
   }
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / QA_PAGE_SIZE));
