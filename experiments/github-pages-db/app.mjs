@@ -348,6 +348,72 @@ function internalLink(label, href) {
   return link;
 }
 
+const REVISION_RELATION_LABELS = {
+  deleted: "削除済み（旧版）",
+  superseded: "改定前（旧版）",
+  amended: "一部改正前",
+  older_revision: "別発出資料・旧版",
+  different_answer: "別回答",
+};
+
+function appendQaGroupDetails(card, row, group, q) {
+  const groupedItems = Array.isArray(row.groupedItems) ? row.groupedItems : [];
+  if (groupedItems.length) {
+    const details = document.createElement("details");
+    details.className = "qa-group-details qa-group-services";
+    details.append(element("summary", "他対象サービス（" + groupedItems.length + "件）"));
+    const list = document.createElement("ul");
+    list.className = "qa-group-list";
+    for (const item of groupedItems) {
+      const li = document.createElement("li");
+      const svcLabel = item.serviceLabel || item.scope || item.serviceCode || "対象サービス";
+      const meta = [item.issuedSource, item.number].filter(Boolean).join(" / ");
+      if (item.href) {
+        li.append(internalLink(svcLabel, resultHref(group, item, q)));
+      } else {
+        li.append(element("span", svcLabel));
+      }
+      if (meta) li.append(element("span", "（" + meta + "）"));
+      list.append(li);
+    }
+    details.append(list);
+    card.append(details);
+  }
+
+  const revisions = Array.isArray(row.relatedRevisions) ? row.relatedRevisions : [];
+  if (revisions.length) {
+    const details = document.createElement("details");
+    details.className = "qa-group-details qa-group-revisions";
+    details.append(element("summary", "過去の改定・別回答・別発出資料（" + revisions.length + "件）"));
+    const list = document.createElement("ul");
+    list.className = "qa-group-list";
+    for (const rev of revisions) {
+      const li = document.createElement("li");
+      const badge = element("span", REVISION_RELATION_LABELS[rev.relation] || "関連版");
+      badge.className = "qa-revision-badge";
+      li.append(badge, " ");
+      const revTitle = rev.title || row.title || rev.id;
+      if (rev.href) {
+        li.append(internalLink(revTitle, resultHref(group, rev, q)));
+      } else {
+        li.append(element("span", revTitle));
+      }
+      const metaParts = [rev.issuedSource, rev.number, rev.serviceLabel].filter(Boolean);
+      if (metaParts.length) {
+        const metaNode = element("p", metaParts.join(" / "));
+        metaNode.className = "qa-revision-meta";
+        li.append(metaNode);
+      }
+      if (rev.answer) {
+        li.append(element("p", databaseSearchExcerpt(rev.answer, q, 140)));
+      }
+      list.append(li);
+    }
+    details.append(list);
+    card.append(details);
+  }
+}
+
 function appendSource(card, url) {
   if (!url) return;
   const source = new URL(url);
@@ -442,6 +508,7 @@ async function display() {
       const excerpt = Number.isInteger(row.excerptField) ? row.fields[row.excerptField]?.value : row.excerpt;
       if (excerpt) card.append(renderHighlightedParagraph(databaseSearchExcerpt(excerpt, q), q));
       if (row.statusText) card.append(element("p", row.statusText));
+      if (group === "qa") appendQaGroupDetails(card, row, group, q);
       appendSource(card, row.sourceUrl);
       section.insertBefore(card, more);
     }

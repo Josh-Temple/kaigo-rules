@@ -1,0 +1,2497 @@
+{
+  "version": "3.0.0",
+  "created_at": "2026-12-16",
+  "purpose": "independent_search_quality_evaluation_v3",
+  "comparability_notice": "実在ID・段階的関連性(0..3)に基づく独立評価100件セット。旧 Phase 2 (tests/search-eval-dataset.json) の正規表現パターン評価とは算出方法が異なるため直接比較不可。",
+  "grading_scale": {
+    "0": "無関係",
+    "1": "関連するが直接回答できない（横断ガイド・他サービス同章）",
+    "2": "部分的に回答できる（該当サービスの具体章・関連通知・関連Q&A）",
+    "3": "疑問に直接回答できる（一次条文ID・該当Q&A ID・該当個別要件ID・該当解釈通知ID）"
+  },
+  "domains": [
+    "staffing_standards",
+    "qualifications_concurrent",
+    "care_remuneration",
+    "additions_deductions",
+    "operation_standards",
+    "accident_response",
+    "restraint_abuse_prevention",
+    "records_retention",
+    "system_revision",
+    "designation_notification",
+    "cross_service_comparison",
+    "abbreviations",
+    "natural_language",
+    "typos_variants",
+    "out_of_scope"
+  ],
+  "queries": [
+    {
+      "id": "v3-ind-001",
+      "domain": "staffing_standards",
+      "query": "訪問介護 従業者 員数",
+      "description": "訪問介護員等の常勤換算2.5人以上等の人員基準",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.5",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第5条（訪問介護員等の員数）で常勤換算2.5以上等を直接規定"
+        },
+        {
+          "target_id_or_href": "homevisit.rouki25.1.1",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "老企第25号解釈通知（訪問介護員等の員数）で算定方法を詳述"
+        },
+        {
+          "target_id_or_href": "../../handbook/homevisit/staffing.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "訪問介護の人員基準整理章"
+        },
+        {
+          "target_id_or_href": "../../compare/index.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "全39サービス人員配置の横断比較ページ"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-002",
+      "domain": "staffing_standards",
+      "query": "訪問入浴介護 人員基準",
+      "description": "訪問入浴介護の看護職員1以上・介護職員2以上の配置基準",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.45",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第45条（訪問入浴介護の従業者の員数）で直接規定"
+        },
+        {
+          "target_id_or_href": "homebath.rouki25.1.1",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "老企第25号解釈通知（基準第45条）で配置詳細を規定"
+        },
+        {
+          "target_id_or_href": "../../handbook/homebath/staffing.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "訪問入浴介護の人員基準整理章"
+        },
+        {
+          "target_id_or_href": "../../compare/index.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "全39サービス人員配置の横断比較ページ"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-003",
+      "domain": "staffing_standards",
+      "query": "訪問看護 看護師 員数",
+      "description": "指定訪問看護ステーションの看護職員常勤換算2.5以上",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.60",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第60条（看護師等の員数）で直接規定"
+        },
+        {
+          "target_id_or_href": "homenursing.rouki25.1.1.1",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "老企第25号解釈通知（訪問看護ステーションの看護職員員数）"
+        },
+        {
+          "target_id_or_href": "homenursing.rouki25.1.1.2",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "老企第25号解釈通知（医療機関である訪問看護の員数）"
+        },
+        {
+          "target_id_or_href": "../../compare/index.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "全39サービス人員配置の横断比較ページ"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-004",
+      "domain": "staffing_standards",
+      "query": "訪問リハビリテーション 医師 配置",
+      "description": "訪問リハの常勤医師配置と診療所・老健での取扱い",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.76",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第76条（訪問リハビリテーションの従業者の員数）"
+        },
+        {
+          "target_id_or_href": "homerehab.rouki25.1",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "老企第25号解釈通知（基準第76条）"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.b88f38151df555ae359e",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "常勤医師1名の診療所・老健での訪問リハ配置に関する国Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.b65afb9bf02386a0d664",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "訪問リハの常勤医師の業務時間帯に関する国Q&A"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-005",
+      "domain": "staffing_standards",
+      "query": "短期入所生活介護 従業者の員数",
+      "description": "ショートステイ（短期入所生活介護）の生活相談員・介護職員・看護職員員数",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.121",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第121条（短期入所生活介護の従業者の員数）"
+        },
+        {
+          "target_id_or_href": "shortstay-life.rouki25.1.1",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "老企第25号解釈通知（基準第121条・122条の従業者の員数）"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.71655e348586c0fb754d",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "短期入所生活介護の利用者数算定と静養室に関する国Q&A"
+        },
+        {
+          "target_id_or_href": "../../compare/index.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "全39サービス人員配置の横断比較ページ"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-006",
+      "domain": "staffing_standards",
+      "query": "福祉用具貸与 福祉用具専門相談員 員数",
+      "description": "福祉用具貸与事業所の福祉用具専門相談員常勤換算2以上",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.194",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第194条（福祉用具専門相談員の員数）で直接規定"
+        },
+        {
+          "target_id_or_href": "ordinance37.article.205-2",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "基準該当福祉用具貸与の福祉用具専門相談員の員数"
+        },
+        {
+          "target_id_or_href": "ordinance37.article.208",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "特定福祉用具販売の福祉用具専門相談員の員数"
+        },
+        {
+          "target_id_or_href": "../../compare/index.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "全39サービス人員配置の横断比較ページ"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-007",
+      "domain": "staffing_standards",
+      "query": "介護医療院 人員基準",
+      "description": "介護医療院の医師・看護職員・介護職員・薬剤師等の配置基準",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "careact.article.110",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "介護保険法第110条（介護医療院の基準）"
+        },
+        {
+          "target_id_or_href": "../../handbook/care-medical-institution/staffing.html",
+          "grade": 3,
+          "match_type": "href",
+          "rationale": "介護医療院の人員基準整理ページ"
+        },
+        {
+          "target_id_or_href": "../../compare/index.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "全39サービス人員配置の横断比較ページ"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-008",
+      "domain": "qualifications_concurrent",
+      "query": "訪問介護 管理者 兼務",
+      "description": "訪問介護事業所の管理者常勤専従原則と兼務可能範囲",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.6",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第6条（訪問介護の管理者）で兼務要件を直接規定"
+        },
+        {
+          "target_id_or_href": "homevisit.rouki25.1.3",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "老企第25号解釈通知（基準第6条：管理者）で兼務範囲を詳述"
+        },
+        {
+          "target_id_or_href": "../../handbook/homevisit/staffing.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "訪問介護の人員基準整理章"
+        },
+        {
+          "target_id_or_href": "../../compare/index.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "全39サービス管理者兼務の横断比較ページ"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-009",
+      "domain": "qualifications_concurrent",
+      "query": "通所介護 機能訓練指導員 資格",
+      "description": "通所介護の機能訓練指導員の資格要件（PT/OT/ST/看護職員/柔整師/あん摩等）",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.93",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第93条第5項で機能訓練指導員の配置・資格を規定"
+        },
+        {
+          "target_id_or_href": "notice.dayservice.personnel.function-training",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "通所介護の解釈通知（機能訓練指導員）で資格要件を明記"
+        },
+        {
+          "target_id_or_href": "../../handbook/dayservice/staffing.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "通所介護の人員基準整理章"
+        },
+        {
+          "target_id_or_href": "../../compare/index.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "全39サービス人員配置の横断比較ページ"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-010",
+      "domain": "qualifications_concurrent",
+      "query": "居宅介護支援 主任介護支援専門員 管理者",
+      "description": "居宅介護支援事業所の管理者要件（主任ケアマネ）と経過措置",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "../../handbook/care-management/staffing.html",
+          "grade": 3,
+          "match_type": "href",
+          "rationale": "居宅介護支援の人員基準・主任ケアマネ管理者整理ページ"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.fc1fba1998f06432fff3",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "令和9年3月31日までの主任介護支援専門員管理者経過措置Q&A"
+        },
+        {
+          "target_id_or_href": "../../guide/care-management/index.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "居宅介護支援・ケアマネジメント横断ガイド"
+        },
+        {
+          "target_id_or_href": "../../compare/index.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "全39サービス人員配置の横断比較ページ"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-011",
+      "domain": "qualifications_concurrent",
+      "query": "産前産後休業 常勤 代替",
+      "description": "産前産後休業・育児休業取得時の常勤要件と複数非常勤による代替",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.db05aeca55e4d44f957e",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "産前産後休業・育休取得時の常勤配置代替に関する国Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.96d367959f0e59c9b0a2",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "産前産後休業の勤続年数算入に関する国Q&A"
+        },
+        {
+          "target_id_or_href": "../../compare/index.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "常勤換算・人員配置の横断比較ページ"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-012",
+      "domain": "qualifications_concurrent",
+      "query": "訪問看護 ステーション 管理者 要件",
+      "description": "指定訪問看護ステーションの管理者の保健師・看護師資格と兼務",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.61",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第61条（指定訪問看護の管理者）"
+        },
+        {
+          "target_id_or_href": "homenursing.rouki25.1.2",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "老企第25号解釈通知（訪問看護ステーションの管理者）"
+        },
+        {
+          "target_id_or_href": "../../compare/index.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "全39サービス管理者兼務の横断比較ページ"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-013",
+      "domain": "qualifications_concurrent",
+      "query": "短期入所生活介護 生活相談員 要件",
+      "description": "短期入所生活介護の生活相談員の資格・配置要件",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "shortstay-life.rouki25.1.2",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "老企第25号解釈通知（短期入所生活介護の生活相談員）"
+        },
+        {
+          "target_id_or_href": "ordinance37.article.121",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第121条第1項第2号（生活相談員の員数）"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.71655e348586c0fb754d",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "短期入所生活介護の生活相談員員数算定に関する国Q&A"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-014",
+      "domain": "qualifications_concurrent",
+      "query": "小規模多機能 管理者 認知症 研修",
+      "description": "小規模多機能型居宅介護の管理者の認知症介護経験3年以上・研修要件",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "../../handbook/small-scale-multifunctional/staffing.html",
+          "grade": 3,
+          "match_type": "href",
+          "rationale": "小規模多機能型居宅介護の人員基準（管理者経験・研修要件含む）"
+        },
+        {
+          "target_id_or_href": "../../compare/index.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "全39サービス管理者要件の横断比較ページ"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-015",
+      "domain": "care_remuneration",
+      "query": "通所介護 一級地 単価",
+      "description": "通所介護の1単位あたり単価（1級地）",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "unitprice.dayservice.1",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "通所介護・一級地の1単位単価レコード"
+        },
+        {
+          "target_id_or_href": "/fees/unit-price?service=dayservice",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "通所介護の地域区分別単価一覧ページ"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-016",
+      "domain": "care_remuneration",
+      "query": "訪問介護 地域区分 単価",
+      "description": "訪問介護の地域区分別1単位単価（1級地〜その他）",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "unitprice.homevisit.1",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "訪問介護・一級地の1単位単価レコード"
+        },
+        {
+          "target_id_or_href": "/fees/unit-price?service=homevisit",
+          "grade": 3,
+          "match_type": "href",
+          "rationale": "訪問介護の地域区分別単価一覧ページ"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.f2d4f9d50e3b39bd05e5",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "地域区分変更時の届出に関する国Q&A"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-017",
+      "domain": "care_remuneration",
+      "query": "居宅介護サービス費 支給限度額",
+      "description": "介護保険法における居宅介護サービス費の支給と区分支給限度基準額",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "careact.article.43",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "介護保険法第43条（居宅介護サービス費等に係る支給限度額）"
+        },
+        {
+          "target_id_or_href": "careact.article.41",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "介護保険法第41条（居宅介護サービス費の支給）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-018",
+      "domain": "care_remuneration",
+      "query": "通所介護 利用料 受領",
+      "description": "通所介護における法定代理受領・利用者負担・食費等の受領ルール",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.96",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第96条（通所介護の利用料等の受領）"
+        },
+        {
+          "target_id_or_href": "notice.dayservice.operation.fees",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "通所介護の解釈通知（利用料等の受領）"
+        },
+        {
+          "target_id_or_href": "ordinance37.article.20",
+          "grade": 1,
+          "match_type": "id",
+          "rationale": "訪問介護の利用料等の受領（他サービス同章）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-019",
+      "domain": "care_remuneration",
+      "query": "訪問介護 20分未満 身体介護",
+      "description": "頻回訪問として行う20分未満の身体介護中心型の算定要件",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.ee10507954e10b9713e5",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "20分未満の身体介護中心型とサービス担当者会議に関する国Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.3f221126d96816c38184",
+          "grade": 1,
+          "match_type": "id",
+          "rationale": "訪問看護の20分未満報酬に関する国Q&A（他サービス）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-020",
+      "domain": "care_remuneration",
+      "query": "訪問看護 一級地 単位単価",
+      "description": "訪問看護の地域区分1級地単価",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "unitprice.homenursing.1",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "訪問看護・一級地の1単位単価レコード"
+        },
+        {
+          "target_id_or_href": "/fees/unit-price?service=homenursing",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "訪問看護の地域区分別単価一覧ページ"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-021",
+      "domain": "care_remuneration",
+      "query": "居宅介護支援 地域区分 変更 届出",
+      "description": "市町村の地域区分変更に伴う事業所からの届出要否",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.f2d4f9d50e3b39bd05e5",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "地域区分変更に伴う届出要否に関する国Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.f7f907d93d80fbaa7632",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "地域区分変更のみの届出不要に関する国Q&A"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-022",
+      "domain": "additions_deductions",
+      "query": "入浴介助加算 混在 算定",
+      "description": "同一事業所内での入浴介助加算(Ⅰ)と(Ⅱ)の混在算定可否",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.b5658f09588493281f4b",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "入浴介助加算(Ⅰ)と(Ⅱ)の混在算定に関する国Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.3cb8d100ef43e1571e69",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "入浴介助加算(Ⅱ)の居宅訪問評価に関する国Q&A"
+        },
+        {
+          "target_id_or_href": "criteria95.dayservice.14-6",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "大臣基準告示第14号の6（入浴介助加算の基準）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-023",
+      "domain": "additions_deductions",
+      "query": "中重度者ケア体制加算 認知症加算 併算定",
+      "description": "通所介護の中重度者ケア体制加算と認知症加算の併算定と人員配置",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.16f1c3b5418e493563a1",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "中重度者ケア体制加算と認知症加算の併算定に関する国Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.057d1ac26ec2b854c0ec",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "両加算の専従要件に関する国Q&A"
+        },
+        {
+          "target_id_or_href": "criteria95.dayservice.15",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "大臣基準告示第15号（中重度者ケア体制加算の基準）"
+        },
+        {
+          "target_id_or_href": "criteria95.dayservice.17",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "大臣基準告示第17号（認知症加算の基準）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-024",
+      "domain": "additions_deductions",
+      "query": "送迎減算 委託",
+      "description": "通所系サービスで送迎業務を委託した場合の送迎減算の適用",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.d321b43dbe647486e67b",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "送迎業務委託時の送迎減算適用に関する国Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.1b108da2c7aa68777990",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "他事業所従業者による送迎と送迎減算に関する国Q&A"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-025",
+      "domain": "additions_deductions",
+      "query": "緊急時訪問看護加算 24時間連絡体制",
+      "description": "緊急時訪問看護加算における24時間連絡体制と利用者同意",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.770b2d9304c61248ffa5",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "緊急時訪問看護加算の24時間連絡体制の具体的内容Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.e774d3bab77b8cba0c70",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "緊急時訪問看護加算の利用者同意に関する国Q&A"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-026",
+      "domain": "additions_deductions",
+      "query": "特定事業所集中減算 同一法人",
+      "description": "居宅介護支援の特定事業所集中減算における対象法人の範囲",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.d7dbc31a85f0e6e1b5c1",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "特定事業所集中減算の同一法人・系列法人の判断範囲Q&A"
+        },
+        {
+          "target_id_or_href": "../../guide/care-management/index.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "居宅介護支援・ケアマネジメント横断ガイド"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-027",
+      "domain": "additions_deductions",
+      "query": "排せつ支援加算 おむつ リハビリパンツ",
+      "description": "排せつ支援加算(Ⅱ)(Ⅲ)におけるおむつ使用の範囲（リハビリパンツ・パッド）",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.554b5f21df7f5ee7cb92",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "リハビリパンツ・尿失禁パッドのおむつ該当性に関する国Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.f12d27b4d0a3557b73ac",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "排せつ支援加算の算定期間に関する国Q&A"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-028",
+      "domain": "additions_deductions",
+      "query": "口腔機能向上加算 委託",
+      "description": "通所介護の口腔機能向上加算におけるST・歯科衛生士等業務の委託可否",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.96924d825e815c82fca3",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "口腔機能向上加算の業務委託可否に関する国Q&A"
+        },
+        {
+          "target_id_or_href": "../../guide/dementia-oral-nutrition/index.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "認知症・口腔・栄養横断ガイド"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-029",
+      "domain": "operation_standards",
+      "query": "通所介護 運営規程 定める事項",
+      "description": "通所介護事業所の運営規程に定めるべき重要事項",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.100",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第100条（通所介護の運営規程）"
+        },
+        {
+          "target_id_or_href": "notice.dayservice.operation.rules",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "通所介護の解釈通知（運営規程）"
+        },
+        {
+          "target_id_or_href": "ordinance37.article.29",
+          "grade": 1,
+          "match_type": "id",
+          "rationale": "訪問介護の運営規程（他サービス同章）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-030",
+      "domain": "operation_standards",
+      "query": "通所介護 定員の遵守 災害",
+      "description": "通所介護の定員遵守原則と災害等やむを得ない事情の例外",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.102",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第102条（通所介護の定員の遵守）"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.a4a4dab6582666e0bdb5",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "災害その他やむを得ない事情の定員遵守例外に関する国Q&A"
+        },
+        {
+          "target_id_or_href": "../../handbook/dayservice/deductions.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "人員欠如・定員超過減算の実務トピック"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-031",
+      "domain": "operation_standards",
+      "query": "秘密保持 従業者 退職後",
+      "description": "従業者・退職者の秘密保持義務と個人情報利用の同意",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.33",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第33条（秘密保持等）"
+        },
+        {
+          "target_id_or_href": "homevisit.rouki25.3.21",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "老企第25号解釈通知（秘密保持等）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-032",
+      "domain": "operation_standards",
+      "query": "苦情処理 記録 相談窓口",
+      "description": "利用者・家族からの苦情処理体制と記録・市町村調査への協力",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.36",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第36条（苦情処理）"
+        },
+        {
+          "target_id_or_href": "homevisit.rouki25.3.23",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "老企第25号解釈通知（苦情処理）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-033",
+      "domain": "operation_standards",
+      "query": "非常災害対策 避難訓練 消防設備",
+      "description": "通所介護の非常災害対策・具体的計画・定期的な避難救出訓練",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.103",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第103条（非常災害対策）"
+        },
+        {
+          "target_id_or_href": "notice.dayservice.operation.disaster",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "通所介護の解釈通知（非常災害対策）"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.22e511380d87fe7af09c",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "消防設備その他の非常災害設備の具体的内容Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.dae218713b54f1d4d729",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "非常災害時の関係機関への通報・連携体制Q&A"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-034",
+      "domain": "operation_standards",
+      "query": "訪問看護 同居家族 禁止",
+      "description": "同居家族に対する指定訪問看護の提供禁止規定",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.71",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第71条（同居家族に対する訪問看護の禁止）"
+        },
+        {
+          "target_id_or_href": "homevisit.rouki25.4.4",
+          "grade": 1,
+          "match_type": "id",
+          "rationale": "基準該当訪問介護の同居家族制限（他サービス）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-035",
+      "domain": "operation_standards",
+      "query": "訪問介護計画 作成 同意",
+      "description": "サービス提供責任者による訪問介護計画の作成・説明・同意・交付",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.24",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第24条（訪問介護計画の作成）"
+        },
+        {
+          "target_id_or_href": "homevisit.rouki25.3.13",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "老企第25号解釈通知（訪問介護計画の作成）"
+        },
+        {
+          "target_id_or_href": "ordinance37.article.99",
+          "grade": 1,
+          "match_type": "id",
+          "rationale": "通所介護計画の作成（他サービス同章）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-036",
+      "domain": "accident_response",
+      "query": "通所介護 事故発生時の対応 賠償",
+      "description": "通所介護の事故発生時の市町村・家族連絡、記録、損害賠償",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.104-3",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第104条の3（通所介護の事故発生時の対応）"
+        },
+        {
+          "target_id_or_href": "notice.dayservice.operation.accident",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "通所介護の解釈通知（事故発生時の対応）"
+        },
+        {
+          "target_id_or_href": "#notice.dayservice.operation.accident",
+          "grade": 3,
+          "match_type": "anchor",
+          "rationale": "通所介護事故対応通知アンカー"
+        },
+        {
+          "target_id_or_href": "../../handbook/dayservice/incident-and-infection.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "事故発生時の対応・事故報告の実務トピック"
+        },
+        {
+          "target_id_or_href": "ordinance37.article.37",
+          "grade": 1,
+          "match_type": "id",
+          "rationale": "訪問介護の事故発生時の対応（他サービス同章）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-037",
+      "domain": "accident_response",
+      "query": "訪問介護 事故発生時 市町村 連絡",
+      "description": "訪問介護における事故発生時の市町村・家族・居宅介護支援事業者への連絡",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.37",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第37条（訪問介護の事故発生時の対応）"
+        },
+        {
+          "target_id_or_href": "homevisit.rouki25.3.24",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "老企第25号解釈通知（訪問介護の事故発生時の対応）"
+        },
+        {
+          "target_id_or_href": "../../handbook/dayservice/incident-and-infection.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "事故対応の横断実務トピック（通所介護ページ）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-038",
+      "domain": "accident_response",
+      "query": "緊急時等の対応 主治医 連絡",
+      "description": "利用者の病状急変時の主治医・協力医療機関への連絡義務",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.27",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第27条（緊急時等の対応）"
+        },
+        {
+          "target_id_or_href": "homevisit.rouki25.3.15",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "老企第25号解釈通知（緊急時等の対応）"
+        },
+        {
+          "target_id_or_href": "ordinance37.article.51",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "訪問入浴介護の緊急時等の対応"
+        },
+        {
+          "target_id_or_href": "ordinance37.article.72",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "訪問看護の緊急時等の対応"
+        },
+        {
+          "target_id_or_href": "ordinance37.article.136",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "短期入所生活介護の緊急時等の対応"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-039",
+      "domain": "accident_response",
+      "query": "安全対策体制加算 外部研修",
+      "description": "介護保険施設の安全対策体制加算における安全対策担当者の外部研修要件",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.faea03da8ff61a11cc02",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "安全対策体制加算の外部研修に関する国Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.b7d710ef4561df9d29ae",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "安全対策体制加算の入所初日算定に関する国Q&A"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-040",
+      "domain": "accident_response",
+      "query": "感染症対策委員会 事故防止検討委員会 独立",
+      "description": "特養等で感染症対策委員会と事故防止検討委員会を一体設置できるか",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.97d9ee09f669cfa64c12",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "特養の感染症対策委員会と事故防止検討委員会の独立性Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.73d88ed304de9f6d5aac",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "地域密着型特養の同内容Q&A"
+        },
+        {
+          "target_id_or_href": "../../guide/safety-compliance/index.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "義務化・減算・感染症対策横断ガイド"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-041",
+      "domain": "accident_response",
+      "query": "短期入所生活介護 緊急時 対応",
+      "description": "ショートステイにおける利用者の急変・緊急時対応と協力医療機関",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.136",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第136条（短期入所生活介護の緊急時等の対応）"
+        },
+        {
+          "target_id_or_href": "shortstay-life.rouki25.3.12",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "老企第25号解釈通知（基準第136条：緊急時等の対応）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-042",
+      "domain": "restraint_abuse_prevention",
+      "query": "高齢者虐待防止 研修 年何回 減算",
+      "description": "高齢者虐待防止研修の年間実施回数と未実施減算の適用条件",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.28513344c82bbaa19ef5",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "高齢者虐待防止研修の回数と減算対象に関する国Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.319c61d0908ddf93b02f",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "高齢者虐待防止措置未実施減算の4措置要件Q&A"
+        },
+        {
+          "target_id_or_href": "ordinance37.article.37-2",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "基準省令第37条の2（虐待の防止）"
+        },
+        {
+          "target_id_or_href": "notice.dayservice.operation.abuse",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "通所介護の解釈通知（虐待の防止）"
+        },
+        {
+          "target_id_or_href": "../../guide/safety-compliance/index.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "義務化・減算・虐待防止横断ガイド"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-043",
+      "domain": "restraint_abuse_prevention",
+      "query": "身体拘束 記録 改善計画 3か月",
+      "description": "身体拘束の記録未実施時の改善計画提出と3か月後からの減算期間",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.f6f4d27bbe1d372a96e4",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "身体拘束廃止未実施減算の改善計画と3か月後適用Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.8b30c06ab464d0a57a13",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "特養における身体拘束廃止未実施減算の改善計画Q&A"
+        },
+        {
+          "target_id_or_href": "../../guide/safety-compliance/index.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "身体拘束・義務化横断ガイド"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-044",
+      "domain": "restraint_abuse_prevention",
+      "query": "虐待の防止 委員会 指針 担当者",
+      "description": "基準省令第37条の2が定める虐待防止の4つの義務措置",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.37-2",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第37条の2（虐待の防止）で4措置を直接規定"
+        },
+        {
+          "target_id_or_href": "notice.dayservice.operation.abuse",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "通所介護の解釈通知（虐待の防止）"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.319c61d0908ddf93b02f",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "虐待防止の全ての措置に関する国Q&A"
+        },
+        {
+          "target_id_or_href": "../../guide/safety-compliance/index.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "義務化・減算横断ガイド"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-045",
+      "domain": "restraint_abuse_prevention",
+      "query": "業務継続計画未策定減算 遡及 運営指導",
+      "description": "運営指導でBCP未策定が発覚した場合の減算遡及適用",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.46ccf97b6f22f5f3486c",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "運営指導でBCP未策定発覚時の遡及適用に関する国Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.48fb67e44f0f84d1d9ea",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "業務継続計画未策定減算の適用条件Q&A"
+        },
+        {
+          "target_id_or_href": "ordinance37.article.30-2",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "基準省令第30条の2（業務継続計画の策定等）"
+        },
+        {
+          "target_id_or_href": "../../guide/safety-compliance/index.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "義務化・減算横断ガイド"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-046",
+      "domain": "restraint_abuse_prevention",
+      "query": "通所介護 業務継続計画 研修 訓練",
+      "description": "通所介護における感染症・非常災害BCPの策定・周知・研修・訓練",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.30-2",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第30条の2（業務継続計画の策定等）"
+        },
+        {
+          "target_id_or_href": "notice.dayservice.operation.bcp",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "通所介護の解釈通知（業務継続計画の策定等）"
+        },
+        {
+          "target_id_or_href": "../../guide/safety-compliance/index.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "BCP・義務化横断ガイド"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-047",
+      "domain": "restraint_abuse_prevention",
+      "query": "業務継続計画未策定減算 施行時期",
+      "description": "BCP未策定減算の施行時期と経過措置",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.ebf00b3f2d3f8fef69e8",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "業務継続計画未策定減算の施行時期に関する国Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.48fb67e44f0f84d1d9ea",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "業務継続計画未策定減算の適用条件Q&A"
+        },
+        {
+          "target_id_or_href": "../../guide/safety-compliance/index.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "BCP・義務化横断ガイド"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-048",
+      "domain": "records_retention",
+      "query": "通所介護 記録の整備 2年間",
+      "description": "通所介護計画・サービス提供記録・事故記録等の2年間保存義務",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.104-4",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第104条の4（通所介護の記録の整備）"
+        },
+        {
+          "target_id_or_href": "notice.dayservice.operation.records",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "通所介護の解釈通知（記録の整備）"
+        },
+        {
+          "target_id_or_href": "../../handbook/dayservice/records.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "記録の整備・保存期間の実務トピック"
+        },
+        {
+          "target_id_or_href": "ordinance37.article.39",
+          "grade": 1,
+          "match_type": "id",
+          "rationale": "訪問介護の記録の整備（他サービス同章）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-049",
+      "domain": "records_retention",
+      "query": "訪問介護 記録の整備 保存",
+      "description": "訪問介護における訪問介護計画・提供記録等の保存義務",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.39",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第39条（訪問介護の記録の整備）"
+        },
+        {
+          "target_id_or_href": "homevisit.rouki25.3.26",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "老企第25号解釈通知（訪問介護の記録の整備）"
+        },
+        {
+          "target_id_or_href": "../../handbook/dayservice/records.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "記録の整備・保存期間の実務トピック（通所介護ページ）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-050",
+      "domain": "records_retention",
+      "query": "電磁的記録 印刷 提供票 運営指導",
+      "description": "電磁的記録による保管と運営指導時の印刷不要の取扱い",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.217",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第217条（電磁的記録等）"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.b11e1eb5173f286b9e04",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "提供票の電磁的保管と運営指導時の印刷要否に関する国Q&A"
+        },
+        {
+          "target_id_or_href": "../../handbook/dayservice/records.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "記録の整備・電磁的記録の実務トピック"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-051",
+      "domain": "records_retention",
+      "query": "通所リハビリテーション 記録の整備",
+      "description": "通所リハにおける計画・提供記録・苦情・事故記録の整備保存",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.118-2",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第118条の2（通所リハビリテーションの記録の整備）"
+        },
+        {
+          "target_id_or_href": "../../handbook/dayservice/records.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "記録の整備の実務トピック（他サービス）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-052",
+      "domain": "records_retention",
+      "query": "サービスの提供の記録 利用者 確認",
+      "description": "サービス提供日・内容・保険給付額の記録と利用者への交付・確認",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.19",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第19条（サービスの提供の記録）"
+        },
+        {
+          "target_id_or_href": "homevisit.rouki25.3.9",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "老企第25号解釈通知（サービスの提供の記録）"
+        },
+        {
+          "target_id_or_href": "ordinance37.article.181",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "特定施設入居者生活介護のサービスの提供の記録"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-053",
+      "domain": "records_retention",
+      "query": "訪問看護 計画書 報告書 記録の整備",
+      "description": "訪問看護計画書・訪問看護報告書の作成と2年間保存",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.73-2",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第73条の2（訪問看護の記録の整備）"
+        },
+        {
+          "target_id_or_href": "ordinance37.article.70",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第70条（訪問看護計画書及び訪問看護報告書の作成）"
+        },
+        {
+          "target_id_or_href": "homenursing.rouki25.3.6",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "老企第25号解釈通知（訪問看護計画書及び報告書の作成）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-054",
+      "domain": "system_revision",
+      "query": "令和8年度 特例要件 ケアプランデータ連携システム",
+      "description": "令和8年度処遇改善加算の特例要件におけるケアプランデータ連携システム加入・利用",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.supp.0697fd2883f4dd30c3a5",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "令和8年度特例要件のケアプランデータ連携システム加入・利用Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.7b8831aff7cab3f37354",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "令和8年度特例要件のケアプランデータ連携システムQ&A（本編）"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.supp.5c77da4d1f4c465cc6ad",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "令和8年度特例要件の期間（令和9年3月/5月分）Q&A"
+        },
+        {
+          "target_id_or_href": "../../guide/shogu-kaizen/index.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "処遇改善加算横断ガイド"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-055",
+      "domain": "system_revision",
+      "query": "科学的介護推進体制加算 3か月に1回 提出",
+      "description": "令和6年改定でのLIFEデータ提出頻度の6か月→3か月見直し",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.01491160ec4757ec23f4",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "科学的介護推進体制加算の3か月に1回提出見直し時期Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.a770a6a39d603ea33800",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "令和6年4月以降サービス提供分のLIFE提出情報Q&A"
+        },
+        {
+          "target_id_or_href": "../../guide/life-productivity/index.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "LIFE関連加算・生産性向上横断ガイド"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-056",
+      "domain": "system_revision",
+      "query": "同一建物減算 令和6年 90%",
+      "description": "令和6年改定の訪問介護における同一建物減算（90%超の新基準）適用時期",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.873da81684b477c1890a",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "訪問介護の同一建物減算90%超基準の適用時期Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.0cdf6783ac453f39d95b",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "集合住宅減算の算定方法に関する国Q&A"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-057",
+      "domain": "system_revision",
+      "query": "協力医療機関連携加算 定期的な会議 電子的システム",
+      "description": "令和6年改定の協力医療機関連携加算における会議頻度と電子的情報共有",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.supp.3d4b631b8b280c621d51",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "協力医療機関連携加算の会議頻度と電子的システムQ&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.76763f0699a2e642b1e8",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "電子的システムによる随時確認体制の要件Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.db960b7801317e23c4e0",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "複数協力医療機関を定める場合の会議要件Q&A"
+        },
+        {
+          "target_id_or_href": "../../guide/end-of-life-medical/index.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "看取り・協力医療機関横断ガイド"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-058",
+      "domain": "system_revision",
+      "query": "令和6年度 6月施行 訪問看護 訪問リハ",
+      "description": "令和6年度介護報酬改定における4月施行と6月施行（訪看・訪リハ・通リハ等）の違い",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.2f753447f60463ee2d00",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "令和6年度改定の4月施行・6月施行サービス区分に関する国Q&A"
+        },
+        {
+          "target_id_or_href": "../../compare/index.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "全39サービス改正時期比較ページ"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-059",
+      "domain": "system_revision",
+      "query": "処遇改善加算 法定福利費 範囲",
+      "description": "処遇改善加算の賃金改善額に含まれる法定福利費等の範囲",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.supp.76e40c05a001396d27ad",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "賃金改善額に含まれる法定福利費等の範囲（補足Q&A）"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.20b3c10ad62ec690fdd6",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "賃金改善額に含まれる法定福利費等の範囲（本編Q&A）"
+        },
+        {
+          "target_id_or_href": "../../guide/shogu-kaizen/index.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "介護職員等処遇改善加算横断ガイド"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-060",
+      "domain": "designation_notification",
+      "query": "指定居宅サービス事業者 指定 申請",
+      "description": "介護保険法第70条による指定居宅サービス事業者の指定要件・欠格事由",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "careact.article.70",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "介護保険法第70条（指定居宅サービス事業者の指定）"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.c521ea98f1c4ed6de7c7",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "指定・更新の欠格事由における役員等の範囲Q&A"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-061",
+      "domain": "designation_notification",
+      "query": "指定の更新 6年 有効期間",
+      "description": "指定居宅サービス事業者等の6年ごとの指定更新規定",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "careact.article.70-2",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "介護保険法第70条の2（指定の更新）"
+        },
+        {
+          "target_id_or_href": "careact.article.79-2",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "介護保険法第79条の2（居宅介護支援の指定の更新）"
+        },
+        {
+          "target_id_or_href": "careact.article.86-2",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "介護保険法第86条の2（介護老人福祉施設の指定の更新）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-062",
+      "domain": "designation_notification",
+      "query": "変更の届出 廃止 休止",
+      "description": "事業所の名称・所在地等の変更届出および廃止・休止の届出期限",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "careact.article.75",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "介護保険法第75条（指定居宅サービスの変更の届出等）"
+        },
+        {
+          "target_id_or_href": "careact.article.78-5",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "介護保険法第78条の5（地域密着型サービスの変更の届出等）"
+        },
+        {
+          "target_id_or_href": "careact.article.82",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "介護保険法第82条（居宅介護支援の変更の届出等）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-063",
+      "domain": "designation_notification",
+      "query": "指定の取消し 効力の停止",
+      "description": "不正請求・人員基準違反等による指定取消し・効力停止処分",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "careact.article.77",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "介護保険法第77条（指定居宅サービスの指定の取消し等）"
+        },
+        {
+          "target_id_or_href": "careact.article.76-2",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "介護保険法第76条の2（勧告、命令等）"
+        },
+        {
+          "target_id_or_href": "careact.article.78-10",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "介護保険法第78条の10（地域密着型の指定の取消し等）"
+        },
+        {
+          "target_id_or_href": "careact.article.84",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "介護保険法第84条（居宅介護支援の指定の取消し等）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-064",
+      "domain": "designation_notification",
+      "query": "業務管理体制 整備 届出",
+      "description": "介護サービス事業者の法令遵守のための業務管理体制の整備・届出",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "careact.article.115-32",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "介護保険法第115条の32（業務管理体制の整備等）"
+        },
+        {
+          "target_id_or_href": "careact.article.115-33",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "介護保険法第115条の33（業務管理体制に関する報告等）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-065",
+      "domain": "designation_notification",
+      "query": "介護サービス情報の報告 公表",
+      "description": "介護サービス情報公表制度に基づく都道府県知事への報告・公表義務",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "careact.article.115-35",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "介護保険法第115条の35（介護サービス情報の報告及び公表）"
+        },
+        {
+          "target_id_or_href": "careact.article.115-44",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "介護保険法第115条の44（都道府県知事による情報の公表の推進）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-066",
+      "domain": "cross_service_comparison",
+      "query": "全39サービス 人員配置 比較",
+      "description": "全39介護サービスの人員配置基準の横断比較一覧",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "../../compare/index.html",
+          "grade": 3,
+          "match_type": "href",
+          "rationale": "全39サービス人員配置・管理者兼務・常勤換算・改正時期比較ページ"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-067",
+      "domain": "cross_service_comparison",
+      "query": "通所介護 地域密着型通所介護 定員18人以下 違い",
+      "description": "通常規模の通所介護と定員18人以下の地域密着型通所介護の人員基準比較",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "../../handbook/community-dayservice/staffing.html",
+          "grade": 3,
+          "match_type": "href",
+          "rationale": "地域密着型通所介護（定員18人以下）人員基準整理ページ"
+        },
+        {
+          "target_id_or_href": "../../handbook/dayservice/staffing.html",
+          "grade": 3,
+          "match_type": "href",
+          "rationale": "通所介護の人員基準整理ページ"
+        },
+        {
+          "target_id_or_href": "../../compare/index.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "全39サービス人員配置の横断比較ページ"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-068",
+      "domain": "cross_service_comparison",
+      "query": "特養 老健 介護医療院 人員基準 比較",
+      "description": "介護保険3施設（特養・老健・介護医療院）の人員配置比較",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "../../compare/index.html",
+          "grade": 3,
+          "match_type": "href",
+          "rationale": "全39サービス人員配置の横断比較ページ"
+        },
+        {
+          "target_id_or_href": "../../handbook/elderly-welfare-facility/staffing.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "介護老人福祉施設（特養）人員基準"
+        },
+        {
+          "target_id_or_href": "../../handbook/elderly-health-facility/staffing.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "介護老人保健施設（老健）人員基準"
+        },
+        {
+          "target_id_or_href": "../../handbook/care-medical-institution/staffing.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "介護医療院の人員基準"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-069",
+      "domain": "cross_service_comparison",
+      "query": "小多機 看多機 看護職員 違い",
+      "description": "小規模多機能と看護小規模多機能の看護職員配置基準の違い",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "../../handbook/nursing-small-scale-multifunctional/staffing.html",
+          "grade": 3,
+          "match_type": "href",
+          "rationale": "看多機の人員基準（看護職員常勤換算2.5以上）"
+        },
+        {
+          "target_id_or_href": "../../handbook/small-scale-multifunctional/staffing.html",
+          "grade": 3,
+          "match_type": "href",
+          "rationale": "小多機の人員基準（看護師・准看護師1以上）"
+        },
+        {
+          "target_id_or_href": "../../compare/index.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "全39サービス人員配置の横断比較ページ"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-070",
+      "domain": "cross_service_comparison",
+      "query": "従来型 ユニット型 併設 兼務",
+      "description": "介護保険施設の従来型とユニット型併設時の介護・看護職員兼務",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.3dd0dcb7b57ffa1b9cdc",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "従来型・ユニット型併設時の兼務に関する国Q&A"
+        },
+        {
+          "target_id_or_href": "../../compare/index.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "全39サービス管理者・職員兼務の横断比較ページ"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-071",
+      "domain": "cross_service_comparison",
+      "query": "訪問介護 訪問看護 初回加算",
+      "description": "訪問介護と訪問看護における初回加算の算定要件比較",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.adfc918c203e1054f87a",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "訪問介護の初回加算の具体的算定場面Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.77c635b56fa41aaf03e0",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "訪問看護の2事業所同時利用時の初回加算Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.d676cf1f6f69a6a24995",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "訪問介護の初回加算における利用者同意Q&A"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-072",
+      "domain": "abbreviations",
+      "query": "地密デイ 人員基準",
+      "description": "略称「地密デイ」（地域密着型通所介護）の人員基準",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "../../handbook/community-dayservice/staffing.html",
+          "grade": 3,
+          "match_type": "href",
+          "rationale": "地域密着型通所介護（地密デイ）の人員基準整理ページ"
+        },
+        {
+          "target_id_or_href": "../../compare/index.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "全39サービス人員配置の横断比較ページ"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-073",
+      "domain": "abbreviations",
+      "query": "訪看 緊急時訪問看護加算",
+      "description": "略称「訪看」（訪問看護）の緊急時訪問看護加算",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.770b2d9304c61248ffa5",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "緊急時訪問看護加算の24時間連絡体制Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.e774d3bab77b8cba0c70",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "緊急時訪問看護加算の利用者同意Q&A"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-074",
+      "domain": "abbreviations",
+      "query": "訪リハ 計画書",
+      "description": "略称「訪リハ」（訪問リハビリテーション）の計画書作成",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.81",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第81条（訪問リハビリテーション計画の作成）"
+        },
+        {
+          "target_id_or_href": "homerehab.rouki25.3.3",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "老企第25号解釈通知（訪問リハビリテーション計画の作成）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-075",
+      "domain": "abbreviations",
+      "query": "通所リハ 管理者 責務",
+      "description": "略称「通所リハ」（通所リハビリテーション）の管理者等の責務",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.116",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第116条（通所リハの管理者等の責務）"
+        },
+        {
+          "target_id_or_href": "dayrehab.rouki25.3.2",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "老企第25号解釈通知（通所リハの管理者等の責務）"
+        },
+        {
+          "target_id_or_href": "../../handbook/dayrehab/staffing.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "通所リハの人員基準整理ページ"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-076",
+      "domain": "abbreviations",
+      "query": "BI 評価 ADL維持等加算",
+      "description": "略称「BI」（バーセルインデックス）とADL維持等加算",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "../../guide/life-productivity/index.html",
+          "grade": 3,
+          "match_type": "href",
+          "rationale": "LIFE関連加算（ADL維持等加算・BI評価）横断ガイド"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.fd4221478f1f5132c479",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "ADL維持等加算の評価対象利用期間Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.cb6af328f779568d774d",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "ADL維持等加算の5時間未満利用回数Q&A"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-077",
+      "domain": "abbreviations",
+      "query": "特養 配置医師 緊急時対応加算",
+      "description": "略称「特養」の配置医師緊急時対応加算",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.33f0386574d232739560",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "配置医師緊急時対応加算の趣旨に関する国Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.0866c622b0f1543c34ef",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "配置医師不在時の対応と加算算定可否Q&A"
+        },
+        {
+          "target_id_or_href": "../../guide/end-of-life-medical/index.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "看取り・医療連携・配置医師横断ガイド"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-078",
+      "domain": "abbreviations",
+      "query": "グルホ 計画作成担当者",
+      "description": "略称「グルホ」（認知症対応型共同生活介護）の計画作成担当者要件",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "../../handbook/dementia-group-home/staffing.html",
+          "grade": 3,
+          "match_type": "href",
+          "rationale": "グループホームの人員基準・計画作成担当者整理ページ"
+        },
+        {
+          "target_id_or_href": "../../compare/index.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "全39サービス人員配置の横断比較ページ"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-079",
+      "domain": "natural_language",
+      "query": "訪問介護のサ責は利用者何人に1人必要か",
+      "description": "自然文：サービス提供責任者の利用者40人（特例50人）につき1人の配置基準",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.5",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第5条第2項（サービス提供責任者の員数）"
+        },
+        {
+          "target_id_or_href": "homevisit.rouki25.1.2",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "老企第25号解釈通知（サービス提供責任者の40人/50人基準）"
+        },
+        {
+          "target_id_or_href": "../../handbook/homevisit/staffing.html",
+          "grade": 3,
+          "match_type": "href",
+          "rationale": "訪問介護の人員基準整理章（サ責40人・50人特例）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-080",
+      "domain": "natural_language",
+      "query": "介護支援専門員証の有効期間は何年で更新が必要か",
+      "description": "自然文：介護支援専門員証の有効期間と更新規定",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "careact.article.69-8",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "介護保険法第69条の8（介護支援専門員証の有効期間の更新）"
+        },
+        {
+          "target_id_or_href": "careact.article.69-7",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "介護保険法第69条の7（介護支援専門員証の交付等）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-081",
+      "domain": "natural_language",
+      "query": "通所介護の食堂と機能訓練室の面積基準はいくつか",
+      "description": "自然文：通所介護の食堂及び機能訓練室の3平方メートル以上基準",
+      "exhaustive_relevance": true,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.95",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第95条（通所介護の設備及び備品等）"
+        },
+        {
+          "target_id_or_href": "notice.dayservice.equipment.dining-training-room",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "通所介護の解釈通知（食堂及び機能訓練室）"
+        },
+        {
+          "target_id_or_href": "#notice.dayservice.equipment.dining-training-room",
+          "grade": 3,
+          "match_type": "anchor",
+          "rationale": "食堂及び機能訓練室通知アンカー"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-082",
+      "domain": "natural_language",
+      "query": "福祉用具貸与計画のモニタリングはいつ実施すべきか",
+      "description": "自然文：福祉用具貸与計画の実施状況把握（モニタリング）時期",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.d59277c47b2c5a0d5ee8",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "福祉用具貸与計画のモニタリング実施時期検討Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.e787485e392b32ebec90",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "福祉用具貸与計画のモニタリング予定年月記載Q&A"
+        },
+        {
+          "target_id_or_href": "ordinance37.article.199-2",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "基準省令第199条の2（福祉用具貸与計画の作成）"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-083",
+      "domain": "natural_language",
+      "query": "小規模多機能のサテライト事業所は本体から統合して作れるか",
+      "description": "自然文：同一法人のY事業所をX事業所のサテライト事業所とする統合可否",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.56aa42c082fec0f455b3",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "同一法人の事業所統合によるサテライト化可否Q&A"
+        },
+        {
+          "target_id_or_href": "../../handbook/small-scale-multifunctional/staffing.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "小規模多機能（サテライト特例含む）人員基準"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-084",
+      "domain": "natural_language",
+      "query": "居宅介護支援の入院時情報連携加算は入院から何日以内に算定できるか",
+      "description": "自然文：入院時情報連携加算(Ⅰ)(Ⅱ)の入院タイミング別算定日数",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "qa.mhlw.51a141239e2e45d47e66",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "入院時情報連携加算(Ⅰ)(Ⅱ)の算定可能日数例示Q&A"
+        },
+        {
+          "target_id_or_href": "../../guide/care-management/index.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "居宅介護支援・入院時情報連携横断ガイド"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-085",
+      "domain": "typos_variants",
+      "query": "生活相段員 兼務",
+      "description": "1文字誤字（談→段）での生活相談員兼務検索",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "../../handbook/dayservice/staffing.html",
+          "grade": 3,
+          "match_type": "href",
+          "rationale": "通所介護の生活相談員配置・兼務整理ページ"
+        },
+        {
+          "target_id_or_href": "notice.dayservice.personnel.life-counselor",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "通所介護の解釈通知（生活相談員）"
+        },
+        {
+          "target_id_or_href": "../../compare/index.html",
+          "grade": 1,
+          "match_type": "href",
+          "rationale": "全39サービス人員配置比較"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-086",
+      "domain": "typos_variants",
+      "query": "機能訓練指道員 資格",
+      "description": "1文字誤字（導→道）での機能訓練指導員資格検索",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "notice.dayservice.personnel.function-training",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "通所介護の解釈通知（機能訓練指導員）"
+        },
+        {
+          "target_id_or_href": "ordinance37.article.93",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第93条（機能訓練指導員）"
+        },
+        {
+          "target_id_or_href": "../../handbook/dayservice/staffing.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "通所介護の人員基準整理ページ"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-087",
+      "domain": "typos_variants",
+      "query": "業務継続計額 訓練",
+      "description": "1文字誤字（画→額）での業務継続計画訓練検索",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "ordinance37.article.30-2",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第30条の2（業務継続計画の策定等）"
+        },
+        {
+          "target_id_or_href": "notice.dayservice.operation.bcp",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "通所介護の解釈通知（業務継続計画の策定等）"
+        },
+        {
+          "target_id_or_href": "../../guide/safety-compliance/index.html",
+          "grade": 2,
+          "match_type": "href",
+          "rationale": "BCP・義務化横断ガイド"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-088",
+      "domain": "typos_variants",
+      "query": "ＬＩＦＥ　提出",
+      "description": "全角英字・全角スペース表記でのLIFE提出検索",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "../../guide/life-productivity/index.html",
+          "grade": 3,
+          "match_type": "href",
+          "rationale": "LIFE関連加算・データ提出横断ガイド"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.01491160ec4757ec23f4",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "科学的介護推進体制加算のLIFE提出頻度Q&A"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.a770a6a39d603ea33800",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "令和6年4月以降のLIFE提出情報Q&A"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-089",
+      "domain": "typos_variants",
+      "query": "協力医療機間 連携",
+      "description": "1文字誤字（関→間）での協力医療機関検索",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "../../guide/end-of-life-medical/index.html",
+          "grade": 3,
+          "match_type": "href",
+          "rationale": "看取り・協力医療機関横断ガイド"
+        },
+        {
+          "target_id_or_href": "ordinance37.article.191",
+          "grade": 3,
+          "match_type": "id",
+          "rationale": "基準省令第191条（協力医療機関等）"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.db960b7801317e23c4e0",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "協力医療機関連携加算の定期会議Q&A"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-090",
+      "domain": "typos_variants",
+      "query": "運営指道 記録",
+      "description": "1文字誤字（導→道）での運営指導記録検索",
+      "exhaustive_relevance": false,
+      "relevance_judgments": [
+        {
+          "target_id_or_href": "../../handbook/dayservice/records.html",
+          "grade": 3,
+          "match_type": "href",
+          "rationale": "記録の整備・運営指導の備え実務トピック"
+        },
+        {
+          "target_id_or_href": "qa.mhlw.b11e1eb5173f286b9e04",
+          "grade": 2,
+          "match_type": "id",
+          "rationale": "運営指導時の提供票保管Q&A"
+        }
+      ]
+    },
+    {
+      "id": "v3-ind-091",
+      "domain": "out_of_scope",
+      "query": "パスポート 申請 必要書類",
+      "description": "介護保険制度外の旅券申請に関する疑問",
+      "expected_zero": true,
+      "exhaustive_relevance": true,
+      "relevance_judgments": []
+    },
+    {
+      "id": "v3-ind-092",
+      "domain": "out_of_scope",
+      "query": "住宅ローン 控除 計算方法",
+      "description": "介護保険制度外の住宅ローン控除に関する疑問",
+      "expected_zero": true,
+      "exhaustive_relevance": true,
+      "relevance_judgments": []
+    },
+    {
+      "id": "v3-ind-093",
+      "domain": "out_of_scope",
+      "query": "プロ野球 順位表 セリーグ",
+      "description": "介護保険制度外のスポーツ情報",
+      "expected_zero": true,
+      "exhaustive_relevance": true,
+      "relevance_judgments": []
+    },
+    {
+      "id": "v3-ind-094",
+      "domain": "out_of_scope",
+      "query": "Kubernetes Pod 再起動 コマンド",
+      "description": "介護保険制度外のITインフラ技術質問",
+      "expected_zero": true,
+      "exhaustive_relevance": true,
+      "relevance_judgments": []
+    },
+    {
+      "id": "v3-ind-095",
+      "domain": "out_of_scope",
+      "query": "株 信用取引 追証 ルール",
+      "description": "介護保険制度外の証券取引質問",
+      "expected_zero": true,
+      "exhaustive_relevance": true,
+      "relevance_judgments": []
+    },
+    {
+      "id": "v3-ind-096",
+      "domain": "out_of_scope",
+      "query": "飛行機 国際線 液体物 持ち込み",
+      "description": "介護保険制度外の航空保安ルール",
+      "expected_zero": true,
+      "exhaustive_relevance": true,
+      "relevance_judgments": []
+    },
+    {
+      "id": "v3-ind-097",
+      "domain": "out_of_scope",
+      "query": "犬 狂犬病 予防接種 時期",
+      "description": "介護保険制度外のペット医療ルール",
+      "expected_zero": true,
+      "exhaustive_relevance": true,
+      "relevance_judgments": []
+    },
+    {
+      "id": "v3-ind-098",
+      "domain": "out_of_scope",
+      "query": "婚姻届 証人 書き方",
+      "description": "介護保険制度外の戸籍届出質問",
+      "expected_zero": true,
+      "exhaustive_relevance": true,
+      "relevance_judgments": []
+    },
+    {
+      "id": "v3-ind-099",
+      "domain": "out_of_scope",
+      "query": "高校受験 内申点 計算",
+      "description": "介護保険制度外の学校入試質問",
+      "expected_zero": true,
+      "exhaustive_relevance": true,
+      "relevance_judgments": []
+    },
+    {
+      "id": "v3-ind-100",
+      "domain": "out_of_scope",
+      "query": "ギター コード F 押さえ方",
+      "description": "介護保険制度外の楽器演奏質問",
+      "expected_zero": true,
+      "exhaustive_relevance": true,
+      "relevance_judgments": []
+    }
+  ]
+}

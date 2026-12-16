@@ -127,6 +127,7 @@ def build(root: Path = ROOT) -> dict:
         raise RuntimeError('Service navigation must cover the handbook manifest exactly once')
     try:
         (out / "styles.css").write_text(pilot.STYLES + "\n", encoding="utf-8")
+        (out / "favicon.svg").write_text(pilot.FAVICON_SVG + "\n", encoding="utf-8")
         (out / "print.js").write_text(pilot.PRINT_JS, encoding="utf-8")
         for service in services:
             service_id = service["service_id"]

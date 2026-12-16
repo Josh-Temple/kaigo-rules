@@ -20,6 +20,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED_FIELDS = {"id", "document_id", "label", "title", "text", "locator",
                   "state", "url", "service_ids"}
+FAVICON_RECORD_TAG = '<link rel="icon" type="image/svg+xml" href="../../favicon.svg">'
 
 
 def clean_id(value):
@@ -148,6 +149,7 @@ def build(out: Path, corpus: Path = ROOT / "data/legal-browser.generated.json") 
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<meta name="robots" content="noindex,nofollow,noarchive">'
             '<title>' + page_title + ' — 静的移行検証</title>'
+            + FAVICON_RECORD_TAG +
             '<link rel="stylesheet" href="../../databases/search/style.css">'
             '</head><body><a class="skip-link" href="#main-content">本文へスキップ</a><main><span id="main-content" tabindex="-1"></span><article class="handbook-page">'
             + nav_back +
@@ -176,6 +178,7 @@ def build(out: Path, corpus: Path = ROOT / "data/legal-browser.generated.json") 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>法令等を条文順で読む — 静的移行検証</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="stylesheet" href="../databases/search/style.css">
 </head><body><a class="skip-link" href="#main-content">本文へスキップ</a><main><span id="main-content" tabindex="-1"></span><p><a href="../index.html">サービス別手引へ戻る</a></p>
 <h1>法令等を条文順で読む</h1><p>介護保険法・基準省令・通知・報酬基準をサービス別に絞り込めます。</p>

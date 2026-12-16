@@ -1,0 +1,737 @@
+{
+  "format_version": 1,
+  "metadata_kind": "REVISION_CURRENTNESS_OVERLAY",
+  "description": "通所介護の制度・通知改正イベント全26件に対する現行性判定用オーバーレイメタデータ。既存イベントファイル（監査ハッシュ固定）を変更せずに適用期間・経過措置・廃止/置換ライフサイクル・現行性確認根拠を保持する。",
+  "policy": {
+    "cutoff_date_removed": true,
+    "fail_closed_currentness": true,
+    "automatic_promotion_allowed": false,
+    "stale_warning_threshold_days": 60
+  },
+  "data_checked_summary": {
+    "remuneration": {
+      "checked_at": "2026-10-05",
+      "verification_state": "PARTIAL",
+      "basis_file": "data/verification/national-source-currentness-expansion.json"
+    },
+    "fee_guidance": {
+      "checked_at": "2026-09-23",
+      "verification_state": "UNVERIFIED",
+      "basis_file": "data/fee-guidance-independent-verification.json"
+    },
+    "notice_rouki25": {
+      "checked_at": "2026-10-03",
+      "verification_state": "HOLD",
+      "basis_file": "data/notice-rouki25-watch-latest.json"
+    }
+  },
+  "events": {
+    "fee.r8.dayservice.structure-persistence": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2026-06-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "PARTIAL",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-r8-fee-amendment87",
+          "mhlw-fee-notice19-base"
+        ],
+        "checked_at": "2026-10-05",
+        "note": "令和8年告示87号新旧対照表で「略」とされた非規定変更の確認記録。報酬告示ファミリーはPARTIAL・人手確認未了のためverified_current=falseを維持。"
+      }
+    },
+    "fee.r8.dayservice.treatment-improvement": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2026-06-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "PARTIAL",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-r8-fee-amendment87",
+          "mhlw-fee-notice19-base"
+        ],
+        "checked_at": "2026-10-05",
+        "note": "remuneration-independent-audit(2026-09-23)およびnational-source-currentness-expansion(2026-10-05)でsource_level_verdict=PARTIAL。後続改正不存在の独立証明・人手確認が未了のためverified_current=false。"
+      }
+    },
+    "fee-guidance.r6.dayservice.add-abuse-bcp": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2024-04-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "UNVERIFIED",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-r6-fee-guidance-redline"
+        ],
+        "checked_at": "2026-09-23",
+        "note": "fee-guidance-independent-verification(2026-09-23)でTEXT_RECONSTRUCTION_PASSだが人手確認未了、national-source-currentness-expansionでNOT_ESTABLISHEDのためverified_current=false。"
+      }
+    },
+    "fee-guidance.r6.dayservice.bcp-transition": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2024-04-01",
+        "to": "2025-03-31"
+      },
+      "transition_period": {
+        "from": "2024-04-01",
+        "to": "2025-03-31",
+        "is_transition_only": true
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "UNVERIFIED",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-r6-fee-guidance-redline"
+        ],
+        "checked_at": "2026-09-23",
+        "note": "令和7年3月31日までの業務継続計画未策定減算に係る経過措置のみの規定。2025-04-01以降は経過措置終了。"
+      }
+    },
+    "fee-guidance.r8.published-diff-no-dayservice-section": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2026-06-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "UNVERIFIED",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-r8-fee-interpretation-amendment"
+        ],
+        "checked_at": "2026-09-23",
+        "note": "先行公表された令和8年度留意事項改正資料に通所介護節がなかった旨の資料範囲観察記録（非規定変更）。"
+      }
+    },
+    "fee-guidance.r8-may.dayservice.staffing-shortage-exception": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2026-06-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "UNVERIFIED",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-r8-fee-guidance-may-amendment"
+        ],
+        "checked_at": "2026-09-23",
+        "note": "令和8年5月8日改正による人員基準欠如減算の猶予特例。留意事項通知の現行統合本文・人手確認が未了のためverified_current=false。"
+      }
+    },
+    "rouki25.h27.dayservice.add-overnight-service": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2015-04-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "HOLD",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-h27-interpretation-redline"
+        ],
+        "checked_at": "2026-10-03",
+        "note": "平成30年改正で項目番号のみ(4)→(5)へ繰下げられたが実質規定は存続。老企第25号現行性台帳・ウォッチ結果(2026-10-03)ともにHOLDのためverified_current=false。"
+      }
+    },
+    "rouki25.h30.dayservice.extended-hours": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2018-04-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "HOLD",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-h30-interpretation-redline"
+        ],
+        "checked_at": "2026-10-03",
+        "note": "老企第25号現行性台帳・ウォッチ結果(2026-10-03)がHOLDのためverified_current=false。"
+      }
+    },
+    "rouki25.h30.dayservice.function-training-acupuncture": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2018-04-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "HOLD",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-h30-interpretation-redline"
+        ],
+        "checked_at": "2026-10-03",
+        "note": "老企第25号現行性台帳・ウォッチ結果(2026-10-03)がHOLDのためverified_current=false。"
+      }
+    },
+    "rouki25.h30.dayservice.renumber-overnight-service": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2018-04-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "HOLD",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-h30-interpretation-redline"
+        ],
+        "checked_at": "2026-10-03",
+        "note": "老企第25号現行性台帳・ウォッチ結果(2026-10-03)がHOLDのためverified_current=false。"
+      }
+    },
+    "rouki25.h30.dayservice.shared-equipment": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2018-04-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "HOLD",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-h30-interpretation-redline"
+        ],
+        "checked_at": "2026-10-03",
+        "note": "老企第25号現行性台帳・ウォッチ結果(2026-10-03)がHOLDのためverified_current=false。"
+      }
+    },
+    "rouki25.h30.dayservice.restructure-equipment-sharing": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2018-04-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "HOLD",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-h30-interpretation-redline"
+        ],
+        "checked_at": "2026-10-03",
+        "note": "老企第25号現行性台帳・ウォッチ結果(2026-10-03)がHOLDのためverified_current=false。"
+      }
+    },
+    "rouki25.r3.dayservice.nurse-staffing-structure": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2021-04-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "HOLD",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-2021-interpretation-redline"
+        ],
+        "checked_at": "2026-10-03",
+        "note": "老企第25号現行性台帳・ウォッチ結果(2026-10-03)がHOLDのためverified_current=false。"
+      }
+    },
+    "rouki25.r3.dayservice.add-community-abuse-records": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2021-04-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "HOLD",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-2021-interpretation-redline"
+        ],
+        "checked_at": "2026-10-03",
+        "note": "老企第25号現行性台帳・ウォッチ結果(2026-10-03)がHOLDのためverified_current=false。"
+      }
+    },
+    "rouki25.r3.dayservice.insert-bcp": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2021-04-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "HOLD",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-2021-interpretation-redline"
+        ],
+        "checked_at": "2026-10-03",
+        "note": "令和6年改正(bcp-update)は一部表現整理でありBCP新設規定全体は存続。老企第25号現行性台帳・ウォッチ結果(2026-10-03)がHOLDのためverified_current=false。"
+      }
+    },
+    "rouki25.r3.dayservice.renumber-disaster-hygiene": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2021-04-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "HOLD",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-2021-interpretation-redline"
+        ],
+        "checked_at": "2026-10-03",
+        "note": "老企第25号現行性台帳・ウォッチ結果(2026-10-03)がHOLDのためverified_current=false。"
+      }
+    },
+    "rouki25.r6.dayservice.bcp-update": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2024-04-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "HOLD",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-2024-interpretation-redline"
+        ],
+        "checked_at": "2026-10-03",
+        "note": "老企第25号現行性台帳・ウォッチ結果(2026-10-03)がHOLDのためverified_current=false。"
+      }
+    },
+    "rouki25.r6.dayservice.hygiene-transition-expiry": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2024-04-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "HOLD",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-2024-interpretation-redline"
+        ],
+        "checked_at": "2026-10-03",
+        "note": "令和6年3月31日までの努力義務経過措置文を削除する恒久改正。老企第25号現行性台帳・ウォッチ結果(2026-10-03)がHOLDのためverified_current=false。"
+      }
+    },
+    "rouki25.r6.dayservice.incorporation-web": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2024-04-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "HOLD",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-2024-interpretation-redline"
+        ],
+        "checked_at": "2026-10-03",
+        "note": "老企第25号現行性台帳・ウォッチ結果(2026-10-03)がHOLDのためverified_current=false。"
+      }
+    },
+    "rouki25.r6.dayservice.physical-restraint": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2024-04-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "HOLD",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-2024-interpretation-redline"
+        ],
+        "checked_at": "2026-10-03",
+        "note": "老企第25号現行性台帳・ウォッチ結果(2026-10-03)がHOLDのためverified_current=false。"
+      }
+    },
+    "rouki25.h30.dayservice.plan-record-reference": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2018-04-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [
+          "rouki25.r3.dayservice.plan-references"
+        ],
+        "superseded_on": "2021-04-01"
+      },
+      "currentness_evidence": {
+        "verification_state": "HOLD",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-h30-interpretation-redline",
+          "mhlw-2021-interpretation-redline"
+        ],
+        "checked_at": "2026-10-03",
+        "note": "通所介護計画④の保存記録参照（第104条の3第2項）は令和3年4月1日施行のrouki25.r3.dayservice.plan-references（第104条の4）により置換済。"
+      }
+    },
+    "rouki25.h30.dayservice.rules-extended-hours": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2018-04-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "HOLD",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-h30-interpretation-redline"
+        ],
+        "checked_at": "2026-10-03",
+        "note": "老企第25号現行性台帳・ウォッチ結果(2026-10-03)がHOLDのためverified_current=false。"
+      }
+    },
+    "rouki25.r3.dayservice.fees-reference": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2021-04-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "HOLD",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-2021-interpretation-redline"
+        ],
+        "checked_at": "2026-10-03",
+        "note": "老企第25号現行性台帳・ウォッチ結果(2026-10-03)がHOLDのためverified_current=false。"
+      }
+    },
+    "rouki25.r3.dayservice.plan-references": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2021-04-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "HOLD",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-2021-interpretation-redline"
+        ],
+        "checked_at": "2026-10-03",
+        "note": "老企第25号現行性台帳・ウォッチ結果(2026-10-03)がHOLDのためverified_current=false。"
+      }
+    },
+    "rouki25.r3.dayservice.rules-references": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2021-04-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "HOLD",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-2021-interpretation-redline"
+        ],
+        "checked_at": "2026-10-03",
+        "note": "老企第25号現行性台帳・ウォッチ結果(2026-10-03)がHOLDのためverified_current=false。"
+      }
+    },
+    "rouki25.r3.dayservice.staffing-additions": {
+      "service_scopes": ["通所介護"],
+      "effective_period": {
+        "from": "2021-04-01",
+        "to": null
+      },
+      "transition_period": {
+        "from": null,
+        "to": null,
+        "is_transition_only": false
+      },
+      "lifecycle": {
+        "repealed_on": null,
+        "superseded_by": [],
+        "superseded_on": null
+      },
+      "currentness_evidence": {
+        "verification_state": "HOLD",
+        "verified_current": false,
+        "automatic_promotion_allowed": false,
+        "basis_source_ids": [
+          "mhlw-2021-interpretation-redline"
+        ],
+        "checked_at": "2026-10-03",
+        "note": "老企第25号現行性台帳・ウォッチ結果(2026-10-03)がHOLDのためverified_current=false。"
+      }
+    }
+  }
+}
