@@ -79,6 +79,53 @@ def write_sitemap_xml(root: Path, base_url: str) -> Path:
     return dest
 
 
+INTRO_PATH = "about-project.html"
+INTRO_URL = "https://josh-temple.github.io/kaigo-rules/" + INTRO_PATH
+INTRO_BODY = f"""<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>介護のきまり事典｜サイトの紹介</title>
+  <meta name="description" content="介護保険制度の公的資料と、その出典を調べるための個人プロジェクト「介護のきまり事典」の紹介です。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="{INTRO_URL}">
+  <style>
+    :root {{color-scheme:light;background:#f6f8f6;color:#1e3026;font:100%/1.8 system-ui,sans-serif}}
+    body {{margin:0}} main {{max-width:41rem;margin:auto;padding:clamp(1rem,5vw,3.5rem)}}
+    h1 {{line-height:1.3;font-size:clamp(1.8rem,6vw,2.8rem);margin:.2em 0 .6em}}
+    .eyebrow {{font-weight:700;color:#32634a}} a {{color:#084f39;text-underline-offset:.2em}}
+    .notice {{border-inline-start:.25rem solid #44785c;padding-inline-start:1rem}}
+    a:focus-visible {{outline:3px solid #32634a;outline-offset:4px}}
+  </style>
+</head>
+<body><main>
+  <p class="eyebrow">サイトの紹介</p>
+  <h1>介護のきまり事典</h1>
+  <p>介護保険制度について調べるときに、知りたいことから公的資料とその出典にたどり着くためのサイトです。サービス別の手引と、制度資料の検索を用意しています。</p>
+  <h2>実務で使う前に</h2>
+  <p class="notice">このサイトは個人プロジェクトで、行政機関の公式サイトではありません。ページには確認途中の情報も含まれます。実務で判断するときは、各ページの確認状態を見たうえで、国の原典や所管の指定権者・保険者の最新情報をご確認ください。</p>
+  <p><a href="index.html">介護のきまり事典を開く</a></p>
+</main></body>
+</html>
+"""
+
+
+def write_indexable_intro(root: Path) -> None:
+    """Add only the non-substantive intro after the existing noindex audit."""
+    intro = root / INTRO_PATH
+    sitemap = root / "sitemap.xml"
+    if any(p.exists() or p.is_symlink() for p in (intro, sitemap)):
+        raise RuntimeError("Unexpected existing introduction or sitemap")
+    intro.write_text(INTRO_BODY, encoding="utf-8")
+    sitemap.write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f'  <url><loc>{INTRO_URL}</loc></url>\n</urlset>\n',
+        encoding="utf-8",
+    )
+
+
 def attach_cloudflare_web_analytics(
     root: Path,
     token: str = DEFAULT_CLOUDFLARE_WEB_ANALYTICS_SITE_TOKEN,
@@ -251,6 +298,9 @@ def finalize_site(build_log: Path, source_sha: str, github_output: Path | None =
         DEFAULT_CLOUDFLARE_WEB_ANALYTICS_SITE_TOKEN,
     )
     attach_cloudflare_web_analytics(root, token=analytics_token)
+    # Keep the existing corpus and its audit untouched. Only this separate,
+    # static document and a one-URL sitemap become discoverable.
+    write_indexable_intro(root)
     if github_output is not None:
         with github_output.open("a", encoding="utf-8") as out:
             out.write(f"path={root}\n")
@@ -260,7 +310,8 @@ def finalize_site(build_log: Path, source_sha: str, github_output: Path | None =
         json.dumps(
             {
                 "sha": source_sha,
-                "html_count": post["html_count"],
+                "html_count": post["html_count"] + 1,
+                "indexable_html_pages": 1,
                 "total_bytes": post["total_bytes"],
                 "remaining_legacy_links": post["blockers"]["production_fallback_links"],
                 "noindex_pages": post["blockers"]["noindex_pages"],
